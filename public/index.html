@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<title>Вгадай мелодію · тренер</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Home -->
+  <section id="home" class="screen active">
+    <header><h1>Вгадай мелодію</h1><p class="sub">Тренер інтро · 1991–2026</p></header>
+    <div class="group">
+      <div class="label">Роки</div>
+      <div class="chips" id="decades"></div>
+    </div>
+    <div class="group">
+      <div class="label">Режим</div>
+      <div class="chips" id="modes">
+        <button class="chip on" data-mode="free">Тренування</button>
+        <button class="chip" data-mode="quiz">4 варіанти</button>
+        <button class="chip" data-mode="mistakes">Помилки</button>
+        <button class="chip" data-mode="sprint">Спринт 60 с</button>
+      </div>
+    </div>
+    <div class="group">
+      <label class="toggle"><input type="checkbox" id="hideFlagged"> Без пісень, позначених як чутливі</label>
+    </div>
+    <p class="pool-info" id="poolInfo"></p>
+    <div class="bottom">
+      <button class="big primary" id="startBtn">Почати</button>
+      <button class="link" id="statsBtn">Статистика</button>
+    </div>
+  </section>
+
+  <!-- Play -->
+  <section id="play" class="screen">
+    <div class="topbar">
+      <button class="icon" id="backBtn" aria-label="Назад">←</button>
+      <div class="score"><span id="scoreText">0 / 0</span><span id="streakText"></span></div>
+      <div class="timer" id="sprintTimer"></div>
+    </div>
+    <div class="layout">
+      <div class="stage">
+        <div class="player-wrap"><div id="yt"></div><div class="loading" id="loading">Завантаження…</div></div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div id="answer" class="answer hidden">
+          <img id="cover" alt="">
+          <div><div class="title" id="ansTitle"></div><div class="artist" id="ansArtist"></div><div class="year" id="ansYear"></div></div>
+        </div>
+        <div id="options" class="options hidden"></div>
+        <div class="hint" id="tapHint"></div>
+      </div>
+      <aside class="side">
+        <div class="label">Ця сесія</div>
+        <ol id="history"></ol>
+        <div class="keys">Пробіл — повтор · Enter — відповідь · → вгадав · ← не вгадав · M — далі слухати · Z — скасувати · X — погане інтро · S — пропустити · ? — довідка</div>
+      </aside>
+    </div>
+    <div class="controls" id="controls">
+      <div class="row" id="rowGuess">
+        <button class="big" id="replayBtn">↻ Ще раз</button>
+        <button class="big primary" id="revealBtn">Відповідь</button>
+      </div>
+      <div class="row hidden" id="rowGrade">
+        <button class="big bad" id="missBtn">✗ Ні</button>
+        <button class="big" id="moreBtn">▶ Далі</button>
+        <button class="big good" id="gotBtn">✓ Так</button>
+      </div>
+      <div class="row small">
+        <button class="link" id="skipBtn">Пропустити</button>
+        <button class="link" id="undoBtn">Скасувати</button>
+        <button class="link" id="flagBtn">Погане інтро</button>
+        <button class="link" id="unknownBtn">Не знаю цю пісню</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary -->
+  <section id="summary" class="screen">
+    <header><h1 id="sumTitle">Підсумок</h1><p class="sub" id="sumSub"></p></header>
+    <ol id="sumList" class="list"></ol>
+    <div class="bottom">
+      <button class="big primary" id="againBtn">Ще раз</button>
+      <button class="big" id="drillBtn">Тренувати помилки</button>
+      <button class="link" id="homeBtn">На головну</button>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section id="stats" class="screen">
+    <div class="topbar"><button class="icon" id="statsBack" aria-label="Назад">←</button><div class="score">Статистика</div><div></div></div>
+    <div id="statsBody" class="stats-body"></div>
+    <div class="bottom">
+      <button class="link" id="exportBtn">Експорт</button>
+      <label class="link">Імпорт<input type="file" id="importInput" accept="application/json" hidden></label>
+      <button class="link danger" id="resetBtn">Скинути</button>
+    </div>
+  </section>
+
+  <div id="help" class="modal hidden"><div class="card">
+    <h2>Клавіші</h2>
+    <table>
+      <tr><td>Пробіл</td><td>Грати / повторити інтро</td></tr>
+      <tr><td>Enter</td><td>Показати відповідь</td></tr>
+      <tr><td>→ або J</td><td>Вгадав, далі</td></tr>
+      <tr><td>← або F</td><td>Не вгадав, далі</td></tr>
+      <tr><td>1–4</td><td>Варіант у режимі 4 варіанти</td></tr>
+      <tr><td>M</td><td>Слухати далі після відповіді</td></tr>
+      <tr><td>Z</td><td>Скасувати останню оцінку</td></tr>
+      <tr><td>X</td><td>Позначити погане інтро</td></tr>
+      <tr><td>S</td><td>Пропустити</td></tr>
+      <tr><td>Esc</td><td>На головну</td></tr>
+    </table>
+    <p>На телефоні: свайп вправо — вгадав, вліво — ні.</p>
+    <button class="big" id="helpClose">Закрити</button>
+  </div></div>
+</div>
+<script src="https://www.youtube.com/iframe_api" async></script>
+<script src="app.js"></script>
+</body>
+</html>

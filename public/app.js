@@ -1,0 +1,428 @@
+"use strict";
+// Вгадай мелодію trainer: plays each song from 0 s up to the first sung line.
+
+const $ = (s) => document.querySelector(s);
+const STORE = "gm-trainer-v1";
+const STOP_MARGIN = 0.25; // seconds before the first sung line
+const MORE_SECONDS = 15;
+const SPRINT_SECONDS = 60;
+
+let SONGS = [];
+let byId = new Map();
+let player = null, playerReady = false;
+let data = load();
+let session = null;
+let raf = 0;
+
+// ---------- storage ----------
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE));
+    if (d && d.songs) return d;
+  } catch (e) {}
+  return { songs: {}, log: [], settings: { decades: [], mode: "free", hideFlagged: false } };
+}
+function save() { localStorage.setItem(STORE, JSON.stringify(data)); }
+function rec(id) { return data.songs[id] || (data.songs[id] = { box: 0, got: 0, miss: 0, last: 0 }); }
+
+// ---------- helpers ----------
+const decadeOf = (y) => Math.floor(y / 10) * 10;
+const decadeLabel = (d) => (d === 2020 ? "2020-ті" : `${String(d).slice(2)}-ті`);
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function show(id) { document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id)); }
+
+// ---------- home ----------
+async function init() {
+  try {
+    const r = await fetch("songs.json", { cache: "no-cache" });
+    SONGS = (await r.json()).filter((s) => !s.hardOnly);
+  } catch (e) { SONGS = []; }
+  byId = new Map(SONGS.map((s) => [s.id, s]));
+  const decades = [...new Set(SONGS.map((s) => decadeOf(s.year)))].sort();
+  const box = $("#decades");
+  box.innerHTML = "";
+  decades.forEach((d) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (data.settings.decades.includes(d) ? " on" : "");
+    b.textContent = decadeLabel(d);
+    b.onclick = () => {
+      const i = data.settings.decades.indexOf(d);
+      i >= 0 ? data.settings.decades.splice(i, 1) : data.settings.decades.push(d);
+      b.classList.toggle("on"); save(); updatePoolInfo();
+    };
+    box.appendChild(b);
+  });
+  document.querySelectorAll("#modes .chip").forEach((b) => {
+    b.classList.toggle("on", b.dataset.mode === data.settings.mode);
+    b.onclick = () => {
+      data.settings.mode = b.dataset.mode; save();
+      document.querySelectorAll("#modes .chip").forEach((x) => x.classList.toggle("on", x === b));
+      updatePoolInfo();
+    };
+  });
+  $("#hideFlagged").checked = data.settings.hideFlagged;
+  $("#hideFlagged").onchange = (e) => { data.settings.hideFlagged = e.target.checked; save(); updatePoolInfo(); };
+  updatePoolInfo();
+}
+
+function pool() {
+  const ds = data.settings.decades;
+  return SONGS.filter((s) => {
+    const r = data.songs[s.id];
+    if (r && (r.unknown || r.badIntro)) return false;
+    if (data.settings.hideFlagged && s.flag) return false;
+    if (ds.length && !ds.includes(decadeOf(s.year))) return false;
+    if (data.settings.mode === "mistakes") return r && r.miss > 0 && r.box <= 2;
+    return true;
+  });
+}
+function updatePoolInfo() {
+  const n = pool().length;
+  $("#poolInfo").textContent = SONGS.length
+    ? (n ? `${n} пісень у добірці` : "У добірці немає пісень — змініть фільтри")
+    : "Список пісень ще будується…";
+  $("#startBtn").disabled = !n;
+}
+
+// ---------- session ----------
+function startSession(modeOverride) {
+  if (modeOverride) data.settings.mode = modeOverride;
+  const p = pool();
+  if (!p.length) return;
+  session = { mode: data.settings.mode, pool: p, played: new Set(), results: [], current: null, undo: [], streak: 0, sprintEnd: 0 };
+  if (session.mode === "sprint") session.sprintEnd = Date.now() + SPRINT_SECONDS * 1000;
+  show("play");
+  requestWakeLock();
+  nextSong();
+}
+
+function pickSong() {
+  const now = Date.now();
+  const fresh = session.pool.filter((s) => !session.played.has(s.id));
+  if (!fresh.length) return null;
+  // ~30% of the time revisit a weak song (Leitner box 1-2) if any.
+  const weak = fresh.filter((s) => { const r = data.songs[s.id]; return r && r.miss > 0 && r.box <= 2; });
+  if (weak.length && Math.random() < 0.3) return weak[(Math.random() * weak.length) | 0];
+  // Prefer songs not seen recently.
+  const scored = fresh.map((s) => { const r = data.songs[s.id]; const age = r ? now - r.last : 1e12; return [s, Math.random() * Math.min(age, 1e10) * (1 + 0.5 * (5 - (r ? r.box : 0)))]; });
+  scored.sort((a, b) => b[1] - a[1]);
+  return scored[0][0];
+}
+
+function nextSong() {
+  if (session.mode === "sprint" && Date.now() >= session.sprintEnd) return endSession();
+  const s = pickSong();
+  if (!s) return endSession();
+  session.played.add(s.id);
+  session.current = { song: s, started: 0, replays: 0, revealed: false, graded: false };
+  $("#answer").classList.add("hidden");
+  $("#rowGuess").classList.remove("hidden");
+  $("#rowGrade").classList.add("hidden");
+  $("#tapHint").textContent = "";
+  setupOptions(s);
+  updateScore();
+  playIntro(true);
+}
+
+function setupOptions(s) {
+  const box = $("#options");
+  box.innerHTML = "";
+  if (session.mode !== "quiz") { box.classList.add("hidden"); $("#revealBtn").classList.remove("hidden"); return; }
+  const d = decadeOf(s.year);
+  let others = SONGS.filter((x) => x.id !== s.id && x.artist !== s.artist && decadeOf(x.year) === d);
+  if (others.length < 3) others = SONGS.filter((x) => x.id !== s.id && x.artist !== s.artist);
+  const opts = shuffle([s, ...shuffle(others).slice(0, 3)]);
+  opts.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.innerHTML = `<span class="n">${i + 1}</span>`;
+    b.append(`${o.artist} — ${o.title}`);
+    b.onclick = () => choose(o.id, b);
+    b.dataset.id = o.id;
+    box.appendChild(b);
+  });
+  box.classList.remove("hidden");
+  $("#revealBtn").classList.add("hidden");
+}
+
+function choose(id, btn) {
+  const c = session.current;
+  if (!c || c.graded) return;
+  const ok = id === c.song.id;
+  document.querySelectorAll("#options button").forEach((b) => { if (+b.dataset.id === c.song.id) b.classList.add("right"); });
+  if (!ok) btn.classList.add("wrong");
+  reveal();
+  grade(ok, 900);
+}
+
+function reveal() {
+  const c = session.current;
+  if (!c || c.revealed) return;
+  c.revealed = true;
+  c.answerMs = c.started ? Date.now() - c.started : 0;
+  const s = c.song;
+  $("#cover").src = s.cover || "";
+  $("#ansTitle").textContent = s.title;
+  $("#ansArtist").textContent = s.artist;
+  $("#ansYear").textContent = s.year || "";
+  $("#answer").classList.remove("hidden");
+  $("#rowGuess").classList.add("hidden");
+  if (session.mode !== "quiz") $("#rowGrade").classList.remove("hidden");
+}
+
+function grade(ok, delay = 0) {
+  const c = session.current;
+  if (!c || c.graded) return;
+  if (!c.revealed) reveal();
+  c.graded = true;
+  const r = rec(c.song.id);
+  session.undo.push({ id: c.song.id, before: { ...r }, streak: session.streak, logLen: data.log.length });
+  if (ok) { r.got++; r.box = Math.min(5, r.box + (c.replays === 0 ? 1 : 0) + 1 - (c.replays > 2 ? 1 : 0)); session.streak++; }
+  else { r.miss++; r.box = 1; session.streak = 0; }
+  r.last = Date.now();
+  data.log.push({ id: c.song.id, ok, ms: c.answerMs || 0, replays: c.replays, t: Date.now(), mode: session.mode });
+  if (data.log.length > 20000) data.log.splice(0, data.log.length - 20000);
+  save();
+  session.results.push({ song: c.song, ok });
+  addHistory(c.song, ok);
+  updateScore();
+  vibrate(ok ? 15 : [10, 40, 10]);
+  setTimeout(nextSong, delay || 350);
+}
+
+function undo() {
+  const u = session && session.undo.pop();
+  if (!u) return;
+  data.songs[u.id] = u.before;
+  data.log.length = u.logLen;
+  session.streak = u.streak;
+  const res = session.results.pop();
+  save();
+  const h = $("#history"); if (h.lastChild) h.removeChild(h.lastChild);
+  // Replay the undone song so it can be graded again.
+  session.played.delete(u.id);
+  const s = byId.get(u.id);
+  if (s && res) {
+    session.current = { song: s, started: 0, replays: 0, revealed: false, graded: false };
+    reveal();
+    if (session.mode === "quiz") { $("#rowGrade").classList.remove("hidden"); $("#options").classList.add("hidden"); }
+    updateScore();
+  }
+}
+
+function skip() { if (session && session.current && !session.current.graded) { stopPlayback(); nextSong(); } }
+function markSong(field) {
+  const c = session && session.current;
+  if (!c) return;
+  rec(c.song.id)[field] = true; save();
+  $("#tapHint").textContent = field === "badIntro" ? "Позначено як погане інтро" : "Прибрано з добірки";
+  setTimeout(skip, 400);
+}
+
+function endSession() {
+  stopPlayback();
+  releaseWakeLock();
+  if (!session || !session.results.length) { session = null; show("home"); updatePoolInfo(); return; }
+  const got = session.results.filter((r) => r.ok).length;
+  $("#sumTitle").textContent = `${got} з ${session.results.length}`;
+  $("#sumSub").textContent = session.mode === "sprint" ? "за 60 секунд" : `${Math.round((got / session.results.length) * 100)}% вгадано`;
+  const ol = $("#sumList"); ol.innerHTML = "";
+  session.results.forEach((r) => {
+    const li = document.createElement("li");
+    li.textContent = `${r.ok ? "✓" : "✗"} ${r.song.artist} — ${r.song.title} (${r.song.year})`;
+    if (!r.ok) li.className = "miss";
+    ol.appendChild(li);
+  });
+  $("#drillBtn").classList.toggle("hidden", got === session.results.length);
+  session = null;
+  show("summary");
+}
+
+function updateScore() {
+  if (!session) return;
+  const got = session.results.filter((r) => r.ok).length;
+  $("#scoreText").textContent = `${got} / ${session.results.length}`;
+  $("#streakText").textContent = session.streak >= 3 ? `🔥${session.streak}` : "";
+}
+function addHistory(s, ok) {
+  const li = document.createElement("li");
+  li.className = ok ? "got" : "miss";
+  li.textContent = `${s.artist} — ${s.title}`;
+  $("#history").appendChild(li);
+  li.scrollIntoView({ block: "nearest" });
+}
+
+// ---------- YouTube player ----------
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player("yt", {
+    width: "100%", height: "100%",
+    playerVars: { playsinline: 1, rel: 0, modestbranding: 1, controls: 1, fs: 0, iv_load_policy: 3 },
+    events: {
+      onReady: () => { playerReady = true; if (session && session.current) playIntro(true); },
+      onStateChange: onState,
+      onError: () => { $("#tapHint").textContent = "Відео недоступне — пропускаю"; setTimeout(skip, 800); },
+    },
+  });
+};
+
+function onState(e) {
+  const c = session && session.current;
+  if (e.data === YT.PlayerState.PLAYING) {
+    $("#loading").classList.add("hidden");
+    $("#tapHint").textContent = "";
+    if (c && !c.started) c.started = Date.now();
+    startMonitor();
+  }
+}
+
+function playIntro(load) {
+  const c = session && session.current;
+  if (!c || !playerReady) return;
+  c.mode = "intro";
+  $("#progressBar").style.width = "0";
+  if (load) {
+    $("#loading").classList.remove("hidden");
+    player.loadVideoById({ videoId: c.song.yt, startSeconds: 0 });
+    // iOS sometimes refuses programmatic play until the player itself is tapped.
+    clearTimeout(c.tapTimer);
+    c.tapTimer = setTimeout(() => {
+      if (player.getPlayerState() !== YT.PlayerState.PLAYING && session && session.current === c && !c.started)
+        $("#tapHint").textContent = "Торкніться відео, щоб почати";
+    }, 2500);
+  } else {
+    c.replays++;
+    player.seekTo(0, true);
+    player.playVideo();
+  }
+  if (player.unMute) player.unMute();
+}
+
+function playMore() {
+  const c = session && session.current;
+  if (!c || !playerReady) return;
+  c.mode = "more";
+  c.moreUntil = c.song.vocalMs / 1000 + MORE_SECONDS;
+  player.playVideo();
+}
+
+function stopPlayback() {
+  cancelAnimationFrame(raf); raf = 0;
+  if (playerReady && player.pauseVideo) player.pauseVideo();
+}
+
+function startMonitor() {
+  cancelAnimationFrame(raf);
+  const tick = () => {
+    const c = session && session.current;
+    if (!c || !playerReady) return;
+    const t = player.getCurrentTime() || 0;
+    const stopAt = Math.max(0.5, c.song.vocalMs / 1000 - STOP_MARGIN);
+    if (c.mode === "intro") {
+      $("#progressBar").style.width = `${Math.min(100, (t / stopAt) * 100)}%`;
+      if (t >= stopAt) { player.pauseVideo(); player.seekTo(0, true); $("#progressBar").style.width = "100%"; return; }
+    } else if (c.mode === "more" && t >= c.moreUntil) { player.pauseVideo(); return; }
+    if (session.mode === "sprint") {
+      const left = Math.max(0, Math.ceil((session.sprintEnd - Date.now()) / 1000));
+      $("#sprintTimer").textContent = left + "с";
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
+
+// ---------- device niceties ----------
+let wakeLock = null;
+async function requestWakeLock() { try { wakeLock = await navigator.wakeLock?.request("screen"); } catch (e) {} }
+function releaseWakeLock() { try { wakeLock?.release(); } catch (e) {} wakeLock = null; }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && session) requestWakeLock(); });
+function vibrate(p) { try { navigator.vibrate?.(p); } catch (e) {} }
+
+// Swipe on the stage: right = got it, left = missed (after reveal), tap = replay.
+let touch = null;
+$(".stage").addEventListener("touchstart", (e) => { touch = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
+$(".stage").addEventListener("touchend", (e) => {
+  if (!touch || !session || session.mode === "quiz") return;
+  const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
+  touch = null;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    if (!session.current.revealed) reveal();
+    grade(dx > 0);
+  }
+}, { passive: true });
+
+// ---------- keyboard ----------
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "?") { $("#help").classList.toggle("hidden"); return; }
+  if (e.key === "Escape") { if (!$("#help").classList.contains("hidden")) $("#help").classList.add("hidden"); else if (session) endSession(); return; }
+  if (!session) { if (e.key === "Enter" && $("#home").classList.contains("active")) startSession(); return; }
+  const c = session.current;
+  const k = e.key.toLowerCase();
+  if (e.key === " ") { e.preventDefault(); playIntro(false); }
+  else if (e.key === "Enter") { if (session.mode !== "quiz") reveal(); }
+  else if (e.key === "ArrowRight" || k === "j" || k === "о") { if (session.mode !== "quiz") grade(true); }
+  else if (e.key === "ArrowLeft" || k === "f" || k === "а") { if (session.mode !== "quiz") grade(false); }
+  else if (/^[1-4]$/.test(e.key) && session.mode === "quiz") { const b = document.querySelectorAll("#options button")[+e.key - 1]; if (b) b.click(); }
+  else if (k === "m" || k === "ь") { if (c && c.revealed) playMore(); }
+  else if (k === "z" || k === "я") undo();
+  else if (k === "x" || k === "ч") markSong("badIntro");
+  else if (k === "s" || k === "і") skip();
+});
+
+// ---------- stats ----------
+function renderStats() {
+  const log = data.log;
+  const body = $("#statsBody");
+  if (!log.length) { body.innerHTML = "<p class='sub'>Ще немає відповідей. Зіграйте кілька пісень.</p>"; return; }
+  const ok = log.filter((l) => l.ok).length;
+  const times = log.filter((l) => l.ok && l.ms).map((l) => l.ms).sort((a, b) => a - b);
+  const median = times.length ? (times[times.length >> 1] / 1000).toFixed(1) + " с" : "—";
+  const heard = Object.keys(data.songs).filter((id) => byId.has(+id)).length;
+  let html = `<div class="kpis"><div class="kpi"><b>${Math.round((ok / log.length) * 100)}%</b><span>вгадано (${log.length})</span></div>
+    <div class="kpi"><b>${median}</b><span>медіанний час</span></div>
+    <div class="kpi"><b>${heard}/${SONGS.length}</b><span>почуто пісень</span></div></div>`;
+  const byDec = {};
+  log.forEach((l) => { const s = byId.get(l.id); if (!s) return; const d = decadeOf(s.year); (byDec[d] ||= [0, 0]); byDec[d][0] += l.ok ? 1 : 0; byDec[d][1]++; });
+  html += `<div><div class="label">Точність за десятиліттями</div><div class="bars">` +
+    Object.keys(byDec).sort().map((d) => { const [g, n] = byDec[d]; const p = Math.round((g / n) * 100); return `<div class="bar"><span>${decadeLabel(+d)}</span><div class="track"><div class="fill" style="width:${p}%"></div></div><span>${p}%</span></div>`; }).join("") + `</div></div>`;
+  const hard = Object.entries(data.songs).filter(([id, r]) => r.miss > 0 && byId.has(+id)).sort((a, b) => b[1].miss - a[1].miss || a[1].got - b[1].got).slice(0, 15);
+  if (hard.length) html += `<div><div class="label">Найважчі пісні</div><ol class="list">` + hard.map(([id, r]) => { const s = byId.get(+id); return `<li>${esc(s.artist)} — ${esc(s.title)} <span class="sub">(${r.miss}✗ / ${r.got}✓)</span></li>`; }).join("") + `</ol></div>`;
+  const byArtist = {};
+  log.forEach((l) => { const s = byId.get(l.id); if (!s) return; (byArtist[s.artist] ||= [0, 0]); byArtist[s.artist][0] += l.ok ? 0 : 1; byArtist[s.artist][1]++; });
+  const weakA = Object.entries(byArtist).filter(([, v]) => v[1] >= 3).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1]).slice(0, 8);
+  if (weakA.length) html += `<div><div class="label">Слабкі виконавці</div><ol class="list">` + weakA.map(([a, v]) => `<li>${esc(a)} <span class="sub">${Math.round((v[0] / v[1]) * 100)}% помилок</span></li>`).join("") + `</ol></div>`;
+  body.innerHTML = html;
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---------- wiring ----------
+$("#startBtn").onclick = () => startSession();
+$("#backBtn").onclick = () => endSession();
+$("#replayBtn").onclick = () => playIntro(false);
+$("#revealBtn").onclick = reveal;
+$("#gotBtn").onclick = () => grade(true);
+$("#missBtn").onclick = () => grade(false);
+$("#moreBtn").onclick = playMore;
+$("#skipBtn").onclick = skip;
+$("#undoBtn").onclick = undo;
+$("#flagBtn").onclick = () => markSong("badIntro");
+$("#unknownBtn").onclick = () => markSong("unknown");
+$("#againBtn").onclick = () => startSession();
+$("#drillBtn").onclick = () => startSession("mistakes");
+$("#homeBtn").onclick = () => { show("home"); init(); };
+$("#statsBtn").onclick = () => { renderStats(); show("stats"); };
+$("#statsBack").onclick = () => show("home");
+$("#helpClose").onclick = () => $("#help").classList.add("hidden");
+$("#exportBtn").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+  a.download = `vgaday-stats-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+};
+$("#importInput").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (d.songs && d.log) { data = d; save(); renderStats(); } } catch (err) { alert("Не вдалося прочитати файл"); }
+};
+$("#resetBtn").onclick = () => { if (confirm("Скинути всю статистику?")) { data = { songs: {}, log: [], settings: data.settings }; save(); renderStats(); } };
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+init();

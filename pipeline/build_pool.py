@@ -1,0 +1,326 @@
+"""Build public/songs.json automatically.
+
+Steps (all cached in data/cache.json so reruns are incremental):
+  1. Resolve each artist in data/artists.csv on Deezer, take their top tracks.
+  2. Add seed songs from data/seed_songs.csv that Deezer can find.
+  3. Drop live/remix/etc versions, duplicates, songs released before 1991,
+     and keep the most popular ~TARGET songs overall.
+  4. Map each track to a YouTube video via song.link.
+  5. Find when vocals start: the first timed line in LRCLIB synced lyrics.
+"""
+import csv
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+CACHE_PATH = os.path.join(DATA, "cache.json")
+OUT_PATH = os.path.join(ROOT, "public", "songs.json")
+REPORT_PATH = os.path.join(DATA, "report.json")
+
+TARGET = int(os.environ.get("TARGET", "1000"))
+MIN_YEAR, MAX_YEAR = 1991, 2026
+SONGLINK_DELAY = float(os.environ.get("SONGLINK_DELAY", "6.5"))  # free tier: 10 req/min
+TIME_BUDGET = float(os.environ.get("TIME_BUDGET_MIN", "320")) * 60
+UA = "melody-trainer-pipeline/1.0"
+BAD_VERSION = re.compile(
+    r"\b(live|remix|remixed|acoustic|акустика|instrumental|karaoke|minus|мінус|минус|"
+    r"cover|demo|version|версія|версия|edit|mix|reprise|sped up|slowed|unplugged|"
+    r"orchestra version|piano version)\b",
+    re.I,
+)
+
+START = time.time()
+cache = {}
+
+
+def load_cache():
+    global cache
+    if os.path.exists(CACHE_PATH):
+        with open(CACHE_PATH, encoding="utf-8") as f:
+            cache = json.load(f)
+    for k in ("artist", "top", "search", "track", "songlink", "lrclib"):
+        cache.setdefault(k, {})
+
+
+def save_cache():
+    tmp = CACHE_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, indent=0, sort_keys=True)
+    os.replace(tmp, CACHE_PATH)
+
+
+def get_json(url, retries=4, delay=0.0):
+    for attempt in range(retries):
+        if delay:
+            time.sleep(delay)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if e.code == 429:
+                time.sleep(30 * (attempt + 1))
+                continue
+            time.sleep(3 * (attempt + 1))
+        except Exception:
+            time.sleep(3 * (attempt + 1))
+    return None
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKC", s or "").lower()
+    s = s.replace("’", "'").replace("ʼ", "'").replace("`", "'")
+    s = re.sub(r"\(.*?\)|\[.*?\]", "", s)
+    s = re.sub(r"\b(feat|ft)\.?.*$", "", s)
+    return re.sub(r"[^\w']+", " ", s).strip()
+
+
+def deezer(path, **params):
+    q = urllib.parse.urlencode(params)
+    data = get_json(f"https://api.deezer.com/{path}?{q}", delay=0.12)
+    if data and "error" in data:
+        if data["error"].get("code") == 4:  # quota: wait and retry once
+            time.sleep(5)
+            data = get_json(f"https://api.deezer.com/{path}?{q}")
+        else:
+            return None
+    return data
+
+
+def resolve_artist(name):
+    if name in cache["artist"]:
+        return cache["artist"][name]
+    data = deezer("search/artist", q=name, limit=10) or {}
+    best = None
+    for a in data.get("data", []):
+        if norm(a["name"]) == norm(name):
+            if best is None or a.get("nb_fan", 0) > best.get("nb_fan", 0):
+                best = a
+    if best is None and data.get("data"):
+        best = data["data"][0] if norm(name) in norm(data["data"][0]["name"]) else None
+    res = {"id": best["id"], "name": best["name"], "fans": best.get("nb_fan", 0)} if best else None
+    cache["artist"][name] = res
+    return res
+
+
+def track_details(tid):
+    key = str(tid)
+    if key not in cache["track"]:
+        t = deezer(f"track/{tid}")
+        if not t:
+            cache["track"][key] = None
+        else:
+            cache["track"][key] = {
+                "id": t["id"],
+                "title": t.get("title_short") or t["title"],
+                "full_title": t["title"],
+                "artist": t["artist"]["name"],
+                "artist_id": t["artist"]["id"],
+                "album": t.get("album", {}).get("title", ""),
+                "cover": t.get("album", {}).get("cover_medium", ""),
+                "date": t.get("release_date") or t.get("album", {}).get("release_date", ""),
+                "duration": t.get("duration", 0),
+                "rank": t.get("rank", 0),
+                "isrc": t.get("isrc", ""),
+            }
+    return cache["track"][key]
+
+
+def collect_candidates():
+    cands = {}
+    artist_rows = list(csv.DictReader(open(os.path.join(DATA, "artists.csv"), encoding="utf-8")))
+    flags = {}
+    seen_artist_ids = set()
+    for row in artist_rows:
+        quota = int(row["quota"] or 0)
+        if quota <= 0:
+            continue
+        a = resolve_artist(row["artist"])
+        if not a:
+            print("artist not found:", row["artist"])
+            continue
+        if row.get("note"):
+            flags[a["id"]] = row["note"]
+        if a["id"] in seen_artist_ids:
+            continue
+        seen_artist_ids.add(a["id"])
+        key = str(a["id"])
+        if key not in cache["top"]:
+            data = deezer(f"artist/{a['id']}/top", limit=min(100, quota * 3)) or {}
+            cache["top"][key] = [t["id"] for t in data.get("data", [])]
+        for tid in cache["top"][key][: quota * 3]:
+            cands[tid] = {"quota_artist": a["id"], "quota": quota}
+    save_cache()
+
+    for row in csv.DictReader(open(os.path.join(DATA, "seed_songs.csv"), encoding="utf-8")):
+        q = f'artist:"{row["artist"]}" track:"{row["title"]}"'
+        if q not in cache["search"]:
+            data = deezer("search", q=q, limit=5) or {}
+            hit = None
+            for t in data.get("data", []):
+                if norm(t["title_short"]) == norm(row["title"]):
+                    hit = t["id"]
+                    break
+            cache["search"][q] = hit
+        if cache["search"][q]:
+            cands.setdefault(cache["search"][q], {"seed": True})
+    save_cache()
+    return cands, flags
+
+
+def pick_pool(cands, flags):
+    per_artist = {}
+    songs = []
+    seen = set()
+    n = 0
+    for tid, meta in cands.items():
+        t = track_details(tid)
+        n += 1
+        if n % 100 == 0:
+            save_cache()
+        if not t:
+            continue
+        if BAD_VERSION.search(t["full_title"]) or BAD_VERSION.search(t["title"]):
+            continue
+        year = int(t["date"][:4]) if t["date"][:4].isdigit() else 0
+        if year and not (MIN_YEAR <= year <= MAX_YEAR):
+            continue
+        if t["duration"] and t["duration"] < 90:
+            continue
+        key = (norm(t["artist"]), norm(t["title"]))
+        if key in seen:
+            continue
+        seen.add(key)
+        songs.append(dict(t, year=year, seed=bool(meta.get("seed")), flag=flags.get(t["artist_id"], "")))
+    save_cache()
+
+    # Respect per-artist quotas, then keep the most popular overall.
+    quotas = {}
+    for meta in cands.values():
+        if "quota_artist" in meta:
+            quotas[meta["quota_artist"]] = meta["quota"]
+    songs.sort(key=lambda s: -s["rank"])
+    kept = []
+    for s in songs:
+        q = quotas.get(s["artist_id"], 3)
+        c = per_artist.get(s["artist_id"], 0)
+        if c < q or s["seed"]:
+            per_artist[s["artist_id"]] = c + 1
+            kept.append(s)
+    return kept[: int(TARGET * 1.25)]
+
+
+def youtube_id(s):
+    key = str(s["id"])
+    if key not in cache["songlink"]:
+        if time.time() - START > TIME_BUDGET:
+            return None  # leave for the next run
+        url = "https://api.song.link/v1-alpha.1/links?" + urllib.parse.urlencode(
+            {"url": f"https://www.deezer.com/track/{s['id']}", "userCountry": "UA"}
+        )
+        data = get_json(url, delay=SONGLINK_DELAY)
+        vid = None
+        if data:
+            links = data.get("linksByPlatform", {})
+            for p in ("youtubeMusic", "youtube"):
+                if p in links:
+                    m = re.search(r"[?&]v=([\w-]{11})", links[p]["url"])
+                    if m:
+                        vid = m.group(1)
+                        break
+        cache["songlink"][key] = vid
+        save_cache()
+    return cache["songlink"][key]
+
+
+TS = re.compile(r"^\[(\d+):(\d+(?:\.\d+)?)\](.*)$")
+
+
+def vocal_start_ms(s):
+    key = str(s["id"])
+    if key not in cache["lrclib"]:
+        params = {"artist_name": s["artist"], "track_name": s["title"], "album_name": s["album"], "duration": s["duration"]}
+        data = get_json("https://lrclib.net/api/get?" + urllib.parse.urlencode(params), delay=0.2)
+        cands = [data] if data else []
+        if not cands or not cands[0].get("syncedLyrics"):
+            found = get_json(
+                "https://lrclib.net/api/search?" + urllib.parse.urlencode({"artist_name": s["artist"], "track_name": s["title"]}),
+                delay=0.2,
+            ) or []
+            cands = [c for c in found if c.get("syncedLyrics") and abs((c.get("duration") or 0) - s["duration"]) <= 3]
+        ms = None
+        for c in cands:
+            if not c.get("syncedLyrics"):
+                continue
+            for line in c["syncedLyrics"].splitlines():
+                m = TS.match(line.strip())
+                if m and m.group(3).strip():
+                    ms = int((int(m.group(1)) * 60 + float(m.group(2))) * 1000)
+                    break
+            if ms is not None:
+                break
+        cache["lrclib"][key] = ms
+    return cache["lrclib"][key]
+
+
+def main():
+    load_cache()
+    cands, flags = collect_candidates()
+    print("candidates:", len(cands))
+    pool = pick_pool(cands, flags)
+    print("after filtering:", len(pool))
+    out, missing = [], {"no_youtube": 0, "no_lyrics_timing": 0, "pending": 0}
+    for i, s in enumerate(pool):
+        vms = vocal_start_ms(s)
+        if i % 50 == 0:
+            save_cache()
+        if vms is None:
+            missing["no_lyrics_timing"] += 1
+            continue
+        if str(s["id"]) not in cache["songlink"] and time.time() - START > TIME_BUDGET:
+            missing["pending"] += 1
+            continue
+        vid = youtube_id(s)
+        if not vid:
+            missing["no_youtube"] += 1
+            continue
+        out.append({
+            "id": s["id"],
+            "artist": s["artist"],
+            "title": s["title"],
+            "year": s["year"],
+            "cover": s["cover"],
+            "yt": vid,
+            "vocalMs": vms,
+            "hardOnly": vms < 1500,
+            "rank": s["rank"],
+            "flag": s["flag"],
+        })
+        if len(out) >= TARGET:
+            break
+    save_cache()
+    out.sort(key=lambda x: (x["year"], x["artist"]))
+    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    with open(OUT_PATH, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    decades = {}
+    for x in out:
+        d = f"{x['year'] // 10 * 10}s"
+        decades[d] = decades.get(d, 0) + 1
+    report = {"songs": len(out), "by_decade": decades, "skipped": missing, "elapsed_min": round((time.time() - START) / 60, 1)}
+    with open(REPORT_PATH, "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+    print(json.dumps(report, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
