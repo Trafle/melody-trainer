@@ -60,6 +60,14 @@ async function init() {
       updatePoolInfo();
     };
   });
+  if (data.settings.cap === undefined) data.settings.cap = 15;
+  document.querySelectorAll("#caps .chip").forEach((b) => {
+    b.classList.toggle("on", +b.dataset.cap === data.settings.cap);
+    b.onclick = () => {
+      data.settings.cap = +b.dataset.cap; save();
+      document.querySelectorAll("#caps .chip").forEach((x) => x.classList.toggle("on", x === b));
+    };
+  });
   $("#hideFlagged").checked = data.settings.hideFlagged;
   $("#hideFlagged").onchange = (e) => { data.settings.hideFlagged = e.target.checked; save(); updatePoolInfo(); };
   updatePoolInfo();
@@ -315,7 +323,9 @@ function startMonitor() {
     const c = session && session.current;
     if (!c || !playerReady) return;
     const t = player.getCurrentTime() || 0;
-    const stopAt = Math.max(0.5, c.song.vocalMs / 1000 - STOP_MARGIN);
+    const cap = data.settings.cap || 0;
+    let stopAt = Math.max(0.5, c.song.vocalMs / 1000 - STOP_MARGIN);
+    if (cap) stopAt = Math.min(stopAt, cap);
     if (c.mode === "intro") {
       $("#progressBar").style.width = `${Math.min(100, (t / stopAt) * 100)}%`;
       if (t >= stopAt) { player.pauseVideo(); player.seekTo(0, true); $("#progressBar").style.width = "100%"; return; }

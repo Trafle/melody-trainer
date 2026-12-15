@@ -1,10 +1,14 @@
 {
-  "songs": 0,
-  "by_decade": {},
-  "skipped": {
-    "no_youtube": 319,
-    "no_lyrics_timing": 163,
-    "pending": 179
+  "songs": 122,
+  "by_decade": {
+    "2000s": 11,
+    "2010s": 47,
+    "2020s": 64
   },
-  "elapsed_min": 325.2
+  "skipped": {
+    "no_youtube": 8,
+    "no_lyrics_timing": 140,
+    "pending": 321
+  },
+  "elapsed_min": 0.3
 }

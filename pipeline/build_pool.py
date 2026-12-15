@@ -134,6 +134,27 @@ def track_details(tid):
     return cache["track"][key]
 
 
+def original_year(t):
+    """Earliest release year from MusicBrainz (Deezer dates are often reissue dates)."""
+    isrc = t.get("isrc")
+    if not isrc:
+        return 0
+    mb = cache.setdefault("mbyear", {})
+    if isrc not in mb:
+        if time.time() - START > TIME_BUDGET:
+            return 0
+        data = get_json(f"https://musicbrainz.org/ws/2/isrc/{isrc}?inc=releases&fmt=json", delay=1.1)
+        if data is None:
+            return 0  # unreachable or not found now; try again next run
+        years = []
+        for rec in data.get("recordings", []):
+            for d in [rec.get("first-release-date", "")] + [r.get("date", "") for r in rec.get("releases", [])]:
+                if d[:4].isdigit():
+                    years.append(int(d[:4]))
+        mb[isrc] = min(years) if years else 0
+    return mb[isrc]
+
+
 def collect_candidates():
     cands = {}
     artist_rows = list(csv.DictReader(open(os.path.join(DATA, "artists.csv"), encoding="utf-8")))
@@ -191,6 +212,9 @@ def pick_pool(cands, flags):
         if BAD_VERSION.search(t["full_title"]) or BAD_VERSION.search(t["title"]):
             continue
         year = int(t["date"][:4]) if t["date"][:4].isdigit() else 0
+        oy = original_year(t)
+        if oy and (not year or oy < year):
+            year = oy
         if year and not (MIN_YEAR <= year <= MAX_YEAR):
             continue
         if t["duration"] and t["duration"] < 90:
@@ -210,7 +234,9 @@ def pick_pool(cands, flags):
     songs.sort(key=lambda s: -s["rank"])
     kept = []
     for s in songs:
-        q = quotas.get(s["artist_id"], 3)
+        if s["artist_id"] not in quotas:
+            continue  # only artists from the curated list (drops foreign collaborators)
+        q = quotas[s["artist_id"]]
         c = per_artist.get(s["artist_id"], 0)
         if c < q or s["seed"]:
             per_artist[s["artist_id"]] = c + 1
