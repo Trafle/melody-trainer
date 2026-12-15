@@ -27,7 +27,8 @@ function rec(id) { return data.songs[id] || (data.songs[id] = { box: 0, got: 0, 
 
 // ---------- helpers ----------
 const decadeOf = (y) => Math.floor(y / 10) * 10;
-const decadeLabel = (d) => (d === 2020 ? "2020-ті" : `${String(d).slice(2)}-ті`);
+const decadeLabel = (d) => (d === 1990 ? "90-ті" : d === 2000 ? "2000-ні" : `${d}-ті`);
+const plural = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function show(id) { document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id)); }
 
@@ -41,6 +42,12 @@ async function init() {
   const decades = [...new Set(SONGS.map((s) => decadeOf(s.year)))].sort();
   const box = $("#decades");
   box.innerHTML = "";
+  data.settings.decades = data.settings.decades.filter((d) => decades.includes(d));
+  const all = document.createElement("button");
+  all.className = "chip" + (data.settings.decades.length ? "" : " on");
+  all.textContent = "Усі";
+  all.onclick = () => { data.settings.decades = []; box.querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === all)); save(); updatePoolInfo(); };
+  box.appendChild(all);
   decades.forEach((d) => {
     const b = document.createElement("button");
     b.className = "chip" + (data.settings.decades.includes(d) ? " on" : "");
@@ -48,7 +55,9 @@ async function init() {
     b.onclick = () => {
       const i = data.settings.decades.indexOf(d);
       i >= 0 ? data.settings.decades.splice(i, 1) : data.settings.decades.push(d);
-      b.classList.toggle("on"); save(); updatePoolInfo();
+      b.classList.toggle("on");
+      all.classList.toggle("on", !data.settings.decades.length);
+      save(); updatePoolInfo();
     };
     box.appendChild(b);
   });
@@ -68,9 +77,16 @@ async function init() {
       document.querySelectorAll("#caps .chip").forEach((x) => x.classList.toggle("on", x === b));
     };
   });
-  $("#hideFlagged").checked = data.settings.hideFlagged;
-  $("#hideFlagged").onchange = (e) => { data.settings.hideFlagged = e.target.checked; save(); updatePoolInfo(); };
   updatePoolInfo();
+  renderSummary();
+}
+
+function renderSummary() {
+  const log = data.log;
+  const day = new Date().toDateString();
+  $("#sumAcc").textContent = log.length ? Math.round((log.filter((l) => l.ok).length / log.length) * 100) + "%" : "—";
+  $("#sumHeard").textContent = Object.keys(data.songs).filter((id) => byId.has(+id)).length;
+  $("#sumToday").textContent = log.filter((l) => new Date(l.t).toDateString() === day).length;
 }
 
 function pool() {
@@ -87,7 +103,7 @@ function pool() {
 function updatePoolInfo() {
   const n = pool().length;
   $("#poolInfo").textContent = SONGS.length
-    ? (n ? `${n} пісень у добірці` : "У добірці немає пісень — змініть фільтри")
+    ? (n ? `${n} ${plural(n, "пісня", "пісні", "пісень")} у добірці` : "У добірці немає пісень — змініть фільтри")
     : "Список пісень ще будується…";
   $("#startBtn").disabled = !n;
 }
@@ -232,7 +248,7 @@ function markSong(field) {
 function endSession() {
   stopPlayback();
   releaseWakeLock();
-  if (!session || !session.results.length) { session = null; show("home"); updatePoolInfo(); return; }
+  if (!session || !session.results.length) { session = null; show("home"); updatePoolInfo(); renderSummary(); return; }
   const got = session.results.filter((r) => r.ok).length;
   $("#sumTitle").textContent = `${got} з ${session.results.length}`;
   $("#sumSub").textContent = session.mode === "sprint" ? "за 60 секунд" : `${Math.round((got / session.results.length) * 100)}% вгадано`;
@@ -445,6 +461,7 @@ $("#unknownBtn").onclick = () => markSong("unknown");
 $("#againBtn").onclick = () => startSession();
 $("#drillBtn").onclick = () => startSession("mistakes");
 $("#homeBtn").onclick = () => { show("home"); init(); };
+$("#statsBack").addEventListener("click", renderSummary);
 $("#statsBtn").onclick = () => { renderStats(); show("stats"); };
 $("#statsBack").onclick = () => show("home");
 $("#helpClose").onclick = () => $("#help").classList.add("hidden");

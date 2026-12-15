@@ -7,41 +7,55 @@
 <title>Вгадай мелодію · тренер</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="app">
   <!-- Home -->
   <section id="home" class="screen active">
-    <header><h1>Вгадай мелодію</h1><p class="sub">Тренер інтро · 1991–2026</p></header>
-    <div class="group">
-      <div class="label">Роки</div>
-      <div class="chips" id="decades"></div>
+    <div class="home-top">
+      <div class="brand">
+        <div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></div>
+        <div><h1>Вгадай мелодію</h1><p class="sub">Тренер інтро українських хітів</p></div>
+      </div>
+      <button class="icon-btn" id="statsBtn" aria-label="Статистика"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
-    <div class="group">
+
+    <div class="summary-strip" id="summaryStrip">
+      <div><b id="sumAcc">—</b><span>точність</span></div>
+      <div><b id="sumHeard">0</b><span>почуто</span></div>
+      <div><b id="sumToday">0</b><span>сьогодні</span></div>
+    </div>
+
+    <div class="section">
       <div class="label">Режим</div>
-      <div class="chips" id="modes">
-        <button class="chip on" data-mode="free">Тренування</button>
-        <button class="chip" data-mode="quiz">4 варіанти</button>
-        <button class="chip" data-mode="mistakes">Помилки</button>
-        <button class="chip" data-mode="sprint">Спринт 60 с</button>
+      <div class="modes" id="modes">
+        <button class="chip mode" data-mode="free"><span class="m-ico">🎧</span><span class="m-title">Тренування</span><span class="m-sub">Сам оцінюєш, без ліміту</span></button>
+        <button class="chip mode" data-mode="quiz"><span class="m-ico">🎯</span><span class="m-title">4 варіанти</span><span class="m-sub">Обери правильну</span></button>
+        <button class="chip mode" data-mode="mistakes"><span class="m-ico">🔁</span><span class="m-title">Помилки</span><span class="m-sub">Те, що не вгадав</span></button>
+        <button class="chip mode" data-mode="sprint"><span class="m-ico">⚡</span><span class="m-title">Спринт</span><span class="m-sub">60 секунд на швидкість</span></button>
       </div>
     </div>
-    <div class="group">
+
+    <div class="section">
+      <div class="label">Десятиліття</div>
+      <div class="segmented" id="decades"></div>
+    </div>
+
+    <div class="section">
       <div class="label">Довжина інтро</div>
-      <div class="chips" id="caps">
-        <button class="chip" data-cap="10">до 10 с</button>
-        <button class="chip" data-cap="15">до 15 с</button>
-        <button class="chip" data-cap="0">повне</button>
+      <div class="segmented" id="caps">
+        <button class="chip" data-cap="10">10 с</button>
+        <button class="chip" data-cap="15">15 с</button>
+        <button class="chip" data-cap="0">Повне</button>
       </div>
     </div>
-    <div class="group">
-      <label class="toggle"><input type="checkbox" id="hideFlagged"> Без пісень, позначених як чутливі</label>
-    </div>
-    <p class="pool-info" id="poolInfo"></p>
+
     <div class="bottom">
-      <button class="big primary" id="startBtn">Почати</button>
-      <button class="link" id="statsBtn">Статистика</button>
+      <button class="cta" id="startBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span>Почати</span></button>
+      <p class="pool-info" id="poolInfo"></p>
     </div>
   </section>
 
