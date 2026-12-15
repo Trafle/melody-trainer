@@ -13,7 +13,7 @@ concurrency: build-pool
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,8 +21,8 @@ jobs:
           python-version: "3.12"
       - name: Build pool
         env:
-          TARGET: ${{ github.event.inputs.target || '1000' }}
-          TIME_BUDGET_MIN: "60"
+          TARGET: ${{ github.event.inputs.target || '2000' }}
+          TIME_BUDGET_MIN: "150"
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: python pipeline/build_pool.py
       - name: Commit results

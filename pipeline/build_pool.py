@@ -248,6 +248,60 @@ YT_KEY = os.environ.get("YT_API_KEY", "")
 yt_quota_hit = False
 
 
+def yt_get(path, **params):
+    params["key"] = YT_KEY
+    req = urllib.request.Request(f"https://www.googleapis.com/youtube/v3/{path}?" + urllib.parse.urlencode(params), headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def build_channel_index():
+    """Cheap lookups (1 unit per 50 items): learn each artist's YouTube channel from videos we already
+    found, then list that channel's uploads so new songs are matched by title without a 100-unit search."""
+    global yt_quota_hit
+    if not YT_KEY:
+        return
+    chan = cache.setdefault("ytchan", {})      # deezer artist_id -> channelId
+    uploads = cache.setdefault("ytuploads", {})  # channelId -> {norm title: videoId}
+    vid_artist = {}
+    for tid, vid in list(cache.get("yt", {}).items()) + list(cache.get("songlink", {}).items()):
+        t = cache["track"].get(tid)
+        if vid and t and str(t["artist_id"]) not in chan:
+            vid_artist[vid] = str(t["artist_id"])
+    vids = list(vid_artist)
+    try:
+        for i in range(0, len(vids), 50):
+            data = yt_get("videos", part="snippet", id=",".join(vids[i:i + 50]))
+            for it in data.get("items", []):
+                a = vid_artist[it["id"]]
+                sn = it["snippet"]
+                if a not in chan or sn["channelTitle"].endswith(" - Topic"):
+                    chan[a] = sn["channelId"]
+        todo = [c for c in set(chan.values()) if c not in uploads]
+        for c in todo:
+            titles, page = {}, None
+            for _ in range(10):  # up to 500 uploads per channel
+                params = {"part": "snippet", "playlistId": "UU" + c[2:], "maxResults": 50}
+                if page:
+                    params["pageToken"] = page
+                try:
+                    data = yt_get("playlistItems", **params)
+                except urllib.error.HTTPError as e:
+                    if e.code == 403:
+                        raise
+                    break
+                for it in data.get("items", []):
+                    titles.setdefault(norm(it["snippet"]["title"]), it["snippet"]["resourceId"]["videoId"])
+                page = data.get("nextPageToken")
+                if not page:
+                    break
+            uploads[c] = titles
+    except urllib.error.HTTPError as e:
+        if e.code == 403:
+            yt_quota_hit = True
+    save_cache()
+
+
 def youtube_id(s):
     """Find the song's YouTube upload with the YouTube Data API (search costs 100 of 10,000 daily units)."""
     global yt_quota_hit
@@ -255,6 +309,12 @@ def youtube_id(s):
     cached = cache["songlink"].get(key)
     if cached or key in cache.setdefault("yt", {}):
         return cached or cache["yt"][key]
+    c = cache.get("ytchan", {}).get(str(s["artist_id"]))
+    if c and c in cache.get("ytuploads", {}):
+        vid = cache["ytuploads"][c].get(norm(s["title"]))
+        if vid:
+            cache["yt"][key] = vid
+            return vid
     if not YT_KEY or yt_quota_hit or time.time() - START > TIME_BUDGET:
         return None  # left for the next run
     params = {"part": "snippet", "q": f"{s['artist']} {s['title']}", "type": "video", "videoCategoryId": "10",
@@ -365,6 +425,7 @@ def main():
     print("candidates:", len(cands))
     pool = pick_pool(cands, flags)
     print("after filtering:", len(pool))
+    build_channel_index()
     out, missing = [], {"no_youtube": 0, "no_lyrics_timing": 0, "pending": 0}
     excl_path = os.path.join(DATA, "exclude_ids.txt")
     excluded = set()
