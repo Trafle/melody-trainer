@@ -184,6 +184,7 @@ function reveal() {
   const c = session.current;
   if (!c || c.revealed) return;
   c.revealed = true;
+  c.mode = "free"; // after the answer the song plays on without a cut
   c.answerMs = c.started ? Date.now() - c.started : 0;
   const s = c.song;
   $("#cover").src = s.cover || "";
@@ -330,7 +331,8 @@ function togglePause() {
   const c = session && session.current;
   if (!c || !playerReady) return;
   if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
-  else {
+  else if (c.mode !== "intro") player.playVideo();
+  else if (c.mode === "intro") {
     const t = player.getCurrentTime() || 0;
     const cap = data.settings.cap || 0;
     let stopAt = Math.max(0.5, c.song.vocalMs / 1000 - STOP_MARGIN);
@@ -343,8 +345,7 @@ function togglePause() {
 function playMore() {
   const c = session && session.current;
   if (!c || !playerReady) return;
-  c.mode = "more";
-  c.moreUntil = c.song.vocalMs / 1000 + MORE_SECONDS;
+  c.mode = "free";
   player.playVideo();
 }
 
@@ -365,11 +366,11 @@ function startMonitor() {
     if (c.mode === "intro") {
       $("#progressBar").style.width = `${Math.min(100, (t / stopAt) * 100)}%`;
       if (t >= stopAt) {
-        player.pauseVideo(); player.seekTo(0, true); $("#progressBar").style.width = "100%";
+        player.pauseVideo(); $("#progressBar").style.width = "100%";
         $("#veil").classList.remove("playing"); $("#veilText").textContent = "Хто це? Пробіл / «Ще раз» — повторити";
         return;
       }
-    } else if (c.mode === "more" && t >= c.moreUntil) { player.pauseVideo(); return; }
+    }
     if (session.mode === "sprint") {
       const left = Math.max(0, Math.ceil((session.sprintEnd - Date.now()) / 1000));
       $("#sprintTimer").textContent = left + "с";
