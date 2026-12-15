@@ -288,7 +288,7 @@ function reveal() {
   $("#answer").classList.remove("hidden");
   $("#veil").classList.add("off");
   $("#rowGuess").classList.add("hidden");
-  if (session.mode !== "quiz") $("#rowGrade").classList.remove("hidden");
+  if (session.mode !== "quiz") { $("#rowGrade").classList.remove("hidden"); $("#tapHint").textContent = "Вгадав? Натисни ✓ або ✗ — і одразу піде наступна пісня"; }
 }
 
 function grade(ok, delay = 0) {
@@ -389,10 +389,11 @@ window.onYouTubeIframeAPIReady = () => {
 function onState(e) {
   const c = session && session.current;
   $("#pauseBtn").textContent = e.data === YT.PlayerState.PLAYING ? "⏸" : "▶";
+  $("#moreBtn").textContent = e.data === YT.PlayerState.PLAYING ? "⏸ Пауза" : "▶ Слухати";
   if (e.data === YT.PlayerState.PAUSED) $("#veil").classList.remove("playing");
   if (e.data === YT.PlayerState.PLAYING) {
     $("#loading").classList.add("hidden");
-    $("#tapHint").textContent = "";
+    if (!c || !c.revealed) $("#tapHint").textContent = "";
     if (c && !c.started) c.started = Date.now();
     $("#veil").classList.add("playing");
     startMonitor();
@@ -437,7 +438,8 @@ function playMore() {
   const c = session && session.current;
   if (!c || !playerReady) return;
   c.mode = "free";
-  player.playVideo();
+  // After the answer the song keeps playing; this button just pauses / resumes it.
+  if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo(); else player.playVideo();
 }
 
 function stopPlayback() {
