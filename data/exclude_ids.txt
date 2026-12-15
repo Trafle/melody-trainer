@@ -1,0 +1,5 @@
+# Deezer track ids kept out of the pool (not Ukrainian-language)
+1597729392
+1952237137
+3532231051
+3839696951

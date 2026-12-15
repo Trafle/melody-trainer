@@ -366,7 +366,13 @@ def main():
     pool = pick_pool(cands, flags)
     print("after filtering:", len(pool))
     out, missing = [], {"no_youtube": 0, "no_lyrics_timing": 0, "pending": 0}
+    excl_path = os.path.join(DATA, "exclude_ids.txt")
+    excluded = set()
+    if os.path.exists(excl_path):
+        excluded = {int(l) for l in open(excl_path) if l.strip().isdigit()}
     for i, s in enumerate(pool):
+        if s["id"] in excluded:
+            continue
         if text_lang(s["title"]) == "ru" or text_lang(s["artist"]) == "ru":
             missing["not_ukrainian"] = missing.get("not_ukrainian", 0) + 1
             continue
