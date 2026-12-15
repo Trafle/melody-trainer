@@ -277,6 +277,8 @@ window.onYouTubeIframeAPIReady = () => {
 
 function onState(e) {
   const c = session && session.current;
+  $("#pauseBtn").textContent = e.data === YT.PlayerState.PLAYING ? "⏸" : "▶";
+  if (e.data === YT.PlayerState.PAUSED) $("#veil").classList.remove("playing");
   if (e.data === YT.PlayerState.PLAYING) {
     $("#loading").classList.add("hidden");
     $("#tapHint").textContent = "";
@@ -306,6 +308,20 @@ function playIntro(load) {
     player.playVideo();
   }
   if (player.unMute) player.unMute();
+}
+
+function togglePause() {
+  const c = session && session.current;
+  if (!c || !playerReady) return;
+  if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+  else {
+    const t = player.getCurrentTime() || 0;
+    const cap = data.settings.cap || 0;
+    let stopAt = Math.max(0.5, c.song.vocalMs / 1000 - STOP_MARGIN);
+    if (cap) stopAt = Math.min(stopAt, cap);
+    if (c.mode === "intro" && t >= stopAt - 0.05) player.seekTo(0, true); // finished: start over
+    player.playVideo();
+  }
 }
 
 function playMore() {
@@ -380,6 +396,7 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowRight" || k === "j" || k === "о") { if (session.mode !== "quiz") grade(true); }
   else if (e.key === "ArrowLeft" || k === "f" || k === "а") { if (session.mode !== "quiz") grade(false); }
   else if (/^[1-4]$/.test(e.key) && session.mode === "quiz") { const b = document.querySelectorAll("#options button")[+e.key - 1]; if (b) b.click(); }
+  else if (k === "p" || k === "з") togglePause();
   else if (k === "m" || k === "ь") { if (c && c.revealed) playMore(); }
   else if (k === "z" || k === "я") undo();
   else if (k === "x" || k === "ч") markSong("badIntro");
@@ -416,6 +433,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 $("#startBtn").onclick = () => startSession();
 $("#backBtn").onclick = () => endSession();
 $("#replayBtn").onclick = () => playIntro(false);
+$("#pauseBtn").onclick = togglePause;
 $("#revealBtn").onclick = reveal;
 $("#gotBtn").onclick = () => grade(true);
 $("#missBtn").onclick = () => grade(false);

@@ -66,11 +66,12 @@
       <aside class="side">
         <div class="label">Ця сесія</div>
         <ol id="history"></ol>
-        <div class="keys">Пробіл — повтор · Enter — відповідь · → вгадав · ← не вгадав · M — далі слухати · Z — скасувати · X — погане інтро · S — пропустити · ? — довідка</div>
+        <div class="keys">Пробіл — повтор · P — пауза · Enter — відповідь · → вгадав · ← не вгадав · M — далі слухати · Z — скасувати · X — погане інтро · S — пропустити · ? — довідка</div>
       </aside>
     </div>
     <div class="controls" id="controls">
       <div class="row" id="rowGuess">
+        <button class="big pause" id="pauseBtn" aria-label="Пауза">⏸</button>
         <button class="big" id="replayBtn">↻ Ще раз</button>
         <button class="big primary" id="revealBtn">Відповідь</button>
       </div>
@@ -118,6 +119,7 @@
       <tr><td>→ або J</td><td>Вгадав, далі</td></tr>
       <tr><td>← або F</td><td>Не вгадав, далі</td></tr>
       <tr><td>1–4</td><td>Варіант у режимі 4 варіанти</td></tr>
+      <tr><td>P</td><td>Пауза / продовжити</td></tr>
       <tr><td>M</td><td>Слухати далі після відповіді</td></tr>
       <tr><td>Z</td><td>Скасувати останню оцінку</td></tr>
       <tr><td>X</td><td>Позначити погане інтро</td></tr>
