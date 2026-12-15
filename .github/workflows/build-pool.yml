@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "pool-bot"
           git config user.email "pool-bot@users.noreply.github.com"
-          git add data/cache.json data/report.json public/songs.json || true
+          git add data/cache.json data/report.json data/breaks.json public/songs.json || true
           git diff --cached --quiet || git commit -m "Update song pool"
           git pull --rebase -X theirs origin main
           git push

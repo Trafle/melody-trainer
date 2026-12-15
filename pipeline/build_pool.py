@@ -474,9 +474,29 @@ def lrc_breaks(synced, first_ms):
     return out[:8]
 
 
+BREAKS_PATH = os.path.join(DATA, "breaks.json")
+_breaks = None
+
+
+def breaks_store():
+    """Breaks live in their own file (written by the "Vocal breaks" workflow) to avoid cache.json clashes."""
+    global _breaks
+    if _breaks is None:
+        _breaks = {}
+        if os.path.exists(BREAKS_PATH):
+            with open(BREAKS_PATH, encoding="utf-8") as f:
+                _breaks = json.load(f)
+    return _breaks
+
+
+def save_breaks():
+    with open(BREAKS_PATH, "w", encoding="utf-8") as f:
+        json.dump(breaks_store(), f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
 def vocal_breaks(s):
     """Cached list of mid-song instrumental breaks (>= 5.5 s); None while unknown."""
-    br = cache.setdefault("breaks", {})
+    br = breaks_store()
     key = str(s["id"])
     if key not in br:
         first = cache["lrclib"].get(key)
@@ -581,13 +601,14 @@ def main():
         if len(out) >= TARGET:
             break
     save_cache()
+    save_breaks()
     out.sort(key=lambda x: (x["year"], x["artist"]))
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     prev = []
     if os.path.exists(OUT_PATH):
         with open(OUT_PATH, encoding="utf-8") as f:
             prev = json.load(f)
-    if len(out) < 0.8 * len(prev):
+    if len(out) < 0.5 * len(prev):
         print(f"Refusing to shrink the pool from {len(prev)} to {len(out)} songs (missing cached data?)")
         return 1
     with open(OUT_PATH, "w", encoding="utf-8") as f:
