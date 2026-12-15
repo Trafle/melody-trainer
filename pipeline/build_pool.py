@@ -5,7 +5,7 @@ Steps (all cached in data/cache.json so reruns are incremental):
   2. Add seed songs from data/seed_songs.csv that Deezer can find.
   3. Drop live/remix/etc versions, duplicates, songs released before 1991,
      and keep the most popular ~TARGET songs overall.
-  4. Map each track to a YouTube video via song.link.
+  4. Find each track on YouTube (Data API search, ~95 songs per day on the free quota).
   5. Find when vocals start: the first timed line in LRCLIB synced lyrics.
 """
 import csv
@@ -26,7 +26,6 @@ REPORT_PATH = os.path.join(DATA, "report.json")
 
 TARGET = int(os.environ.get("TARGET", "1000"))
 MIN_YEAR, MAX_YEAR = 1991, 2026
-SONGLINK_DELAY = float(os.environ.get("SONGLINK_DELAY", "6.5"))  # free tier: 10 req/min
 TIME_BUDGET = float(os.environ.get("TIME_BUDGET_MIN", "320")) * 60
 UA = "melody-trainer-pipeline/1.0"
 BAD_VERSION = re.compile(
@@ -219,27 +218,52 @@ def pick_pool(cands, flags):
     return kept[: int(TARGET * 1.25)]
 
 
+YT_KEY = os.environ.get("YT_API_KEY", "")
+yt_quota_hit = False
+
+
 def youtube_id(s):
+    """Find the song's YouTube upload with the YouTube Data API (search costs 100 of 10,000 daily units)."""
+    global yt_quota_hit
     key = str(s["id"])
-    if key not in cache["songlink"]:
-        if time.time() - START > TIME_BUDGET:
-            return None  # leave for the next run
-        url = "https://api.song.link/v1-alpha.1/links?" + urllib.parse.urlencode(
-            {"url": f"https://www.deezer.com/track/{s['id']}", "userCountry": "UA"}
-        )
-        data = get_json(url, delay=SONGLINK_DELAY)
-        vid = None
-        if data:
-            links = data.get("linksByPlatform", {})
-            for p in ("youtubeMusic", "youtube"):
-                if p in links:
-                    m = re.search(r"[?&]v=([\w-]{11})", links[p]["url"])
-                    if m:
-                        vid = m.group(1)
-                        break
-        cache["songlink"][key] = vid
-        save_cache()
-    return cache["songlink"][key]
+    cached = cache["songlink"].get(key)
+    if cached or key in cache.setdefault("yt", {}):
+        return cached or cache["yt"][key]
+    if not YT_KEY or yt_quota_hit or time.time() - START > TIME_BUDGET:
+        return None  # left for the next run
+    params = {"part": "snippet", "q": f"{s['artist']} {s['title']}", "type": "video", "videoCategoryId": "10",
+              "maxResults": 8, "regionCode": "UA", "key": YT_KEY}
+    try:
+        req = urllib.request.Request("https://www.googleapis.com/youtube/v3/search?" + urllib.parse.urlencode(params), headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code == 403:
+            yt_quota_hit = True
+            print("YouTube quota reached; the rest waits for the next run")
+        return None
+    except Exception:
+        return None
+    t_norm, a_norm = norm(s["title"]), norm(s["artist"])
+    best = None
+    for it in data.get("items", []):
+        sn = it["snippet"]
+        title, chan = norm(sn["title"]), sn["channelTitle"]
+        if t_norm not in title:
+            continue
+        score = 0
+        if chan.endswith(" - Topic"):
+            score += 3  # album audio, timing matches the synced lyrics
+        if a_norm in norm(chan) or a_norm in title:
+            score += 2
+        if re.search(r"live|концерт|cover|караоке|karaoke|remix|lyric", sn["title"], re.I):
+            score -= 3
+        if best is None or score > best[0]:
+            best = (score, it["id"]["videoId"])
+    vid = best[1] if best and best[0] >= 2 else None
+    cache["yt"][key] = vid
+    save_cache()
+    return vid
 
 
 TS = re.compile(r"^\[(\d+):(\d+(?:\.\d+)?)\](.*)$")
@@ -286,12 +310,10 @@ def main():
         if vms is None:
             missing["no_lyrics_timing"] += 1
             continue
-        if str(s["id"]) not in cache["songlink"] and time.time() - START > TIME_BUDGET:
-            missing["pending"] += 1
-            continue
+        known = cache["songlink"].get(str(s["id"])) or str(s["id"]) in cache.get("yt", {})
         vid = youtube_id(s)
         if not vid:
-            missing["no_youtube"] += 1
+            missing["no_youtube" if known or str(s["id"]) in cache.get("yt", {}) else "pending"] += 1
             continue
         out.append({
             "id": s["id"],
