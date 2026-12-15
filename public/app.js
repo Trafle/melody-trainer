@@ -25,6 +25,57 @@ function load() {
 function save() { localStorage.setItem(STORE, JSON.stringify(data)); if (window.scheduleSync) window.scheduleSync(); }
 function rec(id) { return data.songs[id] || (data.songs[id] = { box: 0, got: 0, miss: 0, last: 0 }); }
 
+
+// ---------- knowledge score ----------
+// Per-song "how well I know it", 0..1, derived only from data.log (so it syncs with the log).
+// 1) Each attempt gets a quality q: a miss is 0; a correct answer scores higher the faster it came
+//    relative to that song's intro, and loses a bit for replays and for multiple choice (easier).
+// 2) Attempts are blended with recency weights (newest counts most) and shrunk toward a prior
+//    until there are enough attempts to trust (Bayesian-style).
+// 3) A memory "stability" in days grows with good answers and collapses on misses (spaced-repetition
+//    style); retention decays with time since the last attempt, so untouched songs fade slowly.
+const K_PRIOR = 0.25, K_PRIOR_W = 0.5, K_RECENCY = 0.7;
+function attemptQuality(l, song) {
+  if (!l.ok) return 0;
+  const intro = Math.max(3000, Math.min(song ? song.vocalMs || 15000 : 15000, (data.settings.cap || 30) * 1000));
+  const tau = Math.max(3500, intro * 0.6);
+  const speed = l.ms > 0 ? Math.exp(-Math.max(0, l.ms - 1200) / tau) : 0.6;
+  let q = 0.45 + 0.55 * speed;
+  q *= Math.pow(0.88, Math.min(4, l.replays || 0));
+  if (l.mode === "quiz") q *= 0.8;
+  return q;
+}
+let knowCache = null;
+function knowledgeMap() {
+  const key = data.log.length + ":" + (data.log.length ? data.log[data.log.length - 1].t : 0) + ":" + Math.floor(Date.now() / 36e5);
+  if (knowCache && knowCache.key === key) return knowCache.map;
+  const per = new Map();
+  for (const l of data.log) { let a = per.get(l.id); if (!a) per.set(l.id, (a = [])); a.push(l); }
+  const now = Date.now(), map = new Map();
+  for (const [id, arr] of per) {
+    arr.sort((a, b) => a.t - b.t);
+    const song = byId.get(id);
+    let sw = 0, sq = 0, stab = 1, okN = 0;
+    arr.forEach((l, i) => {
+      const q = attemptQuality(l, song);
+      const w = Math.pow(K_RECENCY, arr.length - 1 - i);
+      sw += w; sq += w * q;
+      if (l.ok) { okN++; stab = Math.min(365, stab * (1.6 + 1.6 * q)); } else stab = Math.max(0.5, stab * 0.3);
+    });
+    const mean = (sq + K_PRIOR * K_PRIOR_W) / (sw + K_PRIOR_W);
+    const days = (now - arr[arr.length - 1].t) / 864e5;
+    const retention = Math.exp(-days / stab);
+    const score = mean * (0.55 + 0.45 * retention);
+    const fast = arr.filter((l) => l.ok && l.ms > 0).map((l) => l.ms).sort((a, b) => a - b);
+    map.set(id, { score, n: arr.length, ok: okN, stab, retention, last: arr[arr.length - 1].t, bestMs: fast[0] || 0 });
+  }
+  knowCache = { key, map };
+  return map;
+}
+const knowOf = (id) => knowledgeMap().get(id) || null;
+const KNOW_BANDS = [[0.8, "Знаю напам'ять", "k4"], [0.6, "Добре", "k3"], [0.35, "Так собі", "k2"], [0, "Слабо", "k1"]];
+const bandOf = (sc) => KNOW_BANDS.find(([t]) => sc >= t);
+
 // ---------- helpers ----------
 const decadeOf = (y) => Math.floor(y / 10) * 10;
 const decadeLabel = (d) => (d === 1990 ? "90-ті" : d === 2000 ? "2000-ні" : `${d}-ті`);
@@ -125,7 +176,8 @@ function pickSong() {
   const fresh = session.pool.filter((s) => !session.played.has(s.id));
   if (!fresh.length) return null;
   // ~30% of the time revisit a weak song (Leitner box 1-2) if any.
-  const weak = fresh.filter((s) => { const r = data.songs[s.id]; return r && r.miss > 0 && r.box <= 2; });
+  const km = knowledgeMap();
+  const weak = fresh.filter((s) => { const k = km.get(s.id); const r = data.songs[s.id]; return (k && k.score < 0.45) || (r && r.miss > 0 && r.box <= 2); });
   if (weak.length && Math.random() < 0.3) return weak[(Math.random() * weak.length) | 0];
   // Prefer songs not seen recently.
   const scored = fresh.map((s) => { const r = data.songs[s.id]; const age = r ? now - r.last : 1e12; return [s, Math.random() * Math.min(age, 1e10) * (1 + 0.5 * (5 - (r ? r.box : 0)))]; });
@@ -191,6 +243,8 @@ function reveal() {
   $("#ansTitle").textContent = s.title;
   $("#ansArtist").textContent = s.artist;
   $("#ansYear").textContent = s.year || "";
+  const k = knowOf(s.id);
+  $("#ansKnow").innerHTML = k ? `<div class="kbar ${bandOf(k.score)[2]}"><i style="width:${Math.round(k.score * 100)}%"></i></div><span>знання ${Math.round(k.score * 100)}%</span>` : `<span>нова пісня</span>`;
   $("#answer").classList.remove("hidden");
   $("#veil").classList.add("off");
   $("#rowGuess").classList.add("hidden");
@@ -432,6 +486,21 @@ function renderStats() {
   let html = `<div class="kpis"><div class="kpi"><b>${Math.round((ok / log.length) * 100)}%</b><span>вгадано (${log.length})</span></div>
     <div class="kpi"><b>${median}</b><span>медіанний час</span></div>
     <div class="kpi"><b>${heard}/${SONGS.length}</b><span>почуто пісень</span></div></div>`;
+  const km = knowledgeMap();
+  const known = SONGS.map((s) => km.get(s.id)).filter(Boolean);
+  const avgK = known.length ? known.reduce((a, k) => a + k.score, 0) / known.length : 0;
+  const counts = KNOW_BANDS.map(([t, name, cls]) => [name, cls, known.filter((k) => bandOf(k.score)[2] === cls).length]);
+  const total = SONGS.length || 1;
+  html += `<div><div class="label">Знання пісень · середнє ${Math.round(avgK * 100)}%</div>
+    <div class="kdist">${counts.map(([, cls, n]) => `<i class="${cls}" style="flex:${n}"></i>`).join("")}<i class="k0" style="flex:${SONGS.length - known.length}"></i></div>
+    <div class="klegend">${counts.map(([name, cls, n]) => `<span><b class="${cls}"></b>${name} ${n}</span>`).join("")}<span><b class="k0"></b>Не чув ${SONGS.length - known.length}</span></div>
+    <button class="link" id="openSongs2">Усі пісні зі шкалою знання →</button></div>`;
+  const ranked = SONGS.filter((s) => km.get(s.id)).sort((a, b) => km.get(b.id).score - km.get(a.id).score);
+  const row = (s) => { const k = km.get(s.id); return `<li>${esc(s.artist)} — ${esc(s.title)} <span class="sub">${Math.round(k.score * 100)}%</span></li>`; };
+  if (ranked.length >= 4) {
+    html += `<div class="two"><div><div class="label">Знаєш найкраще</div><ol class="list">${ranked.slice(0, 5).map(row).join("")}</ol></div>
+      <div><div class="label">Варто повторити</div><ol class="list">${ranked.slice(-5).reverse().map(row).join("")}</ol></div></div>`;
+  }
   const byDec = {};
   log.forEach((l) => { const s = byId.get(l.id); if (!s) return; const d = decadeOf(s.year); (byDec[d] ||= [0, 0]); byDec[d][0] += l.ok ? 1 : 0; byDec[d][1]++; });
   html += `<div><div class="label">Точність за десятиліттями</div><div class="bars">` +
@@ -443,6 +512,35 @@ function renderStats() {
   const weakA = Object.entries(byArtist).filter(([, v]) => v[1] >= 3).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1]).slice(0, 8);
   if (weakA.length) html += `<div><div class="label">Слабкі виконавці</div><ol class="list">` + weakA.map(([a, v]) => `<li>${esc(a)} <span class="sub">${Math.round((v[0] / v[1]) * 100)}% помилок</span></li>`).join("") + `</ol></div>`;
   body.innerHTML = html;
+  const o2 = $("#openSongs2"); if (o2) o2.onclick = openSongs;
+}
+
+// ---------- song list ----------
+let songSort = "know-asc";
+function openSongs() { renderSongs(); show("songs"); }
+function renderSongs() {
+  const km = knowledgeMap();
+  const q = ($("#songSearch").value || "").trim().toLowerCase();
+  let list = SONGS.filter((s) => !q || (s.artist + " " + s.title).toLowerCase().includes(q));
+  const sc = (s) => { const k = km.get(s.id); return k ? k.score : -1; };
+  const cmp = {
+    "know-asc": (a, b) => (sc(a) < 0) - (sc(b) < 0) || sc(a) - sc(b),
+    "know-desc": (a, b) => sc(b) - sc(a),
+    "year": (a, b) => a.year - b.year || a.artist.localeCompare(b.artist, "uk"),
+    "artist": (a, b) => a.artist.localeCompare(b.artist, "uk") || a.title.localeCompare(b.title, "uk"),
+  }[songSort];
+  list.sort(cmp);
+  const heard = SONGS.filter((s) => km.get(s.id)).length;
+  $("#songsCount").textContent = `${heard} з ${SONGS.length} почуто`;
+  $("#songList").innerHTML = list.map((s) => {
+    const k = km.get(s.id);
+    const p = k ? Math.round(k.score * 100) : 0;
+    const cls = k ? bandOf(k.score)[2] : "k0";
+    const meta = k ? `${p}% · ${k.ok}/${k.n} ✓${k.bestMs ? ` · найшвидше ${(k.bestMs / 1000).toFixed(1)} с` : ""}` : "ще не грали";
+    return `<li class="song-row"><img loading="lazy" src="${esc(s.cover || "")}" alt="">
+      <div class="sr-main"><div class="sr-title">${esc(s.title)}</div><div class="sr-artist">${esc(s.artist)} · ${s.year || ""}</div>
+      <div class="kbar ${cls}"><i style="width:${p}%"></i></div><div class="sr-meta">${meta}</div></div></li>`;
+  }).join("") || `<li class="sub">Нічого не знайдено</li>`;
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -465,6 +563,14 @@ $("#homeBtn").onclick = () => { show("home"); init(); };
 $("#statsBack").addEventListener("click", renderSummary);
 $("#statsBtn").onclick = () => { renderStats(); show("stats"); };
 $("#statsBack").onclick = () => show("home");
+$("#songsBtn").onclick = openSongs;
+$("#songsBack").onclick = () => show("home");
+$("#songSearch").oninput = renderSongs;
+document.querySelectorAll("#songSort .chip").forEach((b) => b.onclick = () => {
+  songSort = b.dataset.sort;
+  document.querySelectorAll("#songSort .chip").forEach((x) => x.classList.toggle("on", x === b));
+  renderSongs();
+});
 $("#helpClose").onclick = () => $("#help").classList.add("hidden");
 $("#exportBtn").onclick = () => {
   const a = document.createElement("a");

@@ -21,6 +21,7 @@
         <div><h1>ВММ</h1><p class="sub">Вгадай мелодію Марічка</p></div>
       </div>
       <div class="top-actions"><div id="account"></div>
+      <button class="icon-btn" id="songsBtn" aria-label="Мої пісні"><svg viewBox="0 0 24 24"><path d="M4 6h11M4 12h11M4 18h7M19 4v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="16.5" r="2.5" fill="currentColor"/></svg></button>
       <button class="icon-btn" id="statsBtn" aria-label="Статистика"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     </div>
 
@@ -73,7 +74,7 @@
         <div class="progress"><div id="progressBar"></div></div>
         <div id="answer" class="answer hidden">
           <img id="cover" alt="">
-          <div><div class="title" id="ansTitle"></div><div class="artist" id="ansArtist"></div><div class="year" id="ansYear"></div></div>
+          <div><div class="title" id="ansTitle"></div><div class="artist" id="ansArtist"></div><div class="year" id="ansYear"></div><div class="ans-know" id="ansKnow"></div></div>
         </div>
         <div id="options" class="options hidden"></div>
         <div class="hint" id="tapHint"></div>
@@ -124,6 +125,18 @@
       <label class="link">Імпорт<input type="file" id="importInput" accept="application/json" hidden></label>
       <button class="link danger" id="resetBtn">Скинути</button>
     </div>
+  </section>
+
+  <section id="songs" class="screen">
+    <div class="topbar"><button class="icon" id="songsBack" aria-label="Назад">←</button><div class="score">Мої пісні</div><div class="sub" id="songsCount"></div></div>
+    <input id="songSearch" class="search" type="search" placeholder="Пошук пісні або виконавця" autocomplete="off">
+    <div class="segmented" id="songSort">
+      <button class="chip on" data-sort="know-asc">Слабкі</button>
+      <button class="chip" data-sort="know-desc">Найкращі</button>
+      <button class="chip" data-sort="artist">А–Я</button>
+      <button class="chip" data-sort="year">Рік</button>
+    </div>
+    <ul id="songList" class="song-list"></ul>
   </section>
 
   <div id="accountModal" class="modal hidden"><div class="card">
