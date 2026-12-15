@@ -464,12 +464,12 @@ def lrc_breaks(synced, first_ms):
         if t < first_ms:
             continue
         if text:
-            est = min(7000, max(1500, 800 + 75 * len(text)))
-            start = t + est + 400
+            est = min(8000, max(2000, 1000 + 85 * len(text)))  # conservative: held notes run long
+            start = t + est + 1000
         else:
             start = t + 200
         end = t2 - 350
-        if end - start >= 5500:
+        if 5500 <= end - start <= 45000:  # longer gaps usually mean untranscribed lyrics
             out.append([start, end])
     return out[:8]
 
