@@ -82,3 +82,16 @@ header h1 { margin: 24px 0 0; font-size: 28px; }
   .controls { max-width: calc(100% - 304px); }
   .bottom { flex-direction: row; max-width: 600px; }
 }
+
+/* Veil hides the video (cover and title) until the answer is revealed.
+   pointer-events: none lets a tap reach the player so iOS can start playback. */
+.veil { position: absolute; inset: 0; background: #1b1e25; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; pointer-events: none; z-index: 2; }
+.veil.off { display: none; }
+.veil-text { color: var(--muted); font-size: 15px; }
+.eq { display: flex; gap: 6px; align-items: flex-end; height: 48px; }
+.eq i { width: 8px; height: 10px; background: var(--accent); border-radius: 3px; }
+.veil.playing .eq i { animation: eq 0.9s ease-in-out infinite; }
+.eq i:nth-child(2) { animation-delay: .15s !important; } .eq i:nth-child(3) { animation-delay: .3s !important; }
+.eq i:nth-child(4) { animation-delay: .45s !important; } .eq i:nth-child(5) { animation-delay: .6s !important; }
+@keyframes eq { 0%,100% { height: 10px; } 50% { height: 48px; } }
+.loading { z-index: 3; }

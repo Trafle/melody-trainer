@@ -124,6 +124,8 @@ function nextSong() {
   session.played.add(s.id);
   session.current = { song: s, started: 0, replays: 0, revealed: false, graded: false };
   $("#answer").classList.add("hidden");
+  $("#veil").classList.remove("off", "playing");
+  $("#veilText").textContent = "Слухай…";
   $("#rowGuess").classList.remove("hidden");
   $("#rowGrade").classList.add("hidden");
   $("#tapHint").textContent = "";
@@ -173,6 +175,7 @@ function reveal() {
   $("#ansArtist").textContent = s.artist;
   $("#ansYear").textContent = s.year || "";
   $("#answer").classList.remove("hidden");
+  $("#veil").classList.add("off");
   $("#rowGuess").classList.add("hidden");
   if (session.mode !== "quiz") $("#rowGrade").classList.remove("hidden");
 }
@@ -278,6 +281,7 @@ function onState(e) {
     $("#loading").classList.add("hidden");
     $("#tapHint").textContent = "";
     if (c && !c.started) c.started = Date.now();
+    $("#veil").classList.add("playing");
     startMonitor();
   }
 }
@@ -294,7 +298,7 @@ function playIntro(load) {
     clearTimeout(c.tapTimer);
     c.tapTimer = setTimeout(() => {
       if (player.getPlayerState() !== YT.PlayerState.PLAYING && session && session.current === c && !c.started)
-        $("#tapHint").textContent = "Торкніться відео, щоб почати";
+        $("#tapHint").textContent = "Торкніться темного поля, щоб почати";
     }, 2500);
   } else {
     c.replays++;
@@ -328,7 +332,11 @@ function startMonitor() {
     if (cap) stopAt = Math.min(stopAt, cap);
     if (c.mode === "intro") {
       $("#progressBar").style.width = `${Math.min(100, (t / stopAt) * 100)}%`;
-      if (t >= stopAt) { player.pauseVideo(); player.seekTo(0, true); $("#progressBar").style.width = "100%"; return; }
+      if (t >= stopAt) {
+        player.pauseVideo(); player.seekTo(0, true); $("#progressBar").style.width = "100%";
+        $("#veil").classList.remove("playing"); $("#veilText").textContent = "Хто це? Пробіл / «Ще раз» — повторити";
+        return;
+      }
     } else if (c.mode === "more" && t >= c.moreUntil) { player.pauseVideo(); return; }
     if (session.mode === "sprint") {
       const left = Math.max(0, Math.ceil((session.sprintEnd - Date.now()) / 1000));
