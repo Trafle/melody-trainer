@@ -1,0 +1,10 @@
+name: Debug lookups
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -m 20 -w "\nHTTP %{http_code}\n" "https://api.song.link/v1-alpha.1/links?url=https%3A%2F%2Fwww.deezer.com%2Ftrack%2F3135556&userCountry=UA" | head -c 1500; echo
+          curl -s -m 20 -w "\nHTTP %{http_code}\n" "https://api.song.link/v1-alpha.1/links?url=https%3A%2F%2Fwww.deezer.com%2Ftrack%2F3135556" | head -c 1500; echo
+          curl -s -m 20 -A "Mozilla/5.0" -w "\nHTTP %{http_code}\n" "https://api.song.link/v1-alpha.1/links?url=https%3A%2F%2Fwww.deezer.com%2Ftrack%2F3135556" | head -c 800; echo
