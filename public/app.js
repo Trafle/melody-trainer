@@ -37,7 +37,7 @@ function rec(id) { return data.songs[id] || (data.songs[id] = { box: 0, got: 0, 
 const K_PRIOR = 0.25, K_PRIOR_W = 0.5, K_RECENCY = 0.7;
 function attemptQuality(l, song) {
   if (!l.ok) return 0;
-  const intro = Math.max(3000, Math.min(song ? song.vocalMs || 15000 : 15000, (data.settings.cap || 30) * 1000));
+  const intro = Math.max(3000, l.clipMs || Math.min(song ? song.vocalMs || 15000 : 15000, (data.settings.cap || 30) * 1000));
   const tau = Math.max(3500, intro * 0.6);
   const speed = l.ms > 0 ? Math.exp(-Math.max(0, l.ms - 1200) / tau) : 0.6;
   let q = 0.45 + 0.55 * speed;
@@ -89,9 +89,10 @@ function show(id) { document.querySelectorAll(".screen").forEach((s) => s.classL
 
 // ---------- home ----------
 async function init() {
+  if (!data.settings.v2) { data.settings.v2 = 1; if (data.settings.mode === "mistakes") data.settings.mode = "free"; save(); }
   try {
     const r = await fetch("songs.json", { cache: "no-cache" });
-    SONGS = (await r.json()).filter((s) => !s.hardOnly);
+    SONGS = (await r.json()).filter((s) => !s.hardOnly || (s.breaks && s.breaks.length));
   } catch (e) { SONGS = []; }
   byId = new Map(SONGS.map((s) => [s.id, s]));
   const decades = [...new Set(SONGS.map((s) => decadeOf(s.year)))].sort();
@@ -124,6 +125,18 @@ async function init() {
       updatePoolInfo();
     };
   });
+  if (!data.settings.part) data.settings.part = "intro";
+  const hasBreaks = SONGS.some((s) => s.breaks && s.breaks.length);
+  $("#partsSection").classList.toggle("hidden", !hasBreaks);
+  if (!hasBreaks) data.settings.part = "intro";
+  document.querySelectorAll("#parts .chip").forEach((b) => {
+    b.classList.toggle("on", b.dataset.part === data.settings.part);
+    b.onclick = () => {
+      data.settings.part = b.dataset.part; save();
+      document.querySelectorAll("#parts .chip").forEach((x) => x.classList.toggle("on", x === b));
+      updatePoolInfo();
+    };
+  });
   if (data.settings.cap === undefined) data.settings.cap = 15;
   document.querySelectorAll("#caps .chip").forEach((b) => {
     b.classList.toggle("on", +b.dataset.cap === data.settings.cap);
@@ -144,31 +157,36 @@ function renderSummary() {
   $("#sumToday").textContent = log.filter((l) => new Date(l.t).toDateString() === day).length;
 }
 
-function pool() {
+function pool(mode = data.settings.mode) {
   const ds = data.settings.decades;
   return SONGS.filter((s) => {
     const r = data.songs[s.id];
     if (r && (r.unknown || r.badIntro)) return false;
     if (data.settings.hideFlagged && s.flag) return false;
     if (ds.length && !ds.includes(decadeOf(s.year))) return false;
-    if (data.settings.mode === "mistakes") return r && r.miss > 0 && r.box <= 2;
+    const part = data.settings.part || "intro";
+    if (part === "intro" && s.hardOnly) return false;
+    if (part === "middle" && !(s.breaks && s.breaks.length)) return false;
+    if (mode === "mistakes") return r && r.miss > 0 && r.box <= 2;
     return true;
   });
 }
 function updatePoolInfo() {
   const n = pool().length;
   $("#poolInfo").textContent = SONGS.length
-    ? (n ? `${n} ${plural(n, "пісня", "пісні", "пісень")} у добірці` : "У добірці немає пісень — змініть фільтри")
+    ? (n ? `${n} ${plural(n, "пісня", "пісні", "пісень")} у добірці` + (n < 15 ? " — мало, оберіть «Усі» або інше десятиліття" : "") : "У добірці немає пісень — змініть фільтри")
     : "Список пісень ще будується…";
   $("#startBtn").disabled = !n;
 }
 
 // ---------- session ----------
 function startSession(modeOverride) {
-  if (modeOverride) data.settings.mode = modeOverride;
-  const p = pool();
+  // A one-off drill ("Тренувати помилки") must not change the saved mode: it used to stick,
+  // and every later session then replayed only those few missed songs.
+  const mode = modeOverride || data.settings.mode;
+  const p = pool(mode);
   if (!p.length) return;
-  session = { mode: data.settings.mode, pool: p, played: new Set(), results: [], current: null, undo: [], streak: 0, sprintEnd: 0 };
+  session = { mode, pool: p, played: new Set(), results: [], current: null, undo: [], streak: 0, sprintEnd: 0 };
   if (session.mode === "sprint") session.sprintEnd = Date.now() + SPRINT_SECONDS * 1000;
   show("play");
   requestWakeLock();
@@ -189,15 +207,33 @@ function pickSong() {
   return scored[0][0];
 }
 
+// Which part of the song to play: the intro (0 s up to the first sung line) or a vocal-free break.
+function chooseClip(s) {
+  const part = data.settings.part || "intro";
+  const br = s.breaks || [];
+  const useBreak = br.length && (part === "middle" || s.hardOnly || (part === "mix" && Math.random() < 0.5));
+  const cap = data.settings.cap || 0;
+  if (useBreak) {
+    const [a, b] = br[(Math.random() * br.length) | 0];
+    const start = a / 1000;
+    let end = b / 1000;
+    if (cap) end = Math.min(end, start + cap);
+    return { kind: "mid", start, end };
+  }
+  let end = Math.max(0.5, s.vocalMs / 1000 - STOP_MARGIN);
+  if (cap) end = Math.min(end, cap);
+  return { kind: "intro", start: 0, end };
+}
+
 function nextSong() {
   if (session.mode === "sprint" && Date.now() >= session.sprintEnd) return endSession();
   const s = pickSong();
   if (!s) return endSession();
   session.played.add(s.id);
-  session.current = { song: s, started: 0, replays: 0, revealed: false, graded: false };
+  session.current = { song: s, started: 0, replays: 0, revealed: false, graded: false, clip: chooseClip(s) };
   $("#answer").classList.add("hidden");
   $("#veil").classList.remove("off", "playing");
-  $("#veilText").textContent = "Слухай…";
+  $("#veilText").textContent = session.current.clip.kind === "mid" ? "Слухай: фрагмент із середини…" : "Слухай…";
   $("#rowGuess").classList.remove("hidden");
   $("#rowGrade").classList.add("hidden");
   $("#tapHint").textContent = "";
@@ -265,7 +301,7 @@ function grade(ok, delay = 0) {
   if (ok) { r.got++; r.box = Math.min(5, r.box + (c.replays === 0 ? 1 : 0) + 1 - (c.replays > 2 ? 1 : 0)); session.streak++; }
   else { r.miss++; r.box = 1; session.streak = 0; }
   r.last = Date.now();
-  data.log.push({ id: c.song.id, ok, ms: c.answerMs || 0, replays: c.replays, t: Date.now(), mode: session.mode });
+  data.log.push({ id: c.song.id, ok, ms: c.answerMs || 0, replays: c.replays, t: Date.now(), mode: session.mode, part: c.clip.kind, clipMs: Math.round((c.clip.end - c.clip.start) * 1000) });
   if (data.log.length > 20000) data.log.splice(0, data.log.length - 20000);
   save();
   session.results.push({ song: c.song, ok });
@@ -370,7 +406,7 @@ function playIntro(load) {
   $("#progressBar").style.width = "0";
   if (load) {
     $("#loading").classList.remove("hidden");
-    player.loadVideoById({ videoId: c.song.yt, startSeconds: 0 });
+    player.loadVideoById({ videoId: c.song.yt, startSeconds: c.clip.start });
     // iOS sometimes refuses programmatic play until the player itself is tapped.
     clearTimeout(c.tapTimer);
     c.tapTimer = setTimeout(() => {
@@ -379,7 +415,7 @@ function playIntro(load) {
     }, 2500);
   } else {
     c.replays++;
-    player.seekTo(0, true);
+    player.seekTo(c.clip.start, true);
     player.playVideo();
   }
   if (player.unMute) player.unMute();
@@ -392,10 +428,7 @@ function togglePause() {
   else if (c.mode !== "intro") player.playVideo();
   else if (c.mode === "intro") {
     const t = player.getCurrentTime() || 0;
-    const cap = data.settings.cap || 0;
-    let stopAt = Math.max(0.5, c.song.vocalMs / 1000 - STOP_MARGIN);
-    if (cap) stopAt = Math.min(stopAt, cap);
-    if (c.mode === "intro" && t >= stopAt - 0.05) player.seekTo(0, true); // finished: start over
+    if (t >= c.clip.end - 0.05 || t < c.clip.start - 0.5) player.seekTo(c.clip.start, true); // finished: start over
     player.playVideo();
   }
 }
@@ -418,12 +451,10 @@ function startMonitor() {
     const c = session && session.current;
     if (!c || !playerReady) return;
     const t = player.getCurrentTime() || 0;
-    const cap = data.settings.cap || 0;
-    let stopAt = Math.max(0.5, c.song.vocalMs / 1000 - STOP_MARGIN);
-    if (cap) stopAt = Math.min(stopAt, cap);
+    const { start, end } = c.clip;
     if (c.mode === "intro") {
-      $("#progressBar").style.width = `${Math.min(100, (t / stopAt) * 100)}%`;
-      if (t >= stopAt) {
+      $("#progressBar").style.width = `${Math.max(0, Math.min(100, ((t - start) / (end - start)) * 100))}%`;
+      if (t >= end) {
         player.pauseVideo(); $("#progressBar").style.width = "100%";
         $("#veil").classList.remove("playing"); $("#veilText").textContent = "Хто це? Пробіл / «Ще раз» — повторити";
         return;

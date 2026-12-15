@@ -382,6 +382,52 @@ def vocal_start_ms(s):
     return cache["lrclib"][key]
 
 
+def lrc_breaks(synced, first_ms):
+    """Vocal-free stretches after the first sung line, as [[start_ms, end_ms], ...].
+    LRC lines carry only start times, so a line's sung length is estimated from its text;
+    an empty timestamped line marks where vocals stop."""
+    lines = []
+    for line in synced.splitlines():
+        m = TS.match(line.strip())
+        if m:
+            lines.append((int((int(m.group(1)) * 60 + float(m.group(2))) * 1000), m.group(3).strip()))
+    lines.sort()
+    out = []
+    for (t, text), (t2, _) in zip(lines, lines[1:]):
+        if t < first_ms:
+            continue
+        if text:
+            est = min(7000, max(1500, 800 + 75 * len(text)))
+            start = t + est + 400
+        else:
+            start = t + 200
+        end = t2 - 350
+        if end - start >= 5500:
+            out.append([start, end])
+    return out[:8]
+
+
+def vocal_breaks(s):
+    """Cached list of mid-song instrumental breaks (>= 5.5 s); None while unknown."""
+    br = cache.setdefault("breaks", {})
+    key = str(s["id"])
+    if key not in br:
+        first = cache["lrclib"].get(key)
+        if first is None:
+            return None
+        params = {"artist_name": s["artist"], "track_name": s["title"], "album_name": s["album"], "duration": s["duration"]}
+        data = get_json("https://lrclib.net/api/get?" + urllib.parse.urlencode(params), delay=0.2)
+        cands = [data] if data and data.get("syncedLyrics") else []
+        if not cands:
+            found = get_json("https://lrclib.net/api/search?" + urllib.parse.urlencode(
+                {"artist_name": s["artist"], "track_name": s["title"]}), delay=0.2)
+            if found is None and data is None:
+                return None  # offline: try again next run
+            cands = [c for c in (found or []) if c.get("syncedLyrics") and abs((c.get("duration") or 0) - s["duration"]) <= 3]
+        br[key] = lrc_breaks(cands[0]["syncedLyrics"], first) if cands else []
+    return br[key]
+
+
 RU_ONLY = set("ыэъё")
 UK_ONLY = set("іїєґ")
 
@@ -459,6 +505,7 @@ def main():
             "cover": s["cover"],
             "yt": vid,
             "vocalMs": vms,
+            "breaks": vocal_breaks(s) or [],
             "hardOnly": vms < 1500,
             "rank": s["rank"],
             "flag": s["flag"],
