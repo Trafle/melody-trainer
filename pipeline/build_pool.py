@@ -302,23 +302,89 @@ def build_channel_index():
     save_cache()
 
 
+# Video checks live in their own file so they never clash with the Actions run's cache.json commits.
+VERIFY_PATH = os.path.join(DATA, "yt_verify.json")
+verify = {"dur": {}, "fix": {}}
+if os.path.exists(VERIFY_PATH):
+    with open(VERIFY_PATH, encoding="utf-8") as _f:
+        verify.update(json.load(_f))
+
+
+def save_verify():
+    with open(VERIFY_PATH, "w", encoding="utf-8") as f:
+        json.dump(verify, f, ensure_ascii=False, indent=0, sort_keys=True)
+
+
+def iso_seconds(d):
+    m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or "")
+    if not m:
+        return None
+    dd, h, mi, se = [int(x or 0) for x in m.groups()]
+    return dd * 86400 + h * 3600 + mi * 60 + se
+
+
+def fetch_durations(vids):
+    """Video lengths in seconds (1 unit per 50 videos), cached."""
+    todo = [v for v in dict.fromkeys(vids) if v and v not in verify["dur"]]
+    if not YT_KEY:
+        return
+    for i in range(0, len(todo), 50):
+        try:
+            data = yt_get("videos", part="contentDetails", id=",".join(todo[i:i + 50]))
+        except Exception:
+            return
+        got = {it["id"]: iso_seconds(it["contentDetails"]["duration"]) for it in data.get("items", [])}
+        for v in todo[i:i + 50]:
+            verify["dur"][v] = got.get(v, -1)  # -1: video gone
+    save_verify()
+
+
+def length_ok(vid, s):
+    """A video whose length differs from the album track has extra footage (skits, intros, edits),
+    so the lyric timings would be off. None = unknown (no key to check)."""
+    d = verify["dur"].get(vid)
+    if d is None:
+        fetch_durations([vid])
+        d = verify["dur"].get(vid)
+    if d is None:
+        return None
+    return d > 0 and abs(d - s["duration"]) <= 2
+
+
 def youtube_id(s):
-    """Find the song's YouTube upload with the YouTube Data API (search costs 100 of 10,000 daily units)."""
-    global yt_quota_hit
+    """The song's YouTube video, checked to be the same length as the album track (so the intro
+    timing from the synced lyrics holds). Falls back to a search that prefers "- Topic" audio."""
     key = str(s["id"])
-    cached = cache["songlink"].get(key)
-    if cached or key in cache.setdefault("yt", {}):
-        return cached or cache["yt"][key]
-    c = cache.get("ytchan", {}).get(str(s["artist_id"]))
-    if c and c in cache.get("ytuploads", {}):
-        vid = cache["ytuploads"][c].get(norm(s["title"]))
+    if key in verify["fix"]:
+        return verify["fix"][key]
+    cand = cache["songlink"].get(key) or cache.setdefault("yt", {}).get(key)
+    if not cand:
+        c = cache.get("ytchan", {}).get(str(s["artist_id"]))
+        if c and c in cache.get("ytuploads", {}):
+            cand = cache["ytuploads"][c].get(norm(s["title"]))
+    if cand:
+        ok = length_ok(cand, s)
+        if ok or ok is None:
+            cache["yt"][key] = cand
+            return cand
+    elif key in cache["yt"]:
+        return None  # searched before and found nothing
+    vid = youtube_search(s)
+    if vid is not False:
+        verify["fix"][key] = vid
+        save_verify()
         if vid:
             cache["yt"][key] = vid
-            return vid
+    return vid or None
+
+
+def youtube_search(s):
+    """Search costs 100 of 10,000 daily units. Returns a video id, None (nothing fits) or False (try later)."""
+    global yt_quota_hit
     if not YT_KEY or yt_quota_hit or time.time() - START > TIME_BUDGET:
-        return None  # left for the next run
-    params = {"part": "snippet", "q": f"{s['artist']} {s['title']}", "type": "video", "videoCategoryId": "10",
-              "maxResults": 8, "regionCode": "UA", "key": YT_KEY}
+        return False  # left for the next run
+    params = {"part": "snippet", "q": f"{s['artist']} {s['title']}", "type": "video",
+              "maxResults": 15, "regionCode": "UA", "key": YT_KEY}
     try:
         req = urllib.request.Request("https://www.googleapis.com/youtube/v3/search?" + urllib.parse.urlencode(params), headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=30) as r:
@@ -327,9 +393,10 @@ def youtube_id(s):
         if e.code == 403:
             yt_quota_hit = True
             print("YouTube quota reached; the rest waits for the next run")
-        return None
+        return False
     except Exception:
-        return None
+        return False
+    fetch_durations([it["id"]["videoId"] for it in data.get("items", [])])
     t_norm, a_norm = norm(s["title"]), norm(s["artist"])
     best = None
     for it in data.get("items", []):
@@ -337,19 +404,19 @@ def youtube_id(s):
         title, chan = norm(sn["title"]), sn["channelTitle"]
         if t_norm not in title:
             continue
+        d = verify["dur"].get(it["id"]["videoId"])
+        if d is not None and not (d > 0 and abs(d - s["duration"]) <= 2):
+            continue
         score = 0
         if chan.endswith(" - Topic"):
             score += 3  # album audio, timing matches the synced lyrics
         if a_norm in norm(chan) or a_norm in title:
             score += 2
-        if re.search(r"live|концерт|cover|караоке|karaoke|remix|lyric", sn["title"], re.I):
+        if re.search(r"live|концерт|cover|караоке|karaoke|remix|lyric|slowed|sped|speed up|текст|живяком|acoustic|backstage|оркестр|orchestra|концерт|teaser|тизер|shorts", sn["title"], re.I):
             score -= 3
         if best is None or score > best[0]:
             best = (score, it["id"]["videoId"])
-    vid = best[1] if best and best[0] >= 2 else None
-    cache["yt"][key] = vid
-    save_cache()
-    return vid
+    return best[1] if best and best[0] >= 2 else None
 
 
 TS = re.compile(r"^\[(\d+):(\d+(?:\.\d+)?)\](.*)$")
@@ -472,6 +539,7 @@ def main():
     pool = pick_pool(cands, flags)
     print("after filtering:", len(pool))
     build_channel_index()
+    fetch_durations([cache["songlink"].get(str(x["id"])) or cache.get("yt", {}).get(str(x["id"])) for x in pool])
     out, missing = [], {"no_youtube": 0, "no_lyrics_timing": 0, "pending": 0}
     excl_path = os.path.join(DATA, "exclude_ids.txt")
     excluded = set()
@@ -515,6 +583,13 @@ def main():
     save_cache()
     out.sort(key=lambda x: (x["year"], x["artist"]))
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    prev = []
+    if os.path.exists(OUT_PATH):
+        with open(OUT_PATH, encoding="utf-8") as f:
+            prev = json.load(f)
+    if len(out) < 0.8 * len(prev):
+        print(f"Refusing to shrink the pool from {len(prev)} to {len(out)} songs (missing cached data?)")
+        return 1
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     decades = {}

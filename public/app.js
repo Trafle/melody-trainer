@@ -447,21 +447,33 @@ function stopPlayback() {
   if (playerReady && player.pauseVideo) player.pauseVideo();
 }
 
+// Stops the clip at its cut point. Called from requestAnimationFrame (smooth, but paused when the
+// tab is in the background) and from a Web Worker tick (keeps running in background tabs).
+function checkCut() {
+  const c = session && session.current;
+  if (!c || !playerReady || c.mode !== "intro" || !player.getCurrentTime) return false;
+  const t = player.getCurrentTime() || 0;
+  const { start, end } = c.clip;
+  $("#progressBar").style.width = `${Math.max(0, Math.min(100, ((t - start) / (end - start)) * 100))}%`;
+  if (t >= end - 0.03 && player.getPlayerState() === YT.PlayerState.PLAYING) {
+    player.pauseVideo(); $("#progressBar").style.width = "100%";
+    $("#veil").classList.remove("playing"); $("#veilText").textContent = "Хто це? Пробіл / «Ще раз» — повторити";
+    return true;
+  }
+  return false;
+}
+let cutWorker = null;
+try {
+  cutWorker = new Worker(URL.createObjectURL(new Blob(["setInterval(() => postMessage(0), 50);"], { type: "text/javascript" })));
+  cutWorker.onmessage = () => { checkCut(); };
+} catch (e) { setInterval(checkCut, 100); }
+
 function startMonitor() {
   cancelAnimationFrame(raf);
   const tick = () => {
     const c = session && session.current;
     if (!c || !playerReady) return;
-    const t = player.getCurrentTime() || 0;
-    const { start, end } = c.clip;
-    if (c.mode === "intro") {
-      $("#progressBar").style.width = `${Math.max(0, Math.min(100, ((t - start) / (end - start)) * 100))}%`;
-      if (t >= end) {
-        player.pauseVideo(); $("#progressBar").style.width = "100%";
-        $("#veil").classList.remove("playing"); $("#veilText").textContent = "Хто це? Пробіл / «Ще раз» — повторити";
-        return;
-      }
-    }
+    if (checkCut()) return;
     if (session.mode === "sprint") {
       const left = Math.max(0, Math.ceil((session.sprintEnd - Date.now()) / 1000));
       $("#sprintTimer").textContent = left + "с";
