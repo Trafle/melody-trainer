@@ -67,12 +67,16 @@ function knowledgeMap() {
     const retention = Math.exp(-days / stab);
     const score = mean * (0.55 + 0.45 * retention);
     const fast = arr.filter((l) => l.ok && l.ms > 0).map((l) => l.ms).sort((a, b) => a - b);
-    map.set(id, { score, n: arr.length, ok: okN, stab, retention, last: arr[arr.length - 1].t, bestMs: fast[0] || 0 });
+    const recent = arr.slice(-10);
+    const avgSec = recent.reduce((a, l) => a + (l.ok && l.ms > 0 ? Math.min(SPEED_SCALE, l.ms / 1000) : SPEED_SCALE), 0) / recent.length;
+    map.set(id, { score, avgSec, n: arr.length, ok: okN, stab, retention, last: arr[arr.length - 1].t, bestMs: fast[0] || 0 });
   }
   knowCache = { key, map };
   return map;
 }
 const knowOf = (id) => knowledgeMap().get(id) || null;
+const SPEED_SCALE = 5; // seconds: bar is full at 0 s, empty at 5 s or more (a miss counts as 5 s)
+const speedCls = (sec) => (sec <= 1.5 ? "k4" : sec <= 2.5 ? "k3" : sec <= 3.5 ? "k2" : "k1");
 const KNOW_BANDS = [[0.8, "Знаю напам'ять", "k4"], [0.6, "Добре", "k3"], [0.35, "Так собі", "k2"], [0, "Слабо", "k1"]];
 const bandOf = (sc) => KNOW_BANDS.find(([t]) => sc >= t);
 
@@ -522,10 +526,10 @@ function renderSongs() {
   const km = knowledgeMap();
   const q = ($("#songSearch").value || "").trim().toLowerCase();
   let list = SONGS.filter((s) => !q || (s.artist + " " + s.title).toLowerCase().includes(q));
-  const sc = (s) => { const k = km.get(s.id); return k ? k.score : -1; };
+  const sp = (s) => { const k = km.get(s.id); return k ? k.avgSec : -1; };
   const cmp = {
-    "know-asc": (a, b) => (sc(a) < 0) - (sc(b) < 0) || sc(a) - sc(b),
-    "know-desc": (a, b) => sc(b) - sc(a),
+    "know-asc": (a, b) => (sp(a) < 0) - (sp(b) < 0) || sp(b) - sp(a),
+    "know-desc": (a, b) => (sp(a) < 0) - (sp(b) < 0) || sp(a) - sp(b),
     "year": (a, b) => a.year - b.year || a.artist.localeCompare(b.artist, "uk"),
     "artist": (a, b) => a.artist.localeCompare(b.artist, "uk") || a.title.localeCompare(b.title, "uk"),
   }[songSort];
@@ -534,9 +538,9 @@ function renderSongs() {
   $("#songsCount").textContent = `${heard} з ${SONGS.length} почуто`;
   $("#songList").innerHTML = list.map((s) => {
     const k = km.get(s.id);
-    const p = k ? Math.round(k.score * 100) : 0;
-    const cls = k ? bandOf(k.score)[2] : "k0";
-    const meta = k ? `${p}% · ${k.ok}/${k.n} ✓${k.bestMs ? ` · найшвидше ${(k.bestMs / 1000).toFixed(1)} с` : ""}` : "ще не грали";
+    const p = k ? Math.round((1 - k.avgSec / SPEED_SCALE) * 100) : 0;
+    const cls = k ? speedCls(k.avgSec) : "k0";
+    const meta = k ? `середньо ${k.avgSec.toFixed(1)} с · ${k.ok}/${k.n} ✓ · знання ${Math.round(k.score * 100)}%` : "ще не грали";
     return `<li class="song-row"><img loading="lazy" src="${esc(s.cover || "")}" alt="">
       <div class="sr-main"><div class="sr-title">${esc(s.title)}</div><div class="sr-artist">${esc(s.artist)} · ${s.year || ""}</div>
       <div class="kbar ${cls}"><i style="width:${p}%"></i></div><div class="sr-meta">${meta}</div></div></li>`;
