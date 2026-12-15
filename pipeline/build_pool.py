@@ -322,6 +322,43 @@ def vocal_start_ms(s):
     return cache["lrclib"][key]
 
 
+RU_ONLY = set("ыэъё")
+UK_ONLY = set("іїєґ")
+
+
+def text_lang(text):
+    """'uk', 'ru', 'en' or '' from letter statistics."""
+    t = (text or "").lower()
+    cyr = sum(1 for ch in t if "а" <= ch <= "я" or ch in "іїєґё")
+    lat = sum(1 for ch in t if "a" <= ch <= "z")
+    ru = sum(1 for ch in t if ch in RU_ONLY)
+    uk = sum(1 for ch in t if ch in UK_ONLY)
+    if lat > cyr:
+        return "en"
+    if ru > 0 and ru * 3 >= uk:
+        return "ru"
+    if uk > 0:
+        return "uk"
+    return ""
+
+
+def song_lang(s):
+    """Language of the lyrics (LRCLIB), with the title as a fallback. Cached."""
+    langs = cache.setdefault("lang", {})
+    key = str(s["id"])
+    if key not in langs:
+        data = get_json("https://lrclib.net/api/get?" + urllib.parse.urlencode(
+            {"artist_name": s["artist"], "track_name": s["title"], "album_name": s["album"], "duration": s["duration"]}), delay=0.2)
+        if data is None:
+            found = get_json("https://lrclib.net/api/search?" + urllib.parse.urlencode(
+                {"artist_name": s["artist"], "track_name": s["title"]}), delay=0.2)
+            data = found[0] if found else None
+        if data is None:
+            return text_lang(s["title"])  # not cached: retry next run
+        langs[key] = text_lang((data.get("plainLyrics") or "") + " " + (data.get("syncedLyrics") or "")) or text_lang(s["title"])
+    return langs[key]
+
+
 def main():
     load_cache()
     cands, flags = collect_candidates()
@@ -330,7 +367,13 @@ def main():
     print("after filtering:", len(pool))
     out, missing = [], {"no_youtube": 0, "no_lyrics_timing": 0, "pending": 0}
     for i, s in enumerate(pool):
+        if text_lang(s["title"]) == "ru" or text_lang(s["artist"]) == "ru":
+            missing["not_ukrainian"] = missing.get("not_ukrainian", 0) + 1
+            continue
         vms = vocal_start_ms(s)
+        if vms is not None and song_lang(s) != "uk":
+            missing["not_ukrainian"] = missing.get("not_ukrainian", 0) + 1
+            continue
         if i % 50 == 0:
             save_cache()
         if vms is None:

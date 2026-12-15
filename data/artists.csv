@@ -19,12 +19,12 @@ MONATIK,15,
 Max Barskih,15,
 Христина Соловій,10,
 DOROFEEVA,10,
-Время и Стекло,12,
+Время и Стекло,0,excluded-russian
 Артем Пивоваров,15,
-Верка Сердючка,12,
-Ані Лорак,12,sensitive
+Верка Сердючка,0,excluded-russian
+Ані Лорак,0,excluded-russian
 Ірина Білик,12,
-Таїсія Повалій,6,sensitive
+Таїсія Повалій,0,excluded-russian
 Олександр Пономарьов,10,
 Наталія Могилевська,10,
 Павло Зібров,5,
@@ -51,13 +51,13 @@ Mélovin,8,
 Gaitana,4,
 Mika Newton,3,
 Alyosha,3,
-LOBODA,15,
-Потап и Настя,12,
-Quest Pistols,6,
-Quest Pistols Show,5,
-NIKITA,4,
-ВИА Гра,12,
-Каменских,6,
+LOBODA,0,excluded-russian
+Потап и Настя,0,excluded-russian
+Quest Pistols,0,excluded-russian
+Quest Pistols Show,0,excluded-russian
+NIKITA,0,excluded-russian
+ВИА Гра,0,excluded-russian
+Каменских,0,excluded-russian
 Оля Полякова,10,
 Віталій Козловський,6,
 Lama,5,
@@ -80,11 +80,11 @@ Dzidzio,12,
 Dantes,3,
 Tvorchi,8,
 Жадан і Собаки,8,
-Ярослав Євдокимов,4,
+Ярослав Євдокимов,0,excluded-russian
 Олег Винник,10,
 Іво Бобул,3,
 Михайло Поплавський,4,
-Софія Ротару,15,sensitive
+Софія Ротару,0,excluded-russian
 Мішель Андраде,3,
 Анна Тринчер,5,
 Michelle Andrade,3,
@@ -95,8 +95,8 @@ Dakooka,3,
 Kristina Si,3,
 Kola,3,
 Nadya Dorofeeva,5,
-Ivan Dorn,10,
-Мачете,3,
+Ivan Dorn,0,excluded-russian
+Мачете,0,excluded-russian
 Сестри Тельнюк,2,
 Тризубий Стас,3,
 Брати Гадюкіни,4,
@@ -105,7 +105,7 @@ Ivan Dorn,10,
 Свєтлана Тарабарова,4,
 Анастасія Приходько,4,
 Арсеній Мірзоян,3,
-Віа Гра,2,
+Віа Гра,0,excluded-russian
 Lyudmyla Hapon,2,
 Лілу45,3,
 Pianoboy,3,
@@ -121,28 +121,28 @@ Mavka,2,
 SKYLERR,3,
 Ofliyan,3,
 Вагоновожатые,2,
-Nervy,8,
-Нерви,3,
+Nervy,0,excluded-russian
+Нерви,0,excluded-russian
 Бахмут,1,
 Арсен Мірзоян,3,
 Lida Lee,4,
 Віктор Бронюк,4,
 Тік,8,
 Kirill Turichenko,3,
-Валентин Стрикало,6,
-5'Nizza,6,
+Валентин Стрикало,0,excluded-russian
+5'Nizza,0,excluded-russian
 Друга ріка,2,
 Ірина Позняк,1,
 Аліна Паш,6,
-Анна Сєдокова,4,
-Seryoga,6,
-Gorchitza,2,
-Lyapis,0,skip-belarus
-Sasha Chemerov,1,
-Dlya Mertvyh Ptic,1,
+Анна Сєдокова,0,excluded-russian
+Seryoga,0,excluded-russian
+Gorchitza,0,excluded-russian
+Lyapis,0,excluded-russian
+Sasha Chemerov,0,excluded-russian
+Dlya Mertvyh Ptic,0,excluded-russian
 Jerry Heil & alyona alyona,2,
 KRUTЬ,4,
-Віра Брежнєва,6,
+Віра Брежнєва,0,excluded-russian
 Аркадій Войтюк,3,
 Panivalkova,3,
 Христина Соловій & Klavdia Petrivna,1,
