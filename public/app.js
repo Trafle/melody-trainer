@@ -125,6 +125,18 @@ async function init() {
       updatePoolInfo();
     };
   });
+  if (!data.settings.region) data.settings.region = "all";
+  const hasWorld = SONGS.some((s) => s.region === "world");
+  $("#regionSection").classList.toggle("hidden", !hasWorld);
+  if (!hasWorld) data.settings.region = "all";
+  document.querySelectorAll("#regions .chip").forEach((b) => {
+    b.classList.toggle("on", b.dataset.region === data.settings.region);
+    b.onclick = () => {
+      data.settings.region = b.dataset.region; save();
+      document.querySelectorAll("#regions .chip").forEach((x) => x.classList.toggle("on", x === b));
+      updatePoolInfo();
+    };
+  });
   if (!data.settings.part) data.settings.part = "intro";
   const hasBreaks = SONGS.some((s) => s.breaks && s.breaks.length);
   $("#partsSection").classList.toggle("hidden", !hasBreaks);
@@ -164,6 +176,8 @@ function pool(mode = data.settings.mode) {
     if (r && (r.unknown || r.badIntro)) return false;
     if (data.settings.hideFlagged && s.flag) return false;
     if (ds.length && !ds.includes(decadeOf(s.year))) return false;
+    const region = data.settings.region || "all";
+    if (region !== "all" && (s.region || "ua") !== region) return false;
     const part = data.settings.part || "intro";
     if (part === "intro" && s.hardOnly) return false;
     if (part === "middle" && !(s.breaks && s.breaks.length)) return false;

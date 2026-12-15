@@ -25,7 +25,7 @@ OUT_PATH = os.path.join(ROOT, "public", "songs.json")
 REPORT_PATH = os.path.join(DATA, "report.json")
 
 TARGET = int(os.environ.get("TARGET", "1000"))
-MIN_YEAR, MAX_YEAR = 1991, 2026
+MIN_YEAR, MAX_YEAR = 1990, 2026
 TIME_BUDGET = float(os.environ.get("TIME_BUDGET_MIN", "320")) * 60
 UA = "melody-trainer-pipeline/1.0"
 BAD_VERSION = re.compile(
@@ -155,9 +155,15 @@ def original_year(t):
     return mb[isrc]
 
 
+WORLD_ARTISTS = set()
+
+
 def collect_candidates():
     cands = {}
     artist_rows = list(csv.DictReader(open(os.path.join(DATA, "artists.csv"), encoding="utf-8")))
+    world_path = os.path.join(DATA, "world_artists.csv")
+    if os.path.exists(world_path):  # world radio hits (rock/pop), added 2026-12-15
+        artist_rows += [dict(r, note="", region="world") for r in csv.DictReader(open(world_path, encoding="utf-8"))]
     flags = {}
     seen_artist_ids = set()
     for row in artist_rows:
@@ -170,6 +176,8 @@ def collect_candidates():
             continue
         if row.get("note"):
             flags[a["id"]] = row["note"]
+        if row.get("region") == "world":
+            WORLD_ARTISTS.add(a["id"])
         if a["id"] in seen_artist_ids:
             continue
         seen_artist_ids.add(a["id"])
@@ -291,7 +299,9 @@ def build_channel_index():
                         raise
                     break
                 for it in data.get("items", []):
-                    titles.setdefault(norm(it["snippet"]["title"]), it["snippet"]["resourceId"]["videoId"])
+                    nt = norm(it["snippet"]["title"])
+                    k = nt if nt not in titles else f"{nt}#{len(titles)}"  # keep same-titled uploads (video, audio, ...)
+                    titles[k] = it["snippet"]["resourceId"]["videoId"]
                 page = data.get("nextPageToken")
                 if not page:
                     break
@@ -351,6 +361,61 @@ def length_ok(vid, s):
     return d > 0 and abs(d - s["duration"]) <= 2
 
 
+UPLOAD_SKIP = re.compile(r"\b(live|remix|slowed|sped|acoustic|karaoke|cover|lyric|lyrics|teaser|shorts|backstage|making of|reaction|instrumental|концерт|тизер|текст)\b", re.I)
+
+
+def match_uploads(s):
+    """Find the song among the artist's channel uploads: same-title videos, checked to have the album track's length."""
+    c = cache.get("ytchan", {}).get(str(s["artist_id"]))
+    titles = cache.get("ytuploads", {}).get(c) if c else None
+    if not titles:
+        return None
+    t, a = norm(s["title"]), norm(s["artist"])
+    if not t:
+        return None
+    found = []
+    for title, vid in titles.items():
+        title = title.split("#")[0]
+        if UPLOAD_SKIP.search(title):
+            continue
+        if title == t or title == f"{a} {t}" or title.endswith(" " + t) or title.startswith(t + " "):
+            found.append(vid)
+    found = found[:8]
+    fetch_durations(found)
+    for vid in found:
+        if length_ok(vid, s):
+            return vid
+    return None
+
+
+def guess_channels(pool):
+    """Find official channels for artists we have no video for yet, by guessing @handles (1 unit each)."""
+    if not YT_KEY:
+        return
+    chan = cache.setdefault("ytchan", {})
+    tried = cache.setdefault("ythandle_tried", {})
+    names = {}
+    for s in pool:
+        names.setdefault(str(s["artist_id"]), s["artist"])
+    for aid, name in names.items():
+        if aid in chan or aid in tried:
+            continue
+        base = re.sub(r"[^0-9a-z]", "", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower())
+        tried[aid] = True
+        if not base:
+            continue
+        for h in (base, base + "official", base + "vevo", "the" + base):
+            try:
+                data = yt_get("channels", part="snippet", forHandle="@" + h)
+            except Exception:
+                return
+            items = data.get("items") or []
+            if items and norm(name).replace(" ", "") in norm(items[0]["snippet"]["title"]).replace(" ", ""):
+                chan[aid] = items[0]["id"]
+                break
+    save_cache()
+
+
 def youtube_id(s):
     """The song's YouTube video, checked to be the same length as the album track (so the intro
     timing from the synced lyrics holds). Falls back to a search that prefers "- Topic" audio."""
@@ -359,9 +424,7 @@ def youtube_id(s):
         return verify["fix"][key]
     cand = cache["songlink"].get(key) or cache.setdefault("yt", {}).get(key)
     if not cand:
-        c = cache.get("ytchan", {}).get(str(s["artist_id"]))
-        if c and c in cache.get("ytuploads", {}):
-            cand = cache["ytuploads"][c].get(norm(s["title"]))
+        cand = match_uploads(s)
     if cand:
         ok = length_ok(cand, s)
         if ok or ok is None:
@@ -558,6 +621,7 @@ def main():
     print("candidates:", len(cands))
     pool = pick_pool(cands, flags)
     print("after filtering:", len(pool))
+    guess_channels(pool)
     build_channel_index()
     fetch_durations([cache["songlink"].get(str(x["id"])) or cache.get("yt", {}).get(str(x["id"])) for x in pool])
     out, missing = [], {"no_youtube": 0, "no_lyrics_timing": 0, "pending": 0}
@@ -572,7 +636,8 @@ def main():
             missing["not_ukrainian"] = missing.get("not_ukrainian", 0) + 1
             continue
         vms = vocal_start_ms(s)
-        if vms is not None and song_lang(s) != "uk":
+        # Rule: never Russian-language songs. Ukrainian artists: Ukrainian (or English) lyrics; world artists: any non-Russian.
+        if vms is not None and song_lang(s) not in (("uk", "en") if s["artist_id"] not in WORLD_ARTISTS else ("en", "uk", "")):
             missing["not_ukrainian"] = missing.get("not_ukrainian", 0) + 1
             continue
         if i % 50 == 0:
@@ -597,6 +662,7 @@ def main():
             "hardOnly": vms < 1500,
             "rank": s["rank"],
             "flag": s["flag"],
+            "region": "world" if s["artist_id"] in WORLD_ARTISTS else "ua",
         })
         if len(out) >= TARGET:
             break

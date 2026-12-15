@@ -4,7 +4,7 @@ on:
     inputs:
       target:
         description: Number of songs
-        default: "1000"
+        default: "4000"
   schedule:
     - cron: "15 8 * * *"
 permissions:
@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
       - name: Build pool
         env:
-          TARGET: ${{ github.event.inputs.target || '2000' }}
+          TARGET: ${{ github.event.inputs.target || '4000' }}
           TIME_BUDGET_MIN: "150"
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: python pipeline/build_pool.py
