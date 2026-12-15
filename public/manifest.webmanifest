@@ -1,6 +1,6 @@
 {
-  "name": "Вгадай мелодію · тренер",
-  "short_name": "Вгадай",
+  "name": "ВММ — Вгадай мелодію Марічка",
+  "short_name": "ВММ",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#111318",

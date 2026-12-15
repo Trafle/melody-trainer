@@ -106,7 +106,7 @@ body { background: radial-gradient(1200px 600px at 50% -200px, rgba(245,197,66,.
 .logo { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #111;
   background: linear-gradient(135deg, #ffd85a, #f5a623); box-shadow: 0 8px 24px rgba(245,166,35,.35); }
 .logo svg { width: 28px; height: 28px; }
-#home h1 { margin: 0; font: 700 22px/1.15 Unbounded, Manrope, sans-serif; letter-spacing: -.01em; }
+#home h1 { margin: 0; font: 700 26px/1.1 Unbounded, Manrope, sans-serif; letter-spacing: -.01em; }
 #home .sub { margin: 4px 0 0; font-size: 14px; }
 .icon-btn { width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.03); display: grid; place-items: center; color: var(--text); }
 .icon-btn svg { width: 20px; height: 20px; }
