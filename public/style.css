@@ -136,3 +136,7 @@ body { background: radial-gradient(1200px 600px at 50% -200px, rgba(245,197,66,.
 .cta:active { transform: translateY(1px); }
 #home .pool-info { text-align: center; margin: 0; font-size: 13px; }
 @media (min-width: 900px) { #home { padding-top: 40px; } #home .bottom { max-width: none; flex-direction: column; } }
+
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent); padding: 0; overflow: hidden; background: var(--panel); font-weight: 700; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }

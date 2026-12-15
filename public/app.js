@@ -22,7 +22,7 @@ function load() {
   } catch (e) {}
   return { songs: {}, log: [], settings: { decades: [], mode: "free", hideFlagged: false } };
 }
-function save() { localStorage.setItem(STORE, JSON.stringify(data)); }
+function save() { localStorage.setItem(STORE, JSON.stringify(data)); if (window.scheduleSync) window.scheduleSync(); }
 function rec(id) { return data.songs[id] || (data.songs[id] = { box: 0, got: 0, miss: 0, last: 0 }); }
 
 // ---------- helpers ----------
