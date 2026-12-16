@@ -350,7 +350,7 @@ def fetch_durations(vids):
             data = yt_get("videos", part="contentDetails", id=",".join(todo[i:i + 50]))
         except Exception:
             return
-        got = {it["id"]: iso_seconds(it["contentDetails"]["duration"]) for it in data.get("items", [])}
+        got = {it["id"]: iso_seconds(it.get("contentDetails", {}).get("duration")) or -1 for it in data.get("items", [])}
         for v in todo[i:i + 50]:
             verify["dur"][v] = got.get(v, -1)  # -1: video gone
     save_verify()
