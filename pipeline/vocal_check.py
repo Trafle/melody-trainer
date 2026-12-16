@@ -1,0 +1,59 @@
+"""Second opinion on where the singing is, for every song in public/songs.json.
+LRCLIB often has several synced versions of a song (different uploaders); one may start the lyrics late
+or leave out an ad-lib. For each song, look at all versions whose length matches the album track and
+keep the most cautious answer: the EARLIEST first sung line, and only the vocal-free breaks that every
+version agrees on. Results go to data/vocal_check.json; build_pool.py and apply step use them."""
+import json, os, re, sys, time, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_pool as bp
+
+PATH = os.path.join(bp.DATA, "vocal_check.json")
+out = json.load(open(PATH)) if os.path.exists(PATH) else {}
+bp.load_cache()
+songs = json.load(open(bp.OUT_PATH, encoding="utf-8"))
+ADLIB = re.compile(r"^\(.*\)$|^\[.*\]$")
+
+def first_ms(synced):
+    for line in synced.splitlines():
+        m = bp.TS.match(line.strip())
+        if m and m.group(3).strip():
+            return int((int(m.group(1)) * 60 + float(m.group(2))) * 1000)
+    return None
+
+def overlap(a, b):
+    res = []
+    for s1, e1 in a:
+        for s2, e2 in b:
+            s, e = max(s1, s2), min(e1, e2)
+            if e - s >= 5000:
+                res.append([s, e])
+    return res
+
+t0 = time.time()
+for i, x in enumerate(songs):
+    k = str(x["id"])
+    if k in out:
+        continue
+    t = bp.cache["track"].get(k)
+    if not t:
+        continue
+    found = bp.get_json("https://lrclib.net/api/search?" + urllib.parse.urlencode(
+        {"artist_name": x["artist"], "track_name": x["title"]}), delay=0.25)
+    if found is None:
+        continue
+    vers = [c for c in found if c.get("syncedLyrics") and abs((c.get("duration") or 0) - t["duration"]) <= 3]
+    firsts = [f for f in (first_ms(c["syncedLyrics"]) for c in vers) if f is not None]
+    breaks = None
+    for c in vers:
+        f = first_ms(c["syncedLyrics"])
+        if f is None:
+            continue
+        b = bp.lrc_breaks(c["syncedLyrics"], f)
+        breaks = b if breaks is None else overlap(breaks, b)
+    out[k] = {"n": len(firsts), "earliest": min(firsts) if firsts else None,
+              "latest": max(firsts) if firsts else None, "breaks": breaks or []}
+    if i % 25 == 0:
+        json.dump(out, open(PATH, "w"), separators=(",", ":"), sort_keys=True)
+        print(i, round(time.time() - t0), "s", flush=True)
+json.dump(out, open(PATH, "w"), separators=(",", ":"), sort_keys=True)
+print("done", len(out))
