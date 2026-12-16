@@ -211,6 +211,8 @@ def pick_pool(cands, flags):
     seen = set()
     n = 0
     for tid, meta in cands.items():
+        if time.time() - START > TIME_BUDGET * 0.55 and str(tid) not in cache["track"]:
+            continue  # out of time for new lookups: next run continues from the cache
         t = track_details(tid)
         n += 1
         if n % 100 == 0:
@@ -634,6 +636,9 @@ def main():
             continue
         if text_lang(s["title"]) == "ru" or text_lang(s["artist"]) == "ru":
             missing["not_ukrainian"] = missing.get("not_ukrainian", 0) + 1
+            continue
+        if time.time() - START > TIME_BUDGET and str(s["id"]) not in cache["lrclib"]:
+            missing["pending"] += 1
             continue
         vms = vocal_start_ms(s)
         # Rule: never Russian-language songs. Ukrainian artists: Ukrainian (or English) lyrics; world artists: any non-Russian.
