@@ -10,7 +10,11 @@ import build_pool as bp
 PATH = os.path.join(bp.DATA, "vocal_check.json")
 out = json.load(open(PATH)) if os.path.exists(PATH) else {}
 bp.load_cache()
-songs = json.load(open(bp.OUT_PATH, encoding="utf-8"))
+# Every track with a known first-vocal time (the pool's candidates), not just the published list.
+songs = [dict(bp.cache["track"][k], artist=bp.cache["track"][k]["artist"]) for k, v in bp.cache["lrclib"].items()
+         if v is not None and k in bp.cache["track"]]
+cur = {str(x["id"]): x for x in json.load(open(bp.OUT_PATH, encoding="utf-8"))}
+songs.sort(key=lambda x: str(x["id"]) not in cur)  # published songs first
 ADLIB = re.compile(r"^\(.*\)$|^\[.*\]$")
 
 def first_ms(synced):
@@ -37,8 +41,11 @@ for i, x in enumerate(songs):
     t = bp.cache["track"].get(k)
     if not t:
         continue
+    if time.time() - t0 > 80 * 60:
+        break
+    title = cur[k]["title"] if k in cur else x["title"]
     found = bp.get_json("https://lrclib.net/api/search?" + urllib.parse.urlencode(
-        {"artist_name": x["artist"], "track_name": x["title"]}), delay=0.25)
+        {"artist_name": x["artist"], "track_name": title}), delay=0.25)
     if found is None:
         continue
     vers = [c for c in found if c.get("syncedLyrics") and abs((c.get("duration") or 0) - t["duration"]) <= 3]

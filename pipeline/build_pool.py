@@ -622,6 +622,28 @@ def song_lang(s):
     return langs[key]
 
 
+def apply_vocal_check(out, missing):
+    """Use the cautious cross-checked timings (data/vocal_check.json): the earliest first sung line across
+    all LRCLIB versions, and mid-song breaks only where at least two versions agree. Songs not checked
+    yet wait for the next "Vocal check" run; songs without 5 s of vocal-free music are left out."""
+    path = os.path.join(DATA, "vocal_check.json")
+    vc = json.load(open(path)) if os.path.exists(path) else {}
+    kept = []
+    for x in out:
+        v = vc.get(str(x["id"]))
+        if not v or v.get("earliest") is None:
+            missing["vocal_check_pending"] = missing.get("vocal_check_pending", 0) + 1
+            continue
+        x["vocalMs"] = min(x["vocalMs"], v["earliest"])
+        x["breaks"] = v["breaks"] if v["n"] >= 2 else []
+        x["hardOnly"] = x["vocalMs"] - 1000 < 6000
+        if x["vocalMs"] - 1000 < 5000 and not any(e - b - 1000 >= 5000 for b, e in x["breaks"]):
+            missing["too_short"] = missing.get("too_short", 0) + 1
+            continue
+        kept.append(x)
+    return kept
+
+
 def main():
     load_cache()
     cands, flags = collect_candidates()
@@ -682,6 +704,7 @@ def main():
             break
     save_cache()
     save_breaks()
+    out = apply_vocal_check(out, missing)
     out.sort(key=lambda x: (x["year"], x["artist"]))
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     prev = []

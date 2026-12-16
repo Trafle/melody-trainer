@@ -3,7 +3,7 @@
 
 const $ = (s) => document.querySelector(s);
 const STORE = "gm-trainer-v1";
-const STOP_MARGIN = 0.25; // seconds before the first sung line
+const STOP_MARGIN = 1.0; // seconds before the first sung line (pickup notes and breaths start early)
 const MORE_SECONDS = 15;
 const SPRINT_SECONDS = 60;
 
@@ -225,7 +225,7 @@ function pickSong() {
 // a song with neither is not played at all.
 const CLIP_GOOD = 6, CLIP_MIN = 5;
 const introLen = (s) => s.vocalMs / 1000 - STOP_MARGIN;
-const breakList = (s, min) => (s.breaks || []).filter(([a, b]) => (b - a) / 1000 >= min);
+const breakList = (s, min) => (s.breaks || []).filter(([a, b]) => (b - a) / 1000 - STOP_MARGIN >= min);
 function clipOptions(s) {
   for (const min of [CLIP_GOOD, CLIP_MIN]) {
     const intro = introLen(s) >= min, mids = breakList(s, min);
@@ -244,7 +244,7 @@ function chooseClip(s) {
   if (useBreak) {
     const [a, b] = opt.mids[(Math.random() * opt.mids.length) | 0];
     const start = a / 1000;
-    let end = b / 1000;
+    let end = b / 1000 - STOP_MARGIN;
     if (cap) end = Math.min(end, start + Math.max(cap, CLIP_GOOD));
     return { kind: "mid", start, end };
   }
@@ -364,7 +364,7 @@ function markSong(field) {
   const c = session && session.current;
   if (!c) return;
   rec(c.song.id)[field] = true; save();
-  $("#tapHint").textContent = field === "badIntro" ? "Позначено як погане інтро" : "Прибрано з добірки";
+  $("#tapHint").textContent = field === "badIntro" ? "Дякую! Пісню прибрано, перевірю її" : "Прибрано з добірки";
   setTimeout(skip, 400);
 }
 
