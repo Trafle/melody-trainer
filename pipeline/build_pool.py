@@ -660,6 +660,10 @@ def main():
         if not vid:
             missing["no_youtube" if known or str(s["id"]) in cache.get("yt", {}) else "pending"] += 1
             continue
+        brs = vocal_breaks(s) or []
+        if vms - 250 < 5000 and not any(e - b >= 5000 for b, e in brs):
+            missing["too_short"] = missing.get("too_short", 0) + 1
+            continue  # rule: at least 5 s (ideally 6 s) of music without vocals somewhere
         out.append({
             "id": s["id"],
             "artist": s["artist"],
@@ -668,8 +672,8 @@ def main():
             "cover": s["cover"],
             "yt": vid,
             "vocalMs": vms,
-            "breaks": vocal_breaks(s) or [],
-            "hardOnly": vms < 1500,
+            "breaks": brs,
+            "hardOnly": vms - 250 < 5000,
             "rank": s["rank"],
             "flag": s["flag"],
             "region": "world" if s["artist_id"] in WORLD_ARTISTS else "ua",

@@ -92,7 +92,7 @@ async function init() {
   if (!data.settings.v2) { data.settings.v2 = 1; if (data.settings.mode === "mistakes") data.settings.mode = "free"; save(); }
   try {
     const r = await fetch("songs.json", { cache: "no-cache" });
-    SONGS = (await r.json()).filter((s) => !s.hardOnly || (s.breaks && s.breaks.length));
+    SONGS = (await r.json()).filter(playable);
   } catch (e) { SONGS = []; }
   byId = new Map(SONGS.map((s) => [s.id, s]));
   const decades = [...new Set(SONGS.map((s) => decadeOf(s.year)))].sort();
@@ -179,8 +179,7 @@ function pool(mode = data.settings.mode) {
     const region = data.settings.region || "all";
     if (region !== "all" && (s.region || "ua") !== region) return false;
     const part = data.settings.part || "intro";
-    if (part === "intro" && s.hardOnly) return false;
-    if (part === "middle" && !(s.breaks && s.breaks.length)) return false;
+    if (part === "middle" && !breakList(s, CLIP_MIN).length) return false;
     if (mode === "mistakes") return r && r.miss > 0 && r.box <= 2;
     return true;
   });
@@ -221,21 +220,36 @@ function pickSong() {
   return scored[0][0];
 }
 
+// Clip rule (Ihor): every clip gives at least 6 s of music without vocals. If the intro is shorter,
+// play a vocal-free stretch from the middle; if no 6 s stretch exists anywhere, 5 s will do;
+// a song with neither is not played at all.
+const CLIP_GOOD = 6, CLIP_MIN = 5;
+const introLen = (s) => s.vocalMs / 1000 - STOP_MARGIN;
+const breakList = (s, min) => (s.breaks || []).filter(([a, b]) => (b - a) / 1000 >= min);
+function clipOptions(s) {
+  for (const min of [CLIP_GOOD, CLIP_MIN]) {
+    const intro = introLen(s) >= min, mids = breakList(s, min);
+    if (intro || mids.length) return { intro, mids };
+  }
+  return null;
+}
+const playable = (s) => !!clipOptions(s);
+
 // Which part of the song to play: the intro (0 s up to the first sung line) or a vocal-free break.
 function chooseClip(s) {
   const part = data.settings.part || "intro";
-  const br = s.breaks || [];
-  const useBreak = br.length && (part === "middle" || s.hardOnly || (part === "mix" && Math.random() < 0.5));
+  const opt = clipOptions(s) || { intro: true, mids: [] };
   const cap = data.settings.cap || 0;
+  const useBreak = opt.mids.length && (!opt.intro || part === "middle" || (part === "mix" && Math.random() < 0.5));
   if (useBreak) {
-    const [a, b] = br[(Math.random() * br.length) | 0];
+    const [a, b] = opt.mids[(Math.random() * opt.mids.length) | 0];
     const start = a / 1000;
     let end = b / 1000;
-    if (cap) end = Math.min(end, start + cap);
+    if (cap) end = Math.min(end, start + Math.max(cap, CLIP_GOOD));
     return { kind: "mid", start, end };
   }
-  let end = Math.max(0.5, s.vocalMs / 1000 - STOP_MARGIN);
-  if (cap) end = Math.min(end, cap);
+  let end = Math.max(0.5, introLen(s));
+  if (cap) end = Math.min(end, Math.max(cap, CLIP_GOOD));
   return { kind: "intro", start: 0, end };
 }
 
