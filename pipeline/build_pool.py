@@ -35,6 +35,8 @@ BAD_VERSION = re.compile(
     re.I,
 )
 
+HOLIDAY = re.compile(r"christmas|xmas|santa|jingle|drummer boy|mistletoe|holiday|navidad|noël|let it snow|snowman|різдв|колядк|щедрик", re.I)
+
 START = time.time()
 cache = {}
 
@@ -222,6 +224,8 @@ def pick_pool(cands, flags):
             continue
         if BAD_VERSION.search(t["full_title"]) or BAD_VERSION.search(t["title"]):
             continue
+        if HOLIDAY.search(t["full_title"]):
+            continue  # seasonal songs top the December charts but aren't radio hits
         year = int(t["date"][:4]) if t["date"][:4].isdigit() else 0
         oy = original_year(t)
         if oy and (not year or oy < year):
