@@ -185,8 +185,8 @@ def collect_candidates():
         if key not in cache["top"]:
             data = deezer(f"artist/{a['id']}/top", limit=min(100, quota * 3)) or {}
             cache["top"][key] = [t["id"] for t in data.get("data", [])]
-        for tid in cache["top"][key][: quota * 3]:
-            cands[tid] = {"quota_artist": a["id"], "quota": quota}
+        for pos, tid in enumerate(cache["top"][key][: quota * 3]):
+            cands[tid] = {"quota_artist": a["id"], "quota": quota, "pos": pos}
     save_cache()
 
     for row in csv.DictReader(open(os.path.join(DATA, "seed_songs.csv"), encoding="utf-8")):
@@ -200,7 +200,7 @@ def collect_candidates():
                     break
             cache["search"][q] = hit
         if cache["search"][q]:
-            cands.setdefault(cache["search"][q], {"seed": True})
+            cands.setdefault(cache["search"][q], {"seed": True, "pos": 0})
     save_cache()
     return cands, flags
 
@@ -210,7 +210,8 @@ def pick_pool(cands, flags):
     songs = []
     seen = set()
     n = 0
-    for tid, meta in cands.items():
+    # Each artist's biggest hits first (round-robin by chart position), so a time-limited run covers every artist.
+    for tid, meta in sorted(cands.items(), key=lambda kv: kv[1].get("pos", 0)):
         if time.time() - START > TIME_BUDGET * 0.55 and str(tid) not in cache["track"]:
             continue  # out of time for new lookups: next run continues from the cache
         t = track_details(tid)

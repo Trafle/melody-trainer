@@ -24,7 +24,7 @@ jobs:
           TARGET: ${{ github.event.inputs.target || '4000' }}
           TIME_BUDGET_MIN: "150"
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-        run: python pipeline/build_pool.py
+        run: python -u pipeline/build_pool.py
       - name: Commit results
         if: always()
         run: |
