@@ -12,7 +12,7 @@ out = json.load(open(PATH)) if os.path.exists(PATH) else {}
 bp.load_cache()
 # Every track with a known first-vocal time (the pool's candidates), not just the published list.
 songs = [dict(bp.cache["track"][k], artist=bp.cache["track"][k]["artist"]) for k, v in bp.cache["lrclib"].items()
-         if v is not None and k in bp.cache["track"]]
+         if v is not None and bp.cache["track"].get(k)]
 cur = {str(x["id"]): x for x in json.load(open(bp.OUT_PATH, encoding="utf-8"))}
 songs.sort(key=lambda x: str(x["id"]) not in cur)  # published songs first
 ADLIB = re.compile(r"^\(.*\)$|^\[.*\]$")
