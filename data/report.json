@@ -9,10 +9,10 @@
   "skipped": {
     "no_youtube": 92,
     "no_lyrics_timing": 256,
-    "pending": 710,
-    "too_short": 138,
+    "pending": 594,
+    "too_short": 153,
     "not_ukrainian": 89,
-    "vocal_check_pending": 1
+    "vocal_check_pending": 102
   },
-  "elapsed_min": 0.8
+  "elapsed_min": 75.8
 }
