@@ -58,7 +58,7 @@ def overlap(a, b):
 t0 = time.time()
 for i, x in enumerate(songs):
     k = str(x["id"])
-    if k in out and "hooks" in out[k]:
+    if k in out and "lines" in out[k]:
         continue
     t = bp.cache["track"].get(k)
     if not t:
@@ -81,8 +81,12 @@ for i, x in enumerate(songs):
         breaks = b if breaks is None else overlap(breaks, b)
     breaks = breaks or []
     hooks = hook_flags(vers[0]["syncedLyrics"], breaks) if vers and breaks else []
+    # How much singing there is (most lines in any version): near-instrumental tracks have only a few.
+    lines = max([sum(1 for l in c["syncedLyrics"].splitlines() if (m := bp.TS.match(l.strip())) and m.group(3).strip())
+                 for c in vers] or [0])
     out[k] = {"n": len(firsts), "earliest": min(firsts) if firsts else None,
-              "latest": max(firsts) if firsts else None, "breaks": breaks, "hooks": hooks}
+              "latest": max(firsts) if firsts else None, "breaks": breaks, "hooks": hooks, "lines": lines,
+              "instrumental": any(c.get("instrumental") for c in found)}
     if i % 25 == 0:
         json.dump(out, open(PATH, "w"), separators=(",", ":"), sort_keys=True)
         print(i, round(time.time() - t0), "s", flush=True)
