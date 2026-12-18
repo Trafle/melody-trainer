@@ -717,6 +717,30 @@ def originals():
     return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
 
 
+_inst = None
+
+
+def attach_instrumental(x):
+    """Chorus of the instrumental/karaoke version (data/instrumentals.json + data/chorus.json from
+    pipeline/instrumentals.py). Karaoke videos add a title card / count-in at the start, so the chorus
+    moves by the length difference; the clip starts 2 s early."""
+    global _inst
+    if _inst is None:
+        load = lambda n: json.load(open(os.path.join(DATA, n), encoding="utf-8")) if os.path.exists(os.path.join(DATA, n)) else {}
+        _inst = (load("instrumentals.json"), load("chorus.json"))
+    inst, chorus = _inst
+    k = str(x["id"])
+    i, c = inst.get(k) or {}, chorus.get(k)
+    x.pop("inst", None)
+    if not i.get("vid") or not c or not c.get("starts"):
+        return
+    t = cache.get("track", {}).get(k) or {}
+    lead = 0.0
+    if i.get("kind") != "official" and t.get("duration"):
+        lead = min(15.0, max(0.0, i["dur"] - t["duration"]))
+    x["inst"] = {"yt": i["vid"], "start": round(max(0.0, c["starts"][0] / 1000 + lead - 2), 1), "kind": i.get("kind", "karaoke")}
+
+
 def apply_vocal_check(out, missing):
     """Use the cautious cross-checked timings (data/vocal_check.json): the earliest first sung line across
     all LRCLIB versions, and mid-song breaks only where at least two versions agree. Songs not checked
@@ -753,6 +777,7 @@ def apply_vocal_check(out, missing):
         if x["vocalMs"] - 1000 < 5000 and not any(e - b - 1000 >= 5000 for b, e in x["breaks"]):
             missing["too_short"] = missing.get("too_short", 0) + 1
             continue
+        attach_instrumental(x)
         kept.append(x)
     return kept
 

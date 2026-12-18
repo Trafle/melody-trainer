@@ -138,7 +138,9 @@ async function init() {
     };
   });
   if (!data.settings.part) data.settings.part = "intro";
-  const hasBreaks = SONGS.some((s) => s.breaks && s.breaks.length);
+  const hasBreaks = SONGS.some((s) => (s.breaks && s.breaks.length) || s.inst);
+  // New format (Ihor, 2026-12-18): the chorus from an instrumental/karaoke version is the default part.
+  if (!data.settings.chorusDefault) { data.settings.chorusDefault = 1; data.settings.part = "chorus"; save(); }
   $("#partsSection").classList.toggle("hidden", !hasBreaks);
   if (!hasBreaks) data.settings.part = "intro";
   document.querySelectorAll("#parts .chip").forEach((b) => {
@@ -260,20 +262,25 @@ function clipList(s) {
     if (cap) en = Math.min(en, st + win);
     mids.push({ kind: "mid", key: "m-" + a, start: st, end: en });
   }
-  if (noStop) for (const x of [...intros, ...mids]) x.end = 1e6;
-  return { intros, mids, all: [...intros, ...mids] };
+  const chorus = [];
+  if (s.inst) chorus.push({ kind: "chorus", key: "c", yt: s.inst.yt, start: s.inst.start, end: s.inst.start + (win || 30) });
+  if (noStop) for (const x of [...chorus, ...intros, ...mids]) x.end = 1e6;
+  return { chorus, intros, mids, all: [...chorus, ...intros, ...mids] };
 }
 
 function chooseClip(s) {
-  const { intros, mids, all } = clipList(s);
+  const { chorus, intros, mids, all } = clipList(s);
   const pref = data.songs[s.id] && data.songs[s.id].clip;
   const saved = pref && all.find((x) => x.key === pref);
   if (saved) return saved;
   const part = data.settings.part || "intro";
+  if (part === "chorus" && chorus.length) return chorus[0];
   // Middle: the hook break first; mix: intro or the hook break.
   const useBreak = mids.length && (!intros.length || part === "middle" || (part === "mix" && Math.random() < 0.5));
   return (useBreak ? mids[0] : intros[0]) || all[0] || { kind: "intro", key: "i-end", start: 0, end: Math.max(0.5, introLen(s)) };
 }
+
+const veilFor = (clip) => clip.kind === "chorus" ? "Слухай: приспів без слів…" : clip.kind === "mid" ? "Слухай: фрагмент із середини…" : "Слухай…";
 
 function otherClip() {
   const c = session && session.current;
@@ -283,8 +290,10 @@ function otherClip() {
   const i = all.findIndex((x) => c.clip && x.key === c.clip.key);
   c.clip = all[(i + 1) % all.length];
   c.switched = true;
-  $("#veilText").textContent = c.clip.kind === "mid" ? "Слухай: фрагмент із середини…" : "Слухай…";
+  $("#veilText").textContent = veilFor(c.clip);
   c.replays++;
+  const vid = c.clip.yt || c.song.yt;
+  if (vid !== c.loaded) { c.loaded = vid; player.loadVideoById({ videoId: vid, startSeconds: c.clip.start }); return; }
   player.seekTo(c.clip.start, true);
   player.playVideo();
 }
@@ -297,7 +306,7 @@ function nextSong() {
   session.current = { song: s, started: 0, replays: 0, revealed: false, graded: false, clip: chooseClip(s) };
   $("#answer").classList.add("hidden");
   $("#veil").classList.remove("off", "playing");
-  $("#veilText").textContent = session.current.clip.kind === "mid" ? "Слухай: фрагмент із середини…" : "Слухай…";
+  $("#veilText").textContent = veilFor(session.current.clip);
   $("#rowGuess").classList.remove("hidden");
   $("#rowGrade").classList.add("hidden");
   $("#tapHint").textContent = "";
@@ -472,7 +481,8 @@ function playIntro(load) {
   $("#progressBar").style.width = "0";
   if (load) {
     $("#loading").classList.remove("hidden");
-    player.loadVideoById({ videoId: c.song.yt, startSeconds: c.clip.start });
+    c.loaded = c.clip.yt || c.song.yt;
+    player.loadVideoById({ videoId: c.loaded, startSeconds: c.clip.start });
     // iOS sometimes refuses programmatic play until the player itself is tapped.
     clearTimeout(c.tapTimer);
     c.tapTimer = setTimeout(() => {
