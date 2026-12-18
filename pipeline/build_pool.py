@@ -422,7 +422,37 @@ def length_ok(vid, s):
     return d > 0 and abs(d - s["duration"]) <= 2
 
 
-UPLOAD_SKIP = re.compile(r"\b(live|remix|slowed|sped|acoustic|karaoke|cover|lyric|lyrics|teaser|shorts|backstage|making of|reaction|instrumental|концерт|тизер|текст)\b", re.I)
+UPLOAD_SKIP = re.compile(r"\b(live|remix|slowed|sped|acoustic|karaoke|cover|lyric|lyrics|teaser|shorts|backstage|making of|reaction|instrumental|концерт|тизер|текст|festival|session|sessions|tour|unplugged|mtv|наживо)\b", re.I)
+
+
+VIDEO_BAD = re.compile(r"\b(live|concert|концерт|festival|фестивал\w*|session|sessions|tour|unplugged|acoustic|"
+                       r"remix|cover|karaoke|rehearsal|репетиц\w*|живий звук|наживо|mtv|bbc radio|"
+                       r"radio 1|piano version)\b", re.I)
+YT_TITLES_PATH = os.path.join(DATA, "yt_titles.json")
+_yt_titles = None
+
+
+def yt_titles():
+    global _yt_titles
+    if _yt_titles is None:
+        _yt_titles = json.load(open(YT_TITLES_PATH, encoding="utf-8")) if os.path.exists(YT_TITLES_PATH) else {}
+    return _yt_titles
+
+
+def save_yt_titles():
+    with open(YT_TITLES_PATH, "w", encoding="utf-8") as f:
+        json.dump(yt_titles(), f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
+def bad_video(vid, song_title):
+    """True when the video is a live/festival/session/remix/cover upload (the word isn't part of the song title)."""
+    info = yt_titles().get(vid)
+    if not info:
+        return False
+    if info.get("gone"):
+        return True
+    words = set(m.lower() for m in VIDEO_BAD.findall(song_title or ""))
+    return any(m.lower() not in words for m in VIDEO_BAD.findall(info.get("title", "")))
 
 
 def match_uploads(s):
@@ -481,9 +511,12 @@ def youtube_id(s):
     """The song's YouTube video, checked to be the same length as the album track (so the intro
     timing from the synced lyrics holds). Falls back to a search that prefers "- Topic" audio."""
     key = str(s["id"])
-    if key in verify["fix"]:
-        return verify["fix"][key]
+    fixed = verify["fix"].get(key)
+    if key in verify["fix"] and not (fixed and bad_video(fixed, s["title"])):
+        return fixed
     cand = cache["songlink"].get(key) or cache.setdefault("yt", {}).get(key)
+    if cand and bad_video(cand, s["title"]):
+        cand = None  # live/festival/session upload: look again
     if not cand:
         cand = match_uploads(s)
     if cand:
@@ -538,6 +571,8 @@ def youtube_search(s):
             score += 2
         if re.search(r"live|концерт|cover|караоке|karaoke|remix|lyric|slowed|sped|speed up|текст|живяком|acoustic|backstage|оркестр|orchestra|концерт|teaser|тизер|shorts", sn["title"], re.I):
             score -= 3
+        if VIDEO_BAD.search(sn["title"]) and not VIDEO_BAD.search(s["title"]):
+            continue  # never a live/festival/session upload
         if best is None or score > best[0]:
             best = (score, it["id"]["videoId"])
     return best[1] if best and best[0] >= 2 else None
@@ -691,6 +726,9 @@ def apply_vocal_check(out, missing):
     orig = originals()
     kept = []
     for x in out:
+        if bad_video(x.get("yt"), x["title"]):
+            missing["live_video"] = missing.get("live_video", 0) + 1
+            continue  # live/festival/session upload: wait for a studio video
         o = orig.get(str(x["id"]))
         if o and not o["ok"]:
             missing["not_original"] = missing.get("not_original", 0) + 1
