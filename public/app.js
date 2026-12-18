@@ -235,27 +235,54 @@ function clipOptions(s) {
 }
 const playable = (s) => !!clipOptions(s);
 
-// Which part of the song to play: the intro (0 s up to the first sung line) or a vocal-free break.
-function chooseClip(s) {
-  const part = data.settings.part || "intro";
+// Which part of the song to play. Candidates, all without vocals: the stretch right before the first
+// sung line (the main riff is fully in by then), the opening of the intro, the break right after a
+// chorus (usually the signature riff) and the other breaks. "Інший шматок" steps through them, and the
+// one that worked for a song is remembered for that song.
+function clipList(s) {
   const opt = clipOptions(s) || { intro: true, mids: [] };
   const cap = data.settings.cap || 0;
-  const useBreak = opt.mids.length && (!opt.intro || part === "middle" || (part === "mix" && Math.random() < 0.5));
-  if (useBreak) {
-    // The most recognizable break (right after a chorus, usually the signature riff) when known.
-    const hook = s.hook != null && s.breaks[s.hook];
-    const pick = hook && opt.mids.includes(hook) ? hook : opt.mids[(Math.random() * opt.mids.length) | 0];
-    const [a, b] = pick;
-    const start = a / 1000;
-    let end = b / 1000 - STOP_MARGIN;
-    if (cap) end = Math.min(end, start + Math.max(cap, CLIP_GOOD));
-    return { kind: "mid", start, end };
-  }
-  // Intro: the stretch right before the first sung line, where the main riff is fully in
-  // (long intros often open with an anonymous beat or build-up).
+  const win = cap ? Math.max(cap, CLIP_GOOD) : 0;
   const end = Math.max(0.5, introLen(s));
-  const start = cap ? Math.max(0, end - Math.max(cap, CLIP_GOOD)) : 0;
-  return { kind: "intro", start, end };
+  const intros = [], mids = [];
+  if (opt.intro) {
+    intros.push({ kind: "intro", key: "i-end", start: win ? Math.max(0, end - win) : 0, end });
+    if (win && end > win + 3) intros.push({ kind: "intro", key: "i-start", start: 0, end: win });
+  }
+  const hook = s.hook != null && s.breaks[s.hook];
+  const ordered = hook && opt.mids.includes(hook) ? [hook, ...opt.mids.filter((m) => m !== hook)] : opt.mids;
+  for (const [a, b] of ordered) {
+    const st = a / 1000;
+    let en = b / 1000 - STOP_MARGIN;
+    if (cap) en = Math.min(en, st + win);
+    mids.push({ kind: "mid", key: "m-" + a, start: st, end: en });
+  }
+  return { intros, mids, all: [...intros, ...mids] };
+}
+
+function chooseClip(s) {
+  const { intros, mids, all } = clipList(s);
+  const pref = data.songs[s.id] && data.songs[s.id].clip;
+  const saved = pref && all.find((x) => x.key === pref);
+  if (saved) return saved;
+  const part = data.settings.part || "intro";
+  // Middle: the hook break first; mix: intro or the hook break.
+  const useBreak = mids.length && (!intros.length || part === "middle" || (part === "mix" && Math.random() < 0.5));
+  return (useBreak ? mids[0] : intros[0]) || all[0] || { kind: "intro", key: "i-end", start: 0, end: Math.max(0.5, introLen(s)) };
+}
+
+function otherClip() {
+  const c = session && session.current;
+  if (!c || !playerReady) return;
+  const { all } = clipList(c.song);
+  if (all.length < 2) { $("#tapHint").textContent = "Іншого шматка без слів у цій пісні немає"; return; }
+  const i = all.findIndex((x) => c.clip && x.key === c.clip.key);
+  c.clip = all[(i + 1) % all.length];
+  c.switched = true;
+  $("#veilText").textContent = c.clip.kind === "mid" ? "Слухай: фрагмент із середини…" : "Слухай…";
+  c.replays++;
+  player.seekTo(c.clip.start, true);
+  player.playVideo();
 }
 
 function nextSong() {
@@ -331,6 +358,7 @@ function grade(ok, delay = 0) {
   c.graded = true;
   const r = rec(c.song.id);
   session.undo.push({ id: c.song.id, before: { ...r }, streak: session.streak, logLen: data.log.length });
+  if (ok && c.switched) r.clip = c.clip.key; // remember the part that worked for this song
   if (ok) { r.got++; r.box = Math.min(5, r.box + (c.replays === 0 ? 1 : 0) + 1 - (c.replays > 2 ? 1 : 0)); session.streak++; }
   else { r.miss++; r.box = 1; session.streak = 0; }
   r.last = Date.now();
@@ -553,6 +581,7 @@ document.addEventListener("keydown", (e) => {
   else if (k === "m" || k === "ь") { if (c && c.revealed) playMore(); }
   else if (k === "z" || k === "я") undo();
   else if (k === "x" || k === "ч") markSong("badIntro");
+  else if (k === "o" || k === "щ") otherClip();
   else if (k === "s" || k === "і") skip();
 });
 
@@ -638,6 +667,7 @@ $("#moreBtn").onclick = playMore;
 $("#skipBtn").onclick = skip;
 $("#undoBtn").onclick = undo;
 $("#flagBtn").onclick = () => markSong("badIntro");
+$("#otherBtn").onclick = otherClip;
 $("#unknownBtn").onclick = () => markSong("unknown");
 $("#againBtn").onclick = () => startSession();
 $("#drillBtn").onclick = () => startSession("mistakes");
