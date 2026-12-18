@@ -24,6 +24,28 @@ def first_ms(synced):
             return int((int(m.group(1)) * 60 + float(m.group(2))) * 1000)
     return None
 
+def hook_flags(synced, breaks):
+    """1 for each break that follows a chorus line (the most repeated lyric lines): the instrumental
+    right after a chorus is usually the song's signature riff, the most recognizable part."""
+    lines = []
+    for line in synced.splitlines():
+        m = bp.TS.match(line.strip())
+        if m:
+            lines.append((int((int(m.group(1)) * 60 + float(m.group(2))) * 1000), re.sub(r"\W+", " ", m.group(3).lower()).strip()))
+    lines.sort()
+    counts = {}
+    for _, txt in lines:
+        if txt:
+            counts[txt] = counts.get(txt, 0) + 1
+    top = max(counts.values()) if counts else 0
+    chorus = {k for k, c in counts.items() if c >= 2 and c >= 0.6 * top}
+    flags = []
+    for s, _ in breaks:
+        prev = [txt for t, txt in lines if t < s and txt]
+        flags.append(1 if prev and prev[-1] in chorus else 0)
+    return flags
+
+
 def overlap(a, b):
     res = []
     for s1, e1 in a:
@@ -36,12 +58,12 @@ def overlap(a, b):
 t0 = time.time()
 for i, x in enumerate(songs):
     k = str(x["id"])
-    if k in out:
+    if k in out and "hooks" in out[k]:
         continue
     t = bp.cache["track"].get(k)
     if not t:
         continue
-    if time.time() - t0 > 80 * 60:
+    if time.time() - t0 > float(os.environ.get("VC_BUDGET_MIN", "80")) * 60:
         break
     title = cur[k]["title"] if k in cur else x["title"]
     found = bp.get_json("https://lrclib.net/api/search?" + urllib.parse.urlencode(
@@ -57,8 +79,10 @@ for i, x in enumerate(songs):
             continue
         b = bp.lrc_breaks(c["syncedLyrics"], f)
         breaks = b if breaks is None else overlap(breaks, b)
+    breaks = breaks or []
+    hooks = hook_flags(vers[0]["syncedLyrics"], breaks) if vers and breaks else []
     out[k] = {"n": len(firsts), "earliest": min(firsts) if firsts else None,
-              "latest": max(firsts) if firsts else None, "breaks": breaks or []}
+              "latest": max(firsts) if firsts else None, "breaks": breaks, "hooks": hooks}
     if i % 25 == 0:
         json.dump(out, open(PATH, "w"), separators=(",", ":"), sort_keys=True)
         print(i, round(time.time() - t0), "s", flush=True)
