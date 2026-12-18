@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_pool as bp
 
 PATH = os.path.join(bp.DATA, "originals.json")
-VERSION = 2  # bump to recheck everything
+VERSION = 3  # bump to recheck everything
 out = json.load(open(PATH)) if os.path.exists(PATH) else {}
 bp.load_cache()
 BUDGET = float(os.environ.get("ORIG_BUDGET_MIN", "70")) * 60
@@ -88,6 +88,24 @@ def check(t):
         if bp.norm(a) in credited or bp.norm(a) in bp.norm(t["full_title"]) or \
                 same_lyrics(lyrics(t["artist"], title), lyrics(a, base)):
             return {"ok": False, "why": f"cover/remake of {a} ({min(yrs)})", "orig": None}
+    # Second opinion from MusicBrainz (covers whose original isn't on Deezer, e.g. soundtrack versions):
+    # any other artist's recording of this title released 2+ years earlier with matching lyrics.
+    if our_year:
+        mbq = urllib.parse.urlencode({"query": f'recording:"{base}"', "fmt": "json", "limit": 50})
+        mbd = bp.get_json("https://musicbrainz.org/ws/2/recording?" + mbq, delay=1.1) or {}
+        older = {}
+        for rec in mbd.get("recordings", []):
+            if bp.norm(rec.get("title", "")) != bp.norm(base) or rec.get("score", 0) < 90:
+                continue
+            names = [c.get("name", "") for c in rec.get("artist-credit", []) if isinstance(c, dict)]
+            if not names or any(bp.norm(n) == bp.norm(t["artist"]) or bp.norm(n) in credited for n in names):
+                continue
+            d = rec.get("first-release-date", "")
+            if d[:4].isdigit() and int(d[:4]) <= our_year - 2:
+                older[names[0]] = min(older.get(names[0], 9999), int(d[:4]))
+        for a, y in sorted(older.items(), key=lambda kv: kv[1])[:4]:
+            if same_lyrics(lyrics(t["artist"], title), lyrics(a, base)):
+                return {"ok": False, "why": f"cover of {a} ({y}, MusicBrainz)", "orig": None}
     # Re-recordings by the same artist: prefer the earliest recording.
     best = None
     for i in same_artist[:6]:
