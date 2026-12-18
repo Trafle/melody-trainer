@@ -100,7 +100,7 @@
       <aside class="side">
         <div class="label">Ця сесія</div>
         <ol id="history"></ol>
-        <div class="keys">Пробіл — повтор · P — пауза · Enter — відповідь · → вгадав · ← не вгадав · M — пауза після відповіді · Z — скасувати · X — чути слова · S — пропустити · ? — довідка</div>
+        <div class="keys">Пробіл — повтор · P — пауза · Enter — відповідь · → вгадав · ← не вгадав · M — пауза після відповіді · Z — скасувати · X — чути слова · O — інший шматок · S — пропустити · ? — довідка</div>
       </aside>
     </div>
     <div class="controls" id="controls">
@@ -115,6 +115,7 @@
         <button class="big good" id="gotBtn">✓ Вгадав</button>
       </div>
       <div class="row small">
+        <button class="link" id="otherBtn">Інший шматок</button>
         <button class="link" id="skipBtn">Пропустити</button>
         <button class="link" id="undoBtn">Скасувати</button>
         <button class="link" id="flagBtn">Чути слова</button>
@@ -174,6 +175,7 @@
       <tr><td>M</td><td>Пауза / слухати після відповіді</td></tr>
       <tr><td>Z</td><td>Скасувати останню оцінку</td></tr>
       <tr><td>X</td><td>Позначити погане інтро</td></tr>
+      <tr><td>O</td><td>Інший шматок пісні (запам’ятовується, якщо з ним вгадав)</td></tr>
       <tr><td>S</td><td>Пропустити</td></tr>
       <tr><td>Esc</td><td>На головну</td></tr>
     </table>
