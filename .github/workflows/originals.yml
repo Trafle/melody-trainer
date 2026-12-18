@@ -1,0 +1,36 @@
+name: Originals check
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: originals
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find covers, remakes and re-recordings
+        continue-on-error: true
+        env:
+          ORIG_BUDGET_MIN: "55"
+        run: python -u pipeline/originals.py
+      - name: Find the chorus-adjacent (hook) breaks
+        continue-on-error: true
+        env:
+          VC_BUDGET_MIN: "40"
+        run: python -u pipeline/vocal_check.py
+      - name: Apply to the published list
+        run: python -u pipeline/apply_checks.py
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "pool-bot"
+          git config user.email "pool-bot@users.noreply.github.com"
+          git add data/originals.json data/vocal_check.json data/cache.json public/songs.json
+          git diff --cached --quiet || git commit -m "Originals check: drop covers/remakes, mark hook breaks"
+          git stash -u || true
+          for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done

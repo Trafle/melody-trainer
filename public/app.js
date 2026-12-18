@@ -1,5 +1,5 @@
 "use strict";
-// Вгадай мелодію trainer: plays each song from 0 s up to the first sung line.
+// Вгадай мелодію trainer: plays the instrumental part right before the first sung line (or a hook break).
 
 const $ = (s) => document.querySelector(s);
 const STORE = "gm-trainer-v1";
@@ -242,15 +242,20 @@ function chooseClip(s) {
   const cap = data.settings.cap || 0;
   const useBreak = opt.mids.length && (!opt.intro || part === "middle" || (part === "mix" && Math.random() < 0.5));
   if (useBreak) {
-    const [a, b] = opt.mids[(Math.random() * opt.mids.length) | 0];
+    // The most recognizable break (right after a chorus, usually the signature riff) when known.
+    const hook = s.hook != null && s.breaks[s.hook];
+    const pick = hook && opt.mids.includes(hook) ? hook : opt.mids[(Math.random() * opt.mids.length) | 0];
+    const [a, b] = pick;
     const start = a / 1000;
     let end = b / 1000 - STOP_MARGIN;
     if (cap) end = Math.min(end, start + Math.max(cap, CLIP_GOOD));
     return { kind: "mid", start, end };
   }
-  let end = Math.max(0.5, introLen(s));
-  if (cap) end = Math.min(end, Math.max(cap, CLIP_GOOD));
-  return { kind: "intro", start: 0, end };
+  // Intro: the stretch right before the first sung line, where the main riff is fully in
+  // (long intros often open with an anonymous beat or build-up).
+  const end = Math.max(0.5, introLen(s));
+  const start = cap ? Math.max(0, end - Math.max(cap, CLIP_GOOD)) : 0;
+  return { kind: "intro", start, end };
 }
 
 function nextSong() {

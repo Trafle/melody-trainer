@@ -203,6 +203,10 @@ def collect_candidates():
             cache["search"][q] = hit
         if cache["search"][q]:
             cands.setdefault(cache["search"][q], {"seed": True, "pos": 0})
+    # Re-recordings: use the artist's original recording instead (found by pipeline/originals.py).
+    for k, o in originals().items():
+        if not o["ok"] and o.get("orig") and int(k) in cands:
+            cands.setdefault(int(o["orig"]), dict(cands[int(k)]))
     save_cache()
     return cands, flags
 
@@ -622,14 +626,25 @@ def song_lang(s):
     return langs[key]
 
 
+def originals():
+    """data/originals.json from pipeline/originals.py: which tracks are covers, remakes or re-recordings."""
+    path = os.path.join(DATA, "originals.json")
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+
+
 def apply_vocal_check(out, missing):
     """Use the cautious cross-checked timings (data/vocal_check.json): the earliest first sung line across
     all LRCLIB versions, and mid-song breaks only where at least two versions agree. Songs not checked
     yet wait for the next "Vocal check" run; songs without 5 s of vocal-free music are left out."""
     path = os.path.join(DATA, "vocal_check.json")
     vc = json.load(open(path)) if os.path.exists(path) else {}
+    orig = originals()
     kept = []
     for x in out:
+        o = orig.get(str(x["id"]))
+        if o and not o["ok"]:
+            missing["not_original"] = missing.get("not_original", 0) + 1
+            continue  # rule (Ihor, 2026-12-18): original studio recordings only
         v = vc.get(str(x["id"]))
         if not v or v.get("earliest") is None:
             missing["vocal_check_pending"] = missing.get("vocal_check_pending", 0) + 1
@@ -637,6 +652,13 @@ def apply_vocal_check(out, missing):
         x["vocalMs"] = min(x["vocalMs"], v["earliest"])
         x["breaks"] = v["breaks"] if v["n"] >= 2 else []
         x["hardOnly"] = x["vocalMs"] - 1000 < 6000
+        # Most recognizable break: the first one right after a chorus (usually the signature riff).
+        hooks = v.get("hooks") or []
+        x.pop("hook", None)
+        for i, (b, e) in enumerate(x["breaks"]):
+            if i < len(hooks) and hooks[i] and e - b - 1000 >= 5000:
+                x["hook"] = i
+                break
         if x["vocalMs"] - 1000 < 5000 and not any(e - b - 1000 >= 5000 for b, e in x["breaks"]):
             missing["too_short"] = missing.get("too_short", 0) + 1
             continue
