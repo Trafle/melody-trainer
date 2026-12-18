@@ -37,7 +37,7 @@ function rec(id) { return data.songs[id] || (data.songs[id] = { box: 0, got: 0, 
 const K_PRIOR = 0.25, K_PRIOR_W = 0.5, K_RECENCY = 0.7;
 function attemptQuality(l, song) {
   if (!l.ok) return 0;
-  const intro = Math.max(3000, l.clipMs || Math.min(song ? song.vocalMs || 15000 : 15000, (data.settings.cap || 30) * 1000));
+  const intro = Math.max(3000, l.clipMs || Math.min(song ? song.vocalMs || 15000 : 15000, (data.settings.cap > 0 ? data.settings.cap : 30) * 1000));
   const tau = Math.max(3500, intro * 0.6);
   const speed = l.ms > 0 ? Math.exp(-Math.max(0, l.ms - 1200) / tau) : 0.6;
   let q = 0.45 + 0.55 * speed;
@@ -149,7 +149,9 @@ async function init() {
       updatePoolInfo();
     };
   });
-  if (data.settings.cap === undefined) data.settings.cap = 15;
+  if (data.settings.cap === undefined) data.settings.cap = -1;
+  // Ihor (2026-12-18): by default play from the known part to the end of the track, no stop.
+  if (!data.settings.noStopDefault) { data.settings.noStopDefault = 1; data.settings.cap = -1; save(); }
   document.querySelectorAll("#caps .chip").forEach((b) => {
     b.classList.toggle("on", +b.dataset.cap === data.settings.cap);
     b.onclick = () => {
@@ -241,7 +243,8 @@ const playable = (s) => !!clipOptions(s);
 // one that worked for a song is remembered for that song.
 function clipList(s) {
   const opt = clipOptions(s) || { intro: true, mids: [] };
-  const cap = data.settings.cap || 0;
+  const noStop = data.settings.cap === -1;
+  const cap = noStop ? 15 : data.settings.cap || 0; // "До кінця" starts like 15 s, then never stops
   const win = cap ? Math.max(cap, CLIP_GOOD) : 0;
   const end = Math.max(0.5, introLen(s));
   const intros = [], mids = [];
@@ -257,6 +260,7 @@ function clipList(s) {
     if (cap) en = Math.min(en, st + win);
     mids.push({ kind: "mid", key: "m-" + a, start: st, end: en });
   }
+  if (noStop) for (const x of [...intros, ...mids]) x.end = 1e6;
   return { intros, mids, all: [...intros, ...mids] };
 }
 
@@ -362,7 +366,7 @@ function grade(ok, delay = 0) {
   if (ok) { r.got++; r.box = Math.min(5, r.box + (c.replays === 0 ? 1 : 0) + 1 - (c.replays > 2 ? 1 : 0)); session.streak++; }
   else { r.miss++; r.box = 1; session.streak = 0; }
   r.last = Date.now();
-  data.log.push({ id: c.song.id, ok, ms: c.answerMs || 0, replays: c.replays, t: Date.now(), mode: session.mode, part: c.clip.kind, clipMs: Math.round((c.clip.end - c.clip.start) * 1000) });
+  data.log.push({ id: c.song.id, ok, ms: c.answerMs || 0, replays: c.replays, t: Date.now(), mode: session.mode, part: c.clip.kind, clipMs: c.clip.end < 1e6 ? Math.round((c.clip.end - c.clip.start) * 1000) : 0 });
   if (data.log.length > 20000) data.log.splice(0, data.log.length - 20000);
   save();
   session.results.push({ song: c.song, ok });
@@ -514,7 +518,8 @@ function checkCut() {
   const c = session && session.current;
   if (!c || !playerReady || c.mode !== "intro" || !player.getCurrentTime) return false;
   const t = player.getCurrentTime() || 0;
-  const { start, end } = c.clip;
+  const { start } = c.clip;
+  const end = c.clip.end < 1e6 ? c.clip.end : (player.getDuration && player.getDuration()) || start + 240;
   $("#progressBar").style.width = `${Math.max(0, Math.min(100, ((t - start) / (end - start)) * 100))}%`;
   if (t >= end - 0.03 && player.getPlayerState() === YT.PlayerState.PLAYING) {
     player.pauseVideo(); $("#progressBar").style.width = "100%";
