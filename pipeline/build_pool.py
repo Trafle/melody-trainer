@@ -157,6 +157,30 @@ def original_year(t):
     return mb[isrc]
 
 
+def mb_search_year(t):
+    """Earliest release year of any MusicBrainz recording with this artist and title."""
+    mb = cache.setdefault("mbsearch", {})
+    key = str(t["id"])
+    if key not in mb:
+        if time.time() - START > TIME_BUDGET * 0.5:
+            return 0
+        q = f'recording:"{t["title"]}" AND artist:"{t["artist"]}"'
+        data = get_json("https://musicbrainz.org/ws/2/recording?" + urllib.parse.urlencode({"query": q, "fmt": "json", "limit": 25}), delay=1.1)
+        if data is None:
+            return 0
+        years = []
+        for rec in data.get("recordings", []):
+            if norm(rec.get("title", "")) != norm(t["title"]) or rec.get("score", 0) < 90:
+                continue
+            if BAD_VERSION.search(rec.get("disambiguation", "") or ""):
+                continue
+            d = rec.get("first-release-date", "")
+            if d[:4].isdigit():
+                years.append(int(d[:4]))
+        mb[key] = min(years) if years else 0
+    return mb[key]
+
+
 WORLD_ARTISTS = set()
 
 
@@ -191,18 +215,37 @@ def collect_candidates():
             cands[tid] = {"quota_artist": a["id"], "quota": quota, "pos": pos}
     save_cache()
 
+    retried = cache.setdefault("search_retry", {})
     for row in csv.DictReader(open(os.path.join(DATA, "seed_songs.csv"), encoding="utf-8")):
         q = f'artist:"{row["artist"]}" track:"{row["title"]}"'
-        if q not in cache["search"]:
-            data = deezer("search", q=q, limit=5) or {}
+        # Misses were cached even when Deezer was just rate-limiting; retry each once, with a looser query.
+        if q not in cache["search"] or (cache["search"][q] is None and q not in retried):
+            if time.time() - START > TIME_BUDGET * 0.3:
+                continue
+            if q in cache["search"]:
+                retried[q] = 1
             hit = None
-            for t in data.get("data", []):
-                if norm(t["title_short"]) == norm(row["title"]):
-                    hit = t["id"]
+            for query in (q, f'{row["artist"]} {row["title"]}'):
+                data = deezer("search", q=query, limit=25) or {}
+                hits = [t for t in data.get("data", []) if not BAD_VERSION.search(t["title"])]
+                for exact in (True, False):
+                    for t in hits:
+                        nt, nr = norm(t["title_short"]), norm(row["title"])
+                        same_artist = norm(t["artist"]["name"]) == norm(row["artist"])
+                        if (nt == nr) if exact else (same_artist and (nt.startswith(nr) or nr.startswith(nt))):
+                            if exact and not same_artist and query != q:
+                                continue
+                            hit = t["id"]
+                            break
+                    if hit:
+                        break
+                if hit:
                     break
             cache["search"][q] = hit
         if cache["search"][q]:
-            cands.setdefault(cache["search"][q], {"seed": True, "pos": 0})
+            m = cands.setdefault(cache["search"][q], {"pos": 0})
+            m["seed"] = True
+            m["year"] = int(row["year"]) if row.get("year", "").isdigit() else 0
     # Re-recordings: use the artist's original recording instead (found by pipeline/originals.py).
     for k, o in originals().items():
         if not o["ok"] and o.get("orig") and int(k) in cands:
@@ -234,6 +277,13 @@ def pick_pool(cands, flags):
         oy = original_year(t)
         if oy and (not year or oy < year):
             year = oy
+        if t["artist_id"] not in WORLD_ARTISTS:
+            sy2 = mb_search_year(t)  # Ukrainian back catalogue is mostly dated by its digital reissue
+            if sy2 and (not year or sy2 < year):
+                year = sy2
+        sy = meta.get("year") or 0  # curated seed year: Deezer/MusicBrainz often date reissues
+        if sy and (not year or sy < year):
+            year = sy
         if year and not (MIN_YEAR <= year <= MAX_YEAR):
             continue
         if t["duration"] and t["duration"] < 90:
@@ -649,6 +699,9 @@ def apply_vocal_check(out, missing):
         if not v or v.get("earliest") is None:
             missing["vocal_check_pending"] = missing.get("vocal_check_pending", 0) + 1
             continue
+        if v.get("instrumental") or ("lines" in v and v["lines"] < 8):
+            missing["instrumental"] = missing.get("instrumental", 0) + 1
+            continue  # rule (Ihor, 2026-12-18): songs only, no (near-)instrumental tracks
         x["vocalMs"] = min(x["vocalMs"], v["earliest"])
         x["breaks"] = v["breaks"] if v["n"] >= 2 else []
         x["hardOnly"] = x["vocalMs"] - 1000 < 6000
