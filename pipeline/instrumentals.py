@@ -155,6 +155,7 @@ def durs(vids):
 
 
 searches = 0
+last_seen = {}
 chans = load(INST + ".chans")  # channels where a search found an instrumental: indexed next run
 # Ukrainian songs first: the karaoke channels above are mostly English-language.
 for x in sorted(songs, key=lambda x: (x.get("region") != "ua", -x.get("rank", 0))):
@@ -174,15 +175,18 @@ for x in sorted(songs, key=lambda x: (x.get("region") != "ua", -x.get("rank", 0)
             did_search = True
             word = "мінус караоке" if x.get("region") == "ua" else "instrumental karaoke"
             d = bp.yt_get("search", part="snippet", q=f'{x["artist"]} {x["title"]} {word}', type="video", maxResults=15)
+            seen = []
             for it in d.get("items", []):
                 title = it["snippet"]["title"]
+                seen.append(title)
                 if title_match(title, x) and INST_WORDS.search(title) and not NOT_INST.search(title):
                     cands.append(it["id"]["videoId"])
                     chans[it["snippet"]["channelId"]] = it["snippet"]["channelTitle"]
+            last_seen[k] = seen[:6]
         except urllib.error.HTTPError as e:
             quota_hit = e.code == 403
     if not cands:
-        inst[k] = {"vid": None, "searched": did_search}
+        inst[k] = {"vid": None, "searched": did_search, "seen": last_seen.get(k, inst.get(k, {}).get("seen", []))}
         continue
     try:
         durs(cands[:10])
