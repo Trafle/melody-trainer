@@ -102,10 +102,14 @@ print("chorus found:", sum(1 for k in (str(x["id"]) for x in songs) if chorus.ge
 quota_hit = False
 if bp.YT_KEY:
     try:
-        for h in KARAOKE_HANDLES:
+        found_chans = [c for c in load(INST + ".chans").keys()] if os.path.exists(INST + ".chans") else []
+        for h in KARAOKE_HANDLES + found_chans:
             if h in index:
                 continue
-            data = bp.yt_get("channels", part="contentDetails,snippet", forHandle=h)
+            if h.startswith("UC"):
+                data = bp.yt_get("channels", part="contentDetails,snippet", id=h)
+            else:
+                data = bp.yt_get("channels", part="contentDetails,snippet", forHandle=h)
             items = data.get("items", [])
             if not items:
                 index[h] = {"videos": {}}
@@ -151,7 +155,9 @@ def durs(vids):
 
 
 searches = 0
-for x in songs:
+chans = load(INST + ".chans")  # channels where a search found an instrumental: indexed next run
+# Ukrainian songs first: the karaoke channels above are mostly English-language.
+for x in sorted(songs, key=lambda x: (x.get("region") != "ua", -x.get("rank", 0))):
     k = str(x["id"])
     if inst.get(k, {}).get("vid") or not chorus.get(k):
         continue
@@ -161,19 +167,22 @@ for x in songs:
         for v, title in ch.get("videos", {}).items():
             if title_match(title, x) and INST_WORDS.search(title) and not NOT_INST.search(title):
                 cands.append(v)
-    if not cands and bp.YT_KEY and not quota_hit and searches < SEARCHES and k not in inst:
+    did_search = inst.get(k, {}).get("searched", False)
+    if not cands and bp.YT_KEY and not quota_hit and searches < SEARCHES and not did_search:
         try:
             searches += 1
-            word = "мінус" if x.get("region") == "ua" else "instrumental"
+            did_search = True
+            word = "мінус караоке" if x.get("region") == "ua" else "instrumental karaoke"
             d = bp.yt_get("search", part="snippet", q=f'{x["artist"]} {x["title"]} {word}', type="video", maxResults=15)
             for it in d.get("items", []):
                 title = it["snippet"]["title"]
                 if title_match(title, x) and INST_WORDS.search(title) and not NOT_INST.search(title):
                     cands.append(it["id"]["videoId"])
+                    chans[it["snippet"]["channelId"]] = it["snippet"]["channelTitle"]
         except urllib.error.HTTPError as e:
             quota_hit = e.code == 403
     if not cands:
-        inst[k] = {"vid": None}
+        inst[k] = {"vid": None, "searched": did_search}
         continue
     try:
         durs(cands[:10])
@@ -192,8 +201,9 @@ for x in songs:
         _, v, dur, kind, title, chan = best
         inst[k] = {"vid": v, "dur": dur, "kind": kind, "title": title, "chan": chan}
     else:
-        inst[k] = {"vid": None}
+        inst[k] = {"vid": None, "searched": did_search}
 dump(inst, INST)
+dump(chans, INST + ".chans")
 pub = [str(x["id"]) for x in songs]
 have = [k for k in pub if inst.get(k, {}).get("vid")]
 by = {}
