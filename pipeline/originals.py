@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_pool as bp
 
 PATH = os.path.join(bp.DATA, "originals.json")
-VERSION = 3  # bump to recheck everything
+VERSION = 4  # bump to recheck everything
 out = json.load(open(PATH)) if os.path.exists(PATH) else {}
 bp.load_cache()
 BUDGET = float(os.environ.get("ORIG_BUDGET_MIN", "70")) * 60
@@ -42,7 +42,10 @@ def lyrics(artist, title):
     if k not in _lyr:
         d = bp.get_json("https://lrclib.net/api/search?" + urllib.parse.urlencode(
             {"artist_name": artist, "track_name": title}), delay=0.2) or []
-        _lyr[k] = words(" ".join((c.get("plainLyrics") or "") for c in d[:3]))
+        # LRCLIB search is fuzzy: keep only that artist's own entries, or every song "matches" itself.
+        own = [c for c in d if bp.norm(c.get("artistName", "")) == bp.norm(artist)
+               or bp.norm(artist) in bp.norm(c.get("artistName", ""))]
+        _lyr[k] = words(" ".join((c.get("plainLyrics") or "") for c in own[:3]))
     return _lyr[k]
 
 
