@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "pool-bot"
           git config user.email "pool-bot@users.noreply.github.com"
-          git add data/yt_titles.json data/originals.json data/vocal_check.json data/cache.json public/songs.json
+          git add data/yt_titles.json data/originals.json data/vocal_check.json data/cache.json public/songs.json data/inst_wanted.json
           git diff --cached --quiet || git commit -m "Originals check: drop covers/remakes, mark hook breaks"
           git stash -u || true
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
