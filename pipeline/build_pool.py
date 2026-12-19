@@ -230,7 +230,7 @@ def collect_candidates():
             cands[tid] = {"quota_artist": a["id"], "quota": quota, "pos": pos}
     save_cache()
 
-    retried = cache.setdefault("search_retry2", {})
+    retried = cache.setdefault("search_retry3", {})  # v3: Latin titles + artist catalogue fallback
     for row in csv.DictReader(open(os.path.join(DATA, "seed_songs.csv"), encoding="utf-8")):
         q = f'artist:"{row["artist"]}" track:"{row["title"]}"'
         # Misses were cached even when Deezer was just rate-limiting; retry each once, with a looser query.
@@ -242,15 +242,21 @@ def collect_candidates():
             hit = None
             # Deezer often spells Ukrainian artists in Latin ("Okean Elzy"): match by the resolved artist id.
             ra = resolve_artist(row["artist"]) or {}
-            for query in (q, f'{row["artist"]} {row["title"]}', f'{ra.get("name", row["artist"])} {row["title"]}'):
-                data = deezer("search", q=query, limit=25) or {}
+            queries = [q, f'{row["artist"]} {row["title"]}', f'{ra.get("name", row["artist"])} {row["title"]}']
+            if ra.get("id"):
+                queries.append(f'artist/{ra["id"]}/top')  # the artist's own catalogue (titles may be in Latin)
+            for query in queries:
+                if query.startswith("artist/"):
+                    data = deezer(query, limit=100) or {}
+                else:
+                    data = deezer("search", q=query, limit=25) or {}
                 hits = [t for t in data.get("data", []) if not BAD_VERSION.search(t["title"])]
                 for exact in (True, False):
                     for t in hits:
-                        nt, nr = norm(t["title_short"]), norm(row["title"])
+                        nt, nr = latin_key(t["title_short"]), latin_key(row["title"])
                         same_artist = norm(t["artist"]["name"]) == norm(row["artist"]) or t["artist"]["id"] == ra.get("id")
                         if (nt == nr) if exact else (same_artist and (nt.startswith(nr) or nr.startswith(nt))):
-                            if exact and not same_artist and query != q:
+                            if exact and not same_artist and query != q or not nt:
                                 continue
                             hit = t["id"]
                             break
