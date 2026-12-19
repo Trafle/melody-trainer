@@ -33,6 +33,10 @@ NOT_INST = re.compile(r"a ?capp?ella|vocals only|live|cover by|tutorial|piano|gu
                       r"remix|8d|slowed|sped|nightcore|1 hour|reaction", re.I)
 bp.load_cache()
 songs = json.load(open(bp.OUT_PATH, encoding="utf-8"))
+_w = os.path.join(bp.DATA, "inst_wanted.json")
+if os.path.exists(_w):  # songs with no instrumental gap: playable only with a backing track
+    _ids = {x["id"] for x in songs}
+    songs += [x for x in json.load(open(_w, encoding="utf-8")) if x["id"] not in _ids]
 TS = bp.TS
 
 

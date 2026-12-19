@@ -317,7 +317,8 @@ def pick_pool(cands, flags):
     for meta in cands.values():
         if "quota_artist" in meta:
             quotas[meta["quota_artist"]] = meta["quota"]
-    songs.sort(key=lambda s: -s["rank"])
+    # Curated seeds (Ukrainian radio hits, 90s) first: Deezer rank undervalues the back catalogue.
+    songs.sort(key=lambda s: (not s["seed"], -s["rank"]))
     kept = []
     for s in songs:
         if s["artist_id"] not in quotas:
@@ -795,12 +796,23 @@ def apply_vocal_check(out, missing):
             if i < len(hooks) and hooks[i] and e - b - 1000 >= 5000:
                 x["hook"] = i
                 break
-        if x["vocalMs"] - 1000 < 5000 and not any(e - b - 1000 >= 5000 for b, e in x["breaks"]):
-            missing["too_short"] = missing.get("too_short", 0) + 1
-            continue
         attach_instrumental(x)
+        if x["vocalMs"] - 1000 < 5000 and not any(e - b - 1000 >= 5000 for b, e in x["breaks"]):
+            x["short"] = True  # no intro/break to play: kept only if a backing track exists
         kept.append(x)
     return kept
+
+
+def split_short(out, missing):
+    """Songs with no instrumental gap need a backing track; set the rest aside for the instrumental search."""
+    kept, wanted = [], []
+    for x in out:
+        if x.pop("short", False) and not x.get("inst"):
+            missing["too_short"] = missing.get("too_short", 0) + 1
+            wanted.append(x)
+            continue
+        kept.append(x)
+    return kept, wanted
 
 
 def main():
@@ -842,9 +854,8 @@ def main():
             missing["no_youtube" if known or str(s["id"]) in cache.get("yt", {}) else "pending"] += 1
             continue
         brs = vocal_breaks(s) or []
-        if vms - 250 < 5000 and not any(e - b >= 5000 for b, e in brs):
-            missing["too_short"] = missing.get("too_short", 0) + 1
-            continue  # rule: at least 5 s (ideally 6 s) of music without vocals somewhere
+        short = vms - 250 < 5000 and not any(e - b >= 5000 for b, e in brs)
+        # Chorus-from-instrumental format: a short intro is fine if a backing track is found (checked after vocal check).
         out.append({
             "id": s["id"],
             "artist": s["artist"],
@@ -858,12 +869,15 @@ def main():
             "rank": s["rank"],
             "flag": s["flag"],
             "region": "world" if s["artist_id"] in WORLD_ARTISTS else "ua",
+            **({"short": True} if short else {}),
         })
         if len(out) >= TARGET:
             break
     save_cache()
     save_breaks()
     out = apply_vocal_check(out, missing)
+    out, wanted = split_short(out, missing)
+    json.dump(wanted, open(os.path.join(DATA, "inst_wanted.json"), "w", encoding="utf-8"), ensure_ascii=False)
     out.sort(key=lambda x: (x["year"], x["artist"]))
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     prev = []
