@@ -1,21 +1,21 @@
 {
-  "songs": 543,
+  "songs": 534,
   "by_decade": {
-    "1990s": 118,
-    "2000s": 147,
+    "1990s": 117,
+    "2000s": 142,
     "2010s": 128,
-    "2020s": 150
+    "2020s": 147
   },
   "skipped": {
-    "no_youtube": 77,
-    "no_lyrics_timing": 273,
-    "pending": 492,
+    "no_youtube": 76,
+    "no_lyrics_timing": 272,
+    "pending": 514,
     "not_ukrainian": 93,
-    "vocal_check_pending": 17,
+    "vocal_check_pending": 6,
     "instrumental": 9,
     "live_video": 47,
     "not_original": 8,
-    "too_short": 167
+    "too_short": 166
   },
-  "elapsed_min": 105.2
+  "elapsed_min": 105.7
 }
