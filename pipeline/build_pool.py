@@ -8,7 +8,9 @@ Steps (all cached in data/cache.json so reruns are incremental):
   4. Find each track on YouTube (Data API search, ~95 songs per day on the free quota).
   5. Find when vocals start: the first timed line in LRCLIB synced lyrics.
 """
+import collections
 import csv
+import difflib
 import json
 import os
 import re
@@ -103,26 +105,45 @@ TRANSLIT = dict(zip("абвгґдеєжзиіїйклмнопрстуфхцчш�
 
 
 def latin_key(s):
-    """Loose Latin spelling key, so "Океан Ельзи" and "Okean Elzy" compare equal."""
+    """Loose Latin spelling key, so "Океан Ельзи" and "Okean Elzy" (and "MÉLOVIN") compare equal."""
     s = "".join(TRANSLIT.get(ch, ch) for ch in norm(s))
+    s = "".join(ch for ch in unicodedata.normalize("NFKD", s) if not unicodedata.combining(ch))
     s = s.replace("kh", "h").replace("y", "i").replace("j", "i").replace("'", "")
     return re.sub(r"[^a-z0-9]", "", re.sub(r"(.)\1+", r"\1", s))
 
 
+def similar_name(a, b):
+    a, b = latin_key(a), latin_key(b)
+    return bool(a) and (a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.8)
+
+
+ARTIST_ALIASES = {"ВВ": "Воплі Відоплясова", "Кузьма Скрябін": "Скрябін"}
+
+
 def resolve_artist(name):
-    retried = cache.setdefault("artist_retry", {})
+    retried = cache.setdefault("artist_retry2", {})  # v2: diacritics, transliteration and track-search fallback
     if name in cache["artist"] and (cache["artist"][name] is not None or name in retried):
         return cache["artist"][name]
     if name in cache["artist"]:
         retried[name] = 1
-    data = deezer("search/artist", q=name, limit=10) or {}
     best = None
-    for a in data.get("data", []):
-        if norm(a["name"]) == norm(name) or latin_key(a["name"]) == latin_key(name):
-            if best is None or a.get("nb_fan", 0) > best.get("nb_fan", 0):
-                best = a
-    if best is None and data.get("data"):
-        best = data["data"][0] if norm(name) in norm(data["data"][0]["name"]) else None
+    for q in dict.fromkeys([ARTIST_ALIASES.get(name, name), name, latin_key(name)]):
+        data = deezer("search/artist", q=q, limit=10) or {}
+        for a in data.get("data", []):
+            if norm(a["name"]) == norm(name) or similar_name(a["name"], name) or similar_name(a["name"], ARTIST_ALIASES.get(name, name)):
+                if best is None or a.get("nb_fan", 0) > best.get("nb_fan", 0):
+                    best = a
+        if best:
+            break
+    if best is None:
+        # Deezer's artist search misses Cyrillic names it stores in Latin; its track search doesn't.
+        data = deezer("search", q=ARTIST_ALIASES.get(name, name), limit=25) or {}
+        counts = collections.Counter(t["artist"]["id"] for t in data.get("data", []))
+        for aid, n in counts.most_common():
+            a = next(t["artist"] for t in data["data"] if t["artist"]["id"] == aid)
+            if similar_name(a["name"], name):
+                best = deezer(f"artist/{aid}") or dict(a)
+                break
     res = {"id": best["id"], "name": best["name"], "fans": best.get("nb_fan", 0)} if best else None
     cache["artist"][name] = res
     return res
@@ -230,7 +251,7 @@ def collect_candidates():
             cands[tid] = {"quota_artist": a["id"], "quota": quota, "pos": pos}
     save_cache()
 
-    retried = cache.setdefault("search_retry3", {})  # v3: Latin titles + artist catalogue fallback
+    retried = cache.setdefault("search_retry4", {})  # v3: Latin titles + artist catalogue fallback
     for row in csv.DictReader(open(os.path.join(DATA, "seed_songs.csv"), encoding="utf-8")):
         q = f'artist:"{row["artist"]}" track:"{row["title"]}"'
         # Misses were cached even when Deezer was just rate-limiting; retry each once, with a looser query.
@@ -254,7 +275,7 @@ def collect_candidates():
                 for exact in (True, False):
                     for t in hits:
                         nt, nr = latin_key(t["title_short"]), latin_key(row["title"])
-                        same_artist = norm(t["artist"]["name"]) == norm(row["artist"]) or t["artist"]["id"] == ra.get("id")
+                        same_artist = similar_name(t["artist"]["name"], row["artist"]) or t["artist"]["id"] == ra.get("id")
                         if (nt == nr) if exact else (same_artist and (nt.startswith(nr) or nr.startswith(nt))):
                             if exact and not same_artist and query != q or not nt:
                                 continue
