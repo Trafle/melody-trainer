@@ -97,13 +97,28 @@ def deezer(path, **params):
     return data
 
 
+TRANSLIT = dict(zip("абвгґдеєжзиіїйклмнопрстуфхцчшщьюя",
+                    ["a", "b", "v", "h", "g", "d", "e", "ie", "zh", "z", "y", "i", "i", "i", "k", "l", "m", "n", "o", "p",
+                     "r", "s", "t", "u", "f", "kh", "ts", "ch", "sh", "shch", "", "iu", "ia"]))
+
+
+def latin_key(s):
+    """Loose Latin spelling key, so "Океан Ельзи" and "Okean Elzy" compare equal."""
+    s = "".join(TRANSLIT.get(ch, ch) for ch in norm(s))
+    s = s.replace("kh", "h").replace("y", "i").replace("j", "i").replace("'", "")
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"(.)\1+", r"\1", s))
+
+
 def resolve_artist(name):
-    if name in cache["artist"]:
+    retried = cache.setdefault("artist_retry", {})
+    if name in cache["artist"] and (cache["artist"][name] is not None or name in retried):
         return cache["artist"][name]
+    if name in cache["artist"]:
+        retried[name] = 1
     data = deezer("search/artist", q=name, limit=10) or {}
     best = None
     for a in data.get("data", []):
-        if norm(a["name"]) == norm(name):
+        if norm(a["name"]) == norm(name) or latin_key(a["name"]) == latin_key(name):
             if best is None or a.get("nb_fan", 0) > best.get("nb_fan", 0):
                 best = a
     if best is None and data.get("data"):
@@ -215,7 +230,7 @@ def collect_candidates():
             cands[tid] = {"quota_artist": a["id"], "quota": quota, "pos": pos}
     save_cache()
 
-    retried = cache.setdefault("search_retry", {})
+    retried = cache.setdefault("search_retry2", {})
     for row in csv.DictReader(open(os.path.join(DATA, "seed_songs.csv"), encoding="utf-8")):
         q = f'artist:"{row["artist"]}" track:"{row["title"]}"'
         # Misses were cached even when Deezer was just rate-limiting; retry each once, with a looser query.
@@ -225,13 +240,15 @@ def collect_candidates():
             if q in cache["search"]:
                 retried[q] = 1
             hit = None
-            for query in (q, f'{row["artist"]} {row["title"]}'):
+            # Deezer often spells Ukrainian artists in Latin ("Okean Elzy"): match by the resolved artist id.
+            ra = resolve_artist(row["artist"]) or {}
+            for query in (q, f'{row["artist"]} {row["title"]}', f'{ra.get("name", row["artist"])} {row["title"]}'):
                 data = deezer("search", q=query, limit=25) or {}
                 hits = [t for t in data.get("data", []) if not BAD_VERSION.search(t["title"])]
                 for exact in (True, False):
                     for t in hits:
                         nt, nr = norm(t["title_short"]), norm(row["title"])
-                        same_artist = norm(t["artist"]["name"]) == norm(row["artist"])
+                        same_artist = norm(t["artist"]["name"]) == norm(row["artist"]) or t["artist"]["id"] == ra.get("id")
                         if (nt == nr) if exact else (same_artist and (nt.startswith(nr) or nr.startswith(nt))):
                             if exact and not same_artist and query != q:
                                 continue
@@ -748,8 +765,12 @@ def apply_vocal_check(out, missing):
     path = os.path.join(DATA, "vocal_check.json")
     vc = json.load(open(path)) if os.path.exists(path) else {}
     orig = originals()
+    excl_path = os.path.join(DATA, "exclude_ids.txt")
+    excluded = {l.strip() for l in open(excl_path)} if os.path.exists(excl_path) else set()
     kept = []
     for x in out:
+        if str(x["id"]) in excluded:
+            continue
         if bad_video(x.get("yt"), x["title"]):
             missing["live_video"] = missing.get("live_video", 0) + 1
             continue  # live/festival/session upload: wait for a studio video
