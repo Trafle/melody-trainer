@@ -1822,11 +1822,13 @@
 "Nadya Dorofeeva": 1,
 "Stepan Giga": 1,
 "Three Doors Down": 1,
+"YAKTAK & KOLA": 1,
 "Ірина Позняк": 1,
 "Ірина Шинкаренко": 1,
 "Аліна Паш": 1,
 "Анна Тринчер": 1,
 "Арсеній Мірзоян": 1,
+"Артем Пивоваров & Klavdia Petrivna": 1,
 "Бахмут": 1,
 "ВВ": 1,
 "ДахаБраха": 1,
@@ -1837,6 +1839,7 @@
 "Мішель Андраде": 1,
 "Океан Ельзи": 1,
 "Свєтлана Тарабарова": 1,
+"Світлана Лобода": 1,
 "Сергій Бабкін": 1,
 "Танок на Майдані Конго": 1,
 "Тризубий Стас": 1,
@@ -5372,6 +5375,7 @@
 "1423357502": 0,
 "1425844092": 2021,
 "142963034": 2017,
+"1432499182": 0,
 "1434749142": 2007,
 "1434749192": 0,
 "1434749242": 2001,
@@ -7455,8 +7459,8 @@
 "artist:\"Gaitana\" track:\"Шляхами\"": null,
 "artist:\"Go_A\" track:\"Весна\"": null,
 "artist:\"Go_A\" track:\"Дощ\"": null,
-"artist:\"Go_A\" track:\"Калина\"": null,
-"artist:\"Go_A\" track:\"Соловей\"": null,
+"artist:\"Go_A\" track:\"Калина\"": 1682794377,
+"artist:\"Go_A\" track:\"Соловей\"": 1591881611,
 "artist:\"Go_A\" track:\"Шум\"": 1593440291,
 "artist:\"Ivan Navi\" track:\"Гірко\"": null,
 "artist:\"Ivan Navi\" track:\"Квітка\"": 2940713741,
@@ -7473,7 +7477,7 @@
 "artist:\"Jerry Heil\" track:\"Teresa & Maria\"": 2609821432,
 "artist:\"Jerry Heil\" track:\"Вовчиця\"": null,
 "artist:\"Jerry Heil\" track:\"Ой у лузі червона калина\"": null,
-"artist:\"Jerry Heil\" track:\"Охрана отмєна\"": null,
+"artist:\"Jerry Heil\" track:\"Охрана отмєна\"": 3283964601,
 "artist:\"KOLA\" track:\"Квіти\"": null,
 "artist:\"KOLA\" track:\"Прости\"": null,
 "artist:\"KOLA\" track:\"Сумний\"": null,
@@ -7484,8 +7488,8 @@
 "artist:\"Kalush Orchestra\" track:\"Мама\"": null,
 "artist:\"Kalush Orchestra\" track:\"Ой мамо\"": null,
 "artist:\"Kalush\" track:\"Біла хмара\"": null,
-"artist:\"Kalush\" track:\"Додому\"": null,
-"artist:\"Kalush\" track:\"Таксі\"": null,
+"artist:\"Kalush\" track:\"Додому\"": 1432499182,
+"artist:\"Kalush\" track:\"Таксі\"": 1481989592,
 "artist:\"Kalush\" track:\"Тиха вода\"": null,
 "artist:\"Klavdia Petrivna\" track:\"Мама\"": null,
 "artist:\"Klavdia Petrivna\" track:\"Мені добре\"": null,
@@ -7494,7 +7498,7 @@
 "artist:\"Klavdia Petrivna\" track:\"Спи\"": null,
 "artist:\"Klavdia Petrivna\" track:\"Ти там\"": null,
 "artist:\"Klavdia Petrivna\" track:\"Ти тут\"": null,
-"artist:\"Kozak System\" track:\"Брат\"": null,
+"artist:\"Kozak System\" track:\"Брат\"": 2471174991,
 "artist:\"Kozak System\" track:\"Брате\"": null,
 "artist:\"Kozak System\" track:\"Маріуполь\"": null,
 "artist:\"Kozak System\" track:\"Сміливо\"": null,
@@ -7610,7 +7614,7 @@
 "artist:\"Tvorchi\" track:\"Heart of Steel\"": null,
 "artist:\"Tvorchi\" track:\"Глибина\"": null,
 "artist:\"Tvorchi\" track:\"Молодість\"": 452432312,
-"artist:\"Wellboy\" track:\"Вишні\"": null,
+"artist:\"Wellboy\" track:\"Вишні\"": 1518133662,
 "artist:\"Wellboy\" track:\"Вогні\"": null,
 "artist:\"Wellboy\" track:\"Гуси\"": 2062435587,
 "artist:\"Wellboy\" track:\"Ман\"": null,
@@ -7709,10 +7713,10 @@
 "artist:\"Без Обмежень\" track:\"Я чекаю на тебе\"": null,
 "artist:\"Брати Гадюкіни\" track:\"Всьо чотко\"": 539686592,
 "artist:\"Брати Гадюкіни\" track:\"Наша Марія\"": null,
-"artist:\"Бумбокс\" track:\"Eva\"": null,
+"artist:\"Бумбокс\" track:\"Eva\"": 141189641,
 "artist:\"Бумбокс\" track:\"Вахтерам\"": 141186331,
 "artist:\"Бумбокс\" track:\"Звёзды\"": null,
-"artist:\"Бумбокс\" track:\"Квіти в волоссі\"": null,
+"artist:\"Бумбокс\" track:\"Квіти в волоссі\"": 141186335,
 "artist:\"Бумбокс\" track:\"Летний дождь\"": null,
 "artist:\"Бумбокс\" track:\"Люди\"": 141247587,
 "artist:\"Бумбокс\" track:\"Мне так нравится\"": null,
@@ -7778,7 +7782,7 @@
 "artist:\"Воплі Відоплясова\" track:\"Пісенька\"": 3707532372,
 "artist:\"Воплі Відоплясова\" track:\"Розстріляне відродження\"": null,
 "artist:\"Воплі Відоплясова\" track:\"Святий Миколай\"": null,
-"artist:\"Воплі Відоплясова\" track:\"Світанок\"": null,
+"artist:\"Воплі Відоплясова\" track:\"Світанок\"": 3707535282,
 "artist:\"Воплі Відоплясова\" track:\"Сонце\"": null,
 "artist:\"Воплі Відоплясова\" track:\"Сорочка\"": null,
 "artist:\"Воплі Відоплясова\" track:\"Ти Мене Не Вспиш\"": null,
@@ -7807,8 +7811,8 @@
 "artist:\"Гайдамаки\" track:\"Ой чи є\"": null,
 "artist:\"ДахаБраха\" track:\"Plyve Kacha\"": null,
 "artist:\"ДахаБраха\" track:\"Specially for You\"": 74470338,
-"artist:\"ДахаБраха\" track:\"Vesna\"": null,
-"artist:\"ДахаБраха\" track:\"Карпатський реп\"": null,
+"artist:\"ДахаБраха\" track:\"Vesna\"": 78453208,
+"artist:\"ДахаБраха\" track:\"Карпатський реп\"": 74470339,
 "artist:\"Друга Ріка\" track:\"Здавайся\"": null,
 "artist:\"Друга Ріка\" track:\"Метелики\"": null,
 "artist:\"Друга Ріка\" track:\"Монро\"": null,
@@ -8026,7 +8030,7 @@
 "artist:\"Танок на Майдані Конго\" track:\"Українська мова\"": null,
 "artist:\"Тартак\" track:\"Демографічний вибух\"": null,
 "artist:\"Тартак\" track:\"Мені не треба\"": null,
-"artist:\"Тартак\" track:\"Наше літо\"": null,
+"artist:\"Тартак\" track:\"Наше літо\"": 2522409991,
 "artist:\"Тартак\" track:\"Понад хмарами\"": 2523974731,
 "artist:\"Тартак\" track:\"Слово\"": null,
 "artist:\"Тартак\" track:\"Я не знаю\"": 2522394421,
@@ -8680,6 +8684,354 @@
 "artist:\"Гайдамаки\" track:\"Ой чи є\"": 1,
 "artist:\"ДахаБраха\" track:\"Plyve Kacha\"": 1,
 "artist:\"ДахаБраха\" track:\"Specially for You\"": 1,
+"artist:\"ДахаБраха\" track:\"Vesna\"": 1,
+"artist:\"ДахаБраха\" track:\"Карпатський реп\"": 1,
+"artist:\"Друга Ріка\" track:\"Здавайся\"": 1,
+"artist:\"Друга Ріка\" track:\"Метелики\"": 1,
+"artist:\"Друга Ріка\" track:\"Монро\"": 1,
+"artist:\"Друга Ріка\" track:\"Мрія\"": 1,
+"artist:\"Друга Ріка\" track:\"Музика\"": 1,
+"artist:\"Друга Ріка\" track:\"Не відпускай\"": 1,
+"artist:\"Друга Ріка\" track:\"Так ніхто не кохав\"": 1,
+"artist:\"Друга Ріка\" track:\"Фарби\"": 1,
+"artist:\"Друга Ріка\" track:\"Хтось\"": 1,
+"artist:\"Жадан і Собаки\" track:\"Береги\"": 1,
+"artist:\"Жадан і Собаки\" track:\"Бий їх\"": 1,
+"artist:\"Жадан і Собаки\" track:\"Біженці\"": 1,
+"artist:\"Жадан і Собаки\" track:\"Кіпр\"": 1,
+"artist:\"Жадан і Собаки\" track:\"Мама\"": 1,
+"artist:\"Жадан і Собаки\" track:\"Мусорщики\"": 1,
+"artist:\"Жадан і Собаки\" track:\"Небо\"": 1,
+"artist:\"Жадан і Собаки\" track:\"Плач\"": 1,
+"artist:\"Жадан і Собаки\" track:\"Я з тобою\"": 1,
+"artist:\"Злата Огнєвич\" track:\"Без тебе\"": 1,
+"artist:\"Злата Огнєвич\" track:\"Каюсь\"": 1,
+"artist:\"Злата Огнєвич\" track:\"Хто я\"": 1,
+"artist:\"Кому вниз\" track:\"Добрий вечір тобі\"": 1,
+"artist:\"Кому вниз\" track:\"Зачарована Десна\"": 1,
+"artist:\"Кому вниз\" track:\"Сестра\"": 1,
+"artist:\"Кузьма Скрябін\" track:\"Мам\"": 1,
+"artist:\"Мандри\" track:\"Вітер\"": 1,
+"artist:\"Мандри\" track:\"Дівчина з Кур'єру\"": 1,
+"artist:\"Мандри\" track:\"Ой на Івана\"": 1,
+"artist:\"Мандри\" track:\"Романа\"": 1,
+"artist:\"Марія Бурмака\" track:\"Ой ти, дівчино, з горіха зерня\"": 1,
+"artist:\"Михайло Поплавський\" track:\"Плакала\"": 1,
+"artist:\"Михайло Поплавський\" track:\"Пісня про рушник\"": 1,
+"artist:\"Михайло Поплавський\" track:\"Юначе\"": 1,
+"artist:\"Мотор'ролла\" track:\"Пару хвилин\"": 1,
+"artist:\"Мотор'ролла\" track:\"Тримай мене\"": 1,
+"artist:\"Мотор'ролла\" track:\"Холодна\"": 1,
+"artist:\"Мішель Андраде\" track:\"Ти мій\"": 1,
+"artist:\"Настя Каменських\" track:\"Ти мій\"": 1,
+"artist:\"Наталія Могилевська\" track:\"Безмежне кохання\"": 1,
+"artist:\"Наталія Могилевська\" track:\"Півень\"": 1,
+"artist:\"Наталія Могилевська\" track:\"Я буду завжди з тобою\"": 1,
+"artist:\"Один в каное\" track:\"Ой у лузі\"": 1,
+"artist:\"Один в каное\" track:\"Порічка\"": 1,
+"artist:\"Один в каное\" track:\"Сірі очі\"": 1,
+"artist:\"Океан Ельзи\" track:\"911\"": 1,
+"artist:\"Океан Ельзи\" track:\"Без бою\"": 1,
+"artist:\"Океан Ельзи\" track:\"Вона\"": 1,
+"artist:\"Океан Ельзи\" track:\"Все буде добре\"": 1,
+"artist:\"Океан Ельзи\" track:\"Вставай\"": 1,
+"artist:\"Океан Ельзи\" track:\"Відпусти мене\"": 1,
+"artist:\"Океан Ельзи\" track:\"Відпусти\"": 1,
+"artist:\"Океан Ельзи\" track:\"Говори\"": 1,
+"artist:\"Океан Ельзи\" track:\"Друг\"": 1,
+"artist:\"Океан Ельзи\" track:\"Знаєш як\"": 1,
+"artist:\"Океан Ельзи\" track:\"Кавачай\"": 1,
+"artist:\"Океан Ельзи\" track:\"Квітка\"": 1,
+"artist:\"Океан Ельзи\" track:\"Коли тебе нема\"": 1,
+"artist:\"Океан Ельзи\" track:\"Майже весна\"": 1,
+"artist:\"Океан Ельзи\" track:\"Мить\"": 1,
+"artist:\"Океан Ельзи\" track:\"Місто весни\"": 1,
+"artist:\"Океан Ельзи\" track:\"Не твоя війна\"": 1,
+"artist:\"Океан Ельзи\" track:\"Новорічна\"": 1,
+"artist:\"Океан Ельзи\" track:\"Плине кача\"": 1,
+"artist:\"Океан Ельзи\" track:\"Сосни\"": 1,
+"artist:\"Океан Ельзи\" track:\"Стріляй\"": 1,
+"artist:\"Океан Ельзи\" track:\"Супер C\"": 1,
+"artist:\"Океан Ельзи\" track:\"Там де нас нема\"": 1,
+"artist:\"Океан Ельзи\" track:\"Холодно\"": 1,
+"artist:\"Океан Ельзи\" track:\"Я так хочу\"": 1,
+"artist:\"Олег Винник\" track:\"Зозуля\"": 1,
+"artist:\"Олег Винник\" track:\"Мамо\"": 1,
+"artist:\"Олег Винник\" track:\"Тебе це все\"": 1,
+"artist:\"Олександр Пономарьов\" track:\"Колискова\"": 1,
+"artist:\"Олександр Пономарьов\" track:\"Ой зелене жито\"": 1,
+"artist:\"Олександр Пономарьов\" track:\"Ой ти дівчино\"": 1,
+"artist:\"Олександр Пономарьов\" track:\"Сірі очі\"": 1,
+"artist:\"Олександр Пономарьов\" track:\"Тільки для тебе\"": 1,
+"artist:\"Оля Полякова\" track:\"Ми з тобою\"": 1,
+"artist:\"Оля Полякова\" track:\"О.Л.Я\"": 1,
+"artist:\"Оля Цибульська\" track:\"Від тебе\"": 1,
+"artist:\"Оля Цибульська\" track:\"Зелене жито\"": 1,
+"artist:\"Оля Цибульська\" track:\"Спокійна ніч\"": 1,
+"artist:\"Оля Цибульська\" track:\"Як я тебе люблю\"": 1,
+"artist:\"Павло Зібров\" track:\"Їхали козаки\"": 1,
+"artist:\"Плач Єремії\" track:\"Двері тихо відчиняються\"": 1,
+"artist:\"Плач Єремії\" track:\"Коли ми помрем\"": 1,
+"artist:\"Плач Єремії\" track:\"Я з тобою\"": 1,
+"artist:\"Руслана\" track:\"Дзвінкий вітер\"": 1,
+"artist:\"Руслана\" track:\"Дикі танці\"": 1,
+"artist:\"Руслана\" track:\"Тиха вода\"": 1,
+"artist:\"Світлана Лобода\" track:\"Не забувай\"": 1,
+"artist:\"Скай\" track:\"Знаю я\"": 1,
+"artist:\"Скай\" track:\"Мовчи\"": 1,
+"artist:\"Скай\" track:\"Не залишай\"": 1,
+"artist:\"Скай\" track:\"Сталевий\"": 1,
+"artist:\"Скай\" track:\"Тебе так довго не було\"": 1,
+"artist:\"Скай\" track:\"Ти мене кохала\"": 1,
+"artist:\"Скрябін\" track:\"Брудний Ян\"": 1,
+"artist:\"Скрябін\" track:\"Пам'ятай\"": 1,
+"artist:\"Скрябін\" track:\"Сіамські коти\"": 1,
+"artist:\"Скрябін\" track:\"Хочу бути з тобою\"": 1,
+"artist:\"ТНМК\" track:\"Джинси\"": 1,
+"artist:\"ТНМК\" track:\"Наш чоловік\"": 1,
+"artist:\"ТНМК\" track:\"Сивий\"": 1,
+"artist:\"ТНМК\" track:\"Хвилини\"": 1,
+"artist:\"ТНМК\" track:\"Шо там\"": 1,
+"artist:\"Танок на Майдані Конго\" track:\"Вовк\"": 1,
+"artist:\"Танок на Майдані Конго\" track:\"Віє вітер\"": 1,
+"artist:\"Танок на Майдані Конго\" track:\"Кльова пісня\"": 1,
+"artist:\"Танок на Майдані Конго\" track:\"Українська мова\"": 1,
+"artist:\"Тартак\" track:\"Демографічний вибух\"": 1,
+"artist:\"Тартак\" track:\"Мені не треба\"": 1,
+"artist:\"Тартак\" track:\"Наше літо\"": 1,
+"artist:\"Тартак\" track:\"Слово\"": 1,
+"artist:\"Тіна Кароль\" track:\"Інтуїція\"": 1,
+"artist:\"Тіна Кароль\" track:\"Вільна\"": 1,
+"artist:\"Тіна Кароль\" track:\"Двері\"": 1,
+"artist:\"Тіна Кароль\" track:\"Зірка\"": 1,
+"artist:\"Тіна Кароль\" track:\"Лава\"": 1,
+"artist:\"Тіна Кароль\" track:\"Намалюю тобі\"": 1,
+"artist:\"Тіна Кароль\" track:\"Небо\"": 1,
+"artist:\"Тіна Кароль\" track:\"Носик\"": 1,
+"artist:\"Тіна Кароль\" track:\"Ноченька\"": 1,
+"artist:\"Тіна Кароль\" track:\"Ніжно\"": 1,
+"artist:\"Тіна Кароль\" track:\"Перечекати\"": 1,
+"artist:\"Тіна Кароль\" track:\"Скажи мені\"": 1,
+"artist:\"Тіна Кароль\" track:\"Українська мова\"": 1,
+"artist:\"Тіна Кароль\" track:\"Шиншила\"": 1,
+"artist:\"Тіна Кароль\" track:\"Ятаган\"": 1,
+"artist:\"Христина Соловій\" track:\"Жива вода\"": 1,
+"artist:\"Христина Соловій\" track:\"Лелія\"": 1,
+"artist:\"Христина Соловій\" track:\"Обійми\"": 1,
+"artist:\"Христина Соловій\" track:\"Під облачком\"": 1,
+"artist:\"Христина Соловій\" track:\"Хто там\"": 1
+},
+"search_retry3": {
+"artist:\"DILEMMA\" track:\"Ти мій\"": 1,
+"artist:\"DOROFEEVA\" track:\"Не кажи\"": 1,
+"artist:\"DOROFEEVA\" track:\"Розкажи\"": 1,
+"artist:\"DOROFEEVA\" track:\"Тільки ти\"": 1,
+"artist:\"DOROFEEVA\" track:\"Що там\"": 1,
+"artist:\"Dantes\" track:\"Ти моя\"": 1,
+"artist:\"Dzidzio\" track:\"Їхали козаки\"": 1,
+"artist:\"Dzidzio\" track:\"Блін\"": 1,
+"artist:\"Dzidzio\" track:\"Вареники\"": 1,
+"artist:\"Dzidzio\" track:\"Колісь\"": 1,
+"artist:\"Dzidzio\" track:\"Мама\"": 1,
+"artist:\"Dzidzio\" track:\"Марія\"": 1,
+"artist:\"Dzidzio\" track:\"Пісенька\"": 1,
+"artist:\"Dzidzio\" track:\"Санта Лючія\"": 1,
+"artist:\"Dzidzio\" track:\"Сусідка\"": 1,
+"artist:\"Dzidzio\" track:\"Ти знаєш\"": 1,
+"artist:\"Dzidzio\" track:\"Хочу\"": 1,
+"artist:\"Dzidzio\" track:\"Я їду додому\"": 1,
+"artist:\"Gaitana\" track:\"Ти моя\"": 1,
+"artist:\"Gaitana\" track:\"Шляхами\"": 1,
+"artist:\"Go_A\" track:\"Весна\"": 1,
+"artist:\"Go_A\" track:\"Дощ\"": 1,
+"artist:\"Go_A\" track:\"Калина\"": 1,
+"artist:\"Go_A\" track:\"Соловей\"": 1,
+"artist:\"Ivan Navi\" track:\"Гірко\"": 1,
+"artist:\"Ivan Navi\" track:\"Твоя зірка\"": 1,
+"artist:\"Ivan Navi\" track:\"Тільки ти\"": 1,
+"artist:\"Ivan Navi\" track:\"Шалена\"": 1,
+"artist:\"Jamala\" track:\"Іща\"": 1,
+"artist:\"Jamala\" track:\"Хайтарма\"": 1,
+"artist:\"Jerry Heil\" track:\"Вовчиця\"": 1,
+"artist:\"Jerry Heil\" track:\"Ой у лузі червона калина\"": 1,
+"artist:\"Jerry Heil\" track:\"Охрана отмєна\"": 1,
+"artist:\"KOLA\" track:\"Квіти\"": 1,
+"artist:\"KOLA\" track:\"Прости\"": 1,
+"artist:\"KOLA\" track:\"Сумний\"": 1,
+"artist:\"Kalush Orchestra\" track:\"Fortuna\"": 1,
+"artist:\"Kalush Orchestra\" track:\"Sorry\"": 1,
+"artist:\"Kalush Orchestra\" track:\"Мама\"": 1,
+"artist:\"Kalush Orchestra\" track:\"Ой мамо\"": 1,
+"artist:\"Kalush\" track:\"Біла хмара\"": 1,
+"artist:\"Kalush\" track:\"Додому\"": 1,
+"artist:\"Kalush\" track:\"Таксі\"": 1,
+"artist:\"Kalush\" track:\"Тиха вода\"": 1,
+"artist:\"Klavdia Petrivna\" track:\"Мама\"": 1,
+"artist:\"Klavdia Petrivna\" track:\"Мені добре\"": 1,
+"artist:\"Klavdia Petrivna\" track:\"Плач\"": 1,
+"artist:\"Klavdia Petrivna\" track:\"Пошепки\"": 1,
+"artist:\"Klavdia Petrivna\" track:\"Спи\"": 1,
+"artist:\"Klavdia Petrivna\" track:\"Ти там\"": 1,
+"artist:\"Klavdia Petrivna\" track:\"Ти тут\"": 1,
+"artist:\"Kozak System\" track:\"Брат\"": 1,
+"artist:\"Kozak System\" track:\"Брате\"": 1,
+"artist:\"Kozak System\" track:\"Маріуполь\"": 1,
+"artist:\"Kozak System\" track:\"Сміливо\"": 1,
+"artist:\"Kozak System\" track:\"Шабля\"": 1,
+"artist:\"Kozak System\" track:\"Я з тобою\"": 1,
+"artist:\"Lama\" track:\"Бережи\"": 1,
+"artist:\"Lama\" track:\"Самотня\"": 1,
+"artist:\"Lama\" track:\"Твої очі\"": 1,
+"artist:\"Lama\" track:\"Ти лиш мені скажи\"": 1,
+"artist:\"Latexfauna\" track:\"Бенз\"": 1,
+"artist:\"Latexfauna\" track:\"Ліхтарі\"": 1,
+"artist:\"Latexfauna\" track:\"Різдво\"": 1,
+"artist:\"Latexfauna\" track:\"Ярко\"": 1,
+"artist:\"MONATIK\" track:\"Зашивайся\"": 1,
+"artist:\"MONATIK\" track:\"Любити\"": 1,
+"artist:\"MONATIK\" track:\"Ритмом\"": 1,
+"artist:\"MONATIK\" track:\"Тет-а-тет\"": 1,
+"artist:\"Mavka\" track:\"Рукавичка\"": 1,
+"artist:\"Max Barskih\" track:\"Берегами\"": 1,
+"artist:\"Max Barskih\" track:\"Найкращий день\"": 1,
+"artist:\"Max Barskih\" track:\"Не залишай\"": 1,
+"artist:\"Mélovin\" track:\"Каюсь\"": 1,
+"artist:\"Mélovin\" track:\"Що зі мною не так\"": 1,
+"artist:\"NAZVA\" track:\"Гуцулка\"": 1,
+"artist:\"NK\" track:\"Ой ти мій\"": 1,
+"artist:\"NK\" track:\"Попурі\"": 1,
+"artist:\"Pianoбой\" track:\"Друзі\"": 1,
+"artist:\"Pianoбой\" track:\"Злам\"": 1,
+"artist:\"Pianoбой\" track:\"Ніч\"": 1,
+"artist:\"Pianoбой\" track:\"Повірити\"": 1,
+"artist:\"Pianoбой\" track:\"Сам собі\"": 1,
+"artist:\"Pianoбой\" track:\"Ховайся\"": 1,
+"artist:\"Positiff\" track:\"Мова\"": 1,
+"artist:\"Positiff\" track:\"Пісні\"": 1,
+"artist:\"SHUMEI\" track:\"Їхали козаки\"": 1,
+"artist:\"SHUMEI\" track:\"Невірна\"": 1,
+"artist:\"SadSvit\" track:\"Бачу\"": 1,
+"artist:\"SadSvit\" track:\"Привіт\"": 1,
+"artist:\"Skofka\" track:\"Біжу\"": 1,
+"artist:\"Skofka\" track:\"Лис\"": 1,
+"artist:\"Skofka\" track:\"Мова\"": 1,
+"artist:\"TAYANNA\" track:\"Ліхтарі\"": 1,
+"artist:\"TAYANNA\" track:\"Не йди\"": 1,
+"artist:\"TAYANNA\" track:\"Плакала\"": 1,
+"artist:\"TAYANNA\" track:\"Тату\"": 1,
+"artist:\"TAYANNA\" track:\"Тільки ти\"": 1,
+"artist:\"TAYANNA\" track:\"Хто я\"": 1,
+"artist:\"TAYANNA\" track:\"Ще не вмерла\"": 1,
+"artist:\"TAYANNA\" track:\"Я вільна\"": 1,
+"artist:\"Tember Blanche\" track:\"Бери лиш шо дають\"": 1,
+"artist:\"Tember Blanche\" track:\"Колискова\"": 1,
+"artist:\"The Hardkiss\" track:\"Байла\"": 1,
+"artist:\"The Hardkiss\" track:\"Стріла\"": 1,
+"artist:\"The Hardkiss\" track:\"Тріпаламаш\"": 1,
+"artist:\"Tvorchi\" track:\"Глибина\"": 1,
+"artist:\"Wellboy\" track:\"Вишні\"": 1,
+"artist:\"Wellboy\" track:\"Вогні\"": 1,
+"artist:\"Wellboy\" track:\"Ман\"": 1,
+"artist:\"Wellboy\" track:\"Мейбі бейбі\"": 1,
+"artist:\"Wellboy\" track:\"Не забувай\"": 1,
+"artist:\"Wellboy\" track:\"Ніжно-ніжно\"": 1,
+"artist:\"Wellboy\" track:\"Синій вечір\"": 1,
+"artist:\"YAKTAK & KOLA\" track:\"Сумна\"": 1,
+"artist:\"YAKTAK\" track:\"Мої\"": 1,
+"artist:\"YAKTAK\" track:\"Обійми\"": 1,
+"artist:\"YAKTAK\" track:\"Палає\"": 1,
+"artist:\"YAKTAK\" track:\"Ти мій мир\"": 1,
+"artist:\"YAKTAK\" track:\"Тримай мене\"": 1,
+"artist:\"YAKTAK\" track:\"Хвилі\"": 1,
+"artist:\"YARMAK\" track:\"Кривавий спорт\"": 1,
+"artist:\"YARMAK\" track:\"Ще не вмерла\"": 1,
+"artist:\"Ziferblat\" track:\"Пожовтіли\"": 1,
+"artist:\"Ziferblat\" track:\"Пташка\"": 1,
+"artist:\"alyona alyona\" track:\"Гори\"": 1,
+"artist:\"Іван Попович\" track:\"Мелодія\"": 1,
+"artist:\"Іво Бобул\" track:\"Синьоока Україна\"": 1,
+"artist:\"Ірина Білик\" track:\"Афродіта\"": 1,
+"artist:\"Ірина Білик\" track:\"Не плач\"": 1,
+"artist:\"Ірина Білик\" track:\"Ну і хай\"": 1,
+"artist:\"Ірина Білик\" track:\"Ой летіли дикі гуси\"": 1,
+"artist:\"Ірина Білик\" track:\"Повір\"": 1,
+"artist:\"Ірина Федишин\" track:\"Мама\"": 1,
+"artist:\"Ірина Федишин\" track:\"Різдво\"": 1,
+"artist:\"Ірина Федишин\" track:\"Тато\"": 1,
+"artist:\"Антитіла\" track:\"Буде весна\"": 1,
+"artist:\"Антитіла\" track:\"Вже сьогодні\"": 1,
+"artist:\"Антитіла\" track:\"Лови мене\"": 1,
+"artist:\"Антитіла\" track:\"Мама\"": 1,
+"artist:\"Антитіла\" track:\"Новий рік\"": 1,
+"artist:\"Антитіла\" track:\"Скоріше за все\"": 1,
+"artist:\"Антитіла\" track:\"Сонце\"": 1,
+"artist:\"Антитіла\" track:\"Тополі\"": 1,
+"artist:\"Антитіла\" track:\"Тримай\"": 1,
+"artist:\"Антитіла\" track:\"Червоне вино\"": 1,
+"artist:\"Артем Пивоваров & Klavdia Petrivna\" track:\"Стала\"": 1,
+"artist:\"Артем Пивоваров\" track:\"Барабан\"": 1,
+"artist:\"Артем Пивоваров\" track:\"Мова\"": 1,
+"artist:\"Артем Пивоваров\" track:\"Рандеву\"": 1,
+"artist:\"Артем Пивоваров\" track:\"Сміливо\"": 1,
+"artist:\"Артем Пивоваров\" track:\"Твій день\"": 1,
+"artist:\"Артем Пивоваров\" track:\"Ти прийшла\"": 1,
+"artist:\"Артем Пивоваров\" track:\"Чудо\"": 1,
+"artist:\"Артем Пивоваров\" track:\"Я з тобою\"": 1,
+"artist:\"Без Обмежень\" track:\"Вівчарик\"": 1,
+"artist:\"Без Обмежень\" track:\"Вільна\"": 1,
+"artist:\"Без Обмежень\" track:\"Мовчання\"": 1,
+"artist:\"Без Обмежень\" track:\"Підеш\"": 1,
+"artist:\"Без Обмежень\" track:\"Сестричка\"": 1,
+"artist:\"Без Обмежень\" track:\"Ти мене кохай\"": 1,
+"artist:\"Без Обмежень\" track:\"Ти така красива\"": 1,
+"artist:\"Без Обмежень\" track:\"Холодно\"": 1,
+"artist:\"Без Обмежень\" track:\"Хочу бути твоїм\"": 1,
+"artist:\"Без Обмежень\" track:\"Я не люблю тебе\"": 1,
+"artist:\"Без Обмежень\" track:\"Я чекаю на тебе\"": 1,
+"artist:\"Брати Гадюкіни\" track:\"Наша Марія\"": 1,
+"artist:\"Бумбокс\" track:\"Eva\"": 1,
+"artist:\"Бумбокс\" track:\"Квіти в волоссі\"": 1,
+"artist:\"Бумбокс\" track:\"Хвилина\"": 1,
+"artist:\"Бумбокс\" track:\"Холодно\"": 1,
+"artist:\"ВВ\" track:\"Були на селі\"": 1,
+"artist:\"ВВ\" track:\"Весна\"": 1,
+"artist:\"ВВ\" track:\"Гей ви козаченьки\"": 1,
+"artist:\"ВВ\" track:\"Кайфуємо\"": 1,
+"artist:\"ВВ\" track:\"Розпрягайте хлопці коні\"": 1,
+"artist:\"ВВ\" track:\"Танго\"": 1,
+"artist:\"ВВ\" track:\"Тобі\"": 1,
+"artist:\"ВВ\" track:\"Хвилі Амура\"": 1,
+"artist:\"ВВ\" track:\"Червона рута\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Відпусти\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Вітер\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Гей ти\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Голова\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Гірлянди\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Жива Вода\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Жіночка\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Карпати\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Коли ти\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Лелека\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Лентяйка\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Ля-ля\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Олені\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Під облачком\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Розстріляне відродження\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Святий Миколай\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Світанок\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Сонце\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Сорочка\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Ти Мене Не Вспиш\"": 1,
+"artist:\"Воплі Відоплясова\" track:\"Хвилі Амура\"": 1,
+"artist:\"Віктор Павлік\" track:\"Гуцулка Ксеня\"": 1,
+"artist:\"Віктор Павлік\" track:\"Ніжна моя\"": 1,
+"artist:\"Віктор Павлік\" track:\"Я так люблю тебе\"": 1,
+"artist:\"Віталій Козловський\" track:\"Під чужим вікном\"": 1,
+"artist:\"Віталій Козловський\" track:\"Ти моя\"": 1,
+"artist:\"Віталій Козловський\" track:\"Шукаю тебе\"": 1,
+"artist:\"Гайдамаки\" track:\"Козак\"": 1,
+"artist:\"Гайдамаки\" track:\"Ой чи є\"": 1,
+"artist:\"ДахаБраха\" track:\"Plyve Kacha\"": 1,
 "artist:\"ДахаБраха\" track:\"Vesna\"": 1,
 "artist:\"ДахаБраха\" track:\"Карпатський реп\"": 1,
 "artist:\"Друга Ріка\" track:\"Здавайся\"": 1,
@@ -14678,6 +15030,19 @@
 "rank": 682283,
 "title": "I Want You Back"
 },
+"102354140": {
+"album": "20 #1's: Modern Hip-Hop",
+"artist": "Shaggy",
+"artist_id": 461,
+"cover": "https://cdn-images.dzcdn.net/images/cover/74d0e87587278690b888849d3d275f57/250x250-000000-80-0-0.jpg",
+"date": "2015-06-16",
+"duration": 227,
+"full_title": "It Wasn't Me",
+"id": 102354140,
+"isrc": "USMC10000393",
+"rank": 453606,
+"title": "It Wasn't Me"
+},
 "1024969722": {
 "album": "Armada Next - Episode 19",
 "artist": "Takis",
@@ -14966,6 +15331,19 @@
 "rank": 485706,
 "title": "Seven Nation Army"
 },
+"104909412": {
+"album": "Swipe Right For Vintage",
+"artist": "Postmodern Jukebox",
+"artist_id": 5319149,
+"cover": "https://cdn-images.dzcdn.net/images/cover/536c7e8092d20836fc6a787234fa703c/250x250-000000-80-0-0.jpg",
+"date": "2015-07-30",
+"duration": 212,
+"full_title": "Oops!... I Did It Again",
+"id": 104909412,
+"isrc": "GBDMT1500215",
+"rank": 444119,
+"title": "Oops!... I Did It Again"
+},
 "104959822": {
 "album": "Results May Vary",
 "artist": "Limp Bizkit",
@@ -15031,6 +15409,19 @@
 "isrc": "USWU30200093",
 "rank": 399377,
 "title": "Bring Me To Life"
+},
+"105284290": {
+"album": "No Dice (Deluxe Edition / Remastered 2010)",
+"artist": "Badfinger",
+"artist_id": 8257,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f2eeea1070df2d2c17b49d3ae9070250/250x250-000000-80-0-0.jpg",
+"date": "2015-08-07",
+"duration": 202,
+"full_title": "Photograph (AKA Friends Are Hard To Find) (Bonus Track)",
+"id": 105284290,
+"isrc": "GBDCE1000091",
+"rank": 28488,
+"title": "Photograph (AKA Friends Are Hard To Find)"
 },
 "1053924232": {
 "album": "Кобра",
@@ -15226,6 +15617,19 @@
 "rank": 213374,
 "title": "Родина"
 },
+"106676458": {
+"album": "Drag Me Down",
+"artist": "Twenty One Two",
+"artist_id": 7894034,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1b8288a788ebcae5c3dc63e117d3fde6/250x250-000000-80-0-0.jpg",
+"date": "2015-08-19",
+"duration": 171,
+"full_title": "Drag Me Down",
+"id": 106676458,
+"isrc": "USE830993647",
+"rank": 453662,
+"title": "Drag Me Down"
+},
 "1072388922": {
 "album": "Somebody Told Me",
 "artist": "Motionless In White",
@@ -15413,6 +15817,19 @@
 "rank": 104590,
 "title": "Taka Spokuslyva"
 },
+"107915536": {
+"album": "Babies Love Adele",
+"artist": "Judson Mancebo",
+"artist_id": 1438450,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a39a78496ec569ed92d8e17d7ee224a4/250x250-000000-80-0-0.jpg",
+"date": "2012-01-01",
+"duration": 278,
+"full_title": "Rolling In The Deep",
+"id": 107915536,
+"isrc": "BRITK1200003",
+"rank": 401373,
+"title": "Rolling In The Deep"
+},
 "1079628": {
 "album": "Toto IV",
 "artist": "Toto",
@@ -15451,6 +15868,19 @@
 "isrc": "USSM17800433",
 "rank": 756182,
 "title": "Georgy Porgy"
+},
+"1081399342": {
+"album": "S.O.A.P.",
+"artist": "Ed Nino",
+"artist_id": 4970892,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a5baecebb981aa99f1420ae03875893c/250x250-000000-80-0-0.jpg",
+"date": "2008-03-14",
+"duration": 260,
+"full_title": "Get Busy (feat. DJ Eminent) [Bonus Track]",
+"id": 1081399342,
+"isrc": "QZK6H2028751",
+"rank": 100000,
+"title": "Get Busy (feat. DJ Eminent) [Bonus Track]"
 },
 "108154586": {
 "album": "По фрейду",
@@ -15648,6 +16078,19 @@
 "isrc": "USVT10300009",
 "rank": 445590,
 "title": "The Hardest Button to Button"
+},
+"109265094": {
+"album": "Now Or Never",
+"artist": "Poshbwoy",
+"artist_id": 1463691,
+"cover": "https://cdn-images.dzcdn.net/images/cover/00eb5288debc58eed40768ca97bdcdc6/250x250-000000-80-0-0.jpg",
+"date": "2015-10-09",
+"duration": 224,
+"full_title": "(Bonus Track ) My House ft. Aaron soul (Master)",
+"id": 109265094,
+"isrc": "GBLFP1550509",
+"rank": 1,
+"title": "(Bonus Track ) My House ft. Aaron soul"
 },
 "1093313332": null,
 "1095091202": null,
@@ -16031,6 +16474,19 @@
 },
 "1115051": null,
 "1117487162": null,
+"111772876": {
+"album": "Ultimate Collection",
+"artist": "Anastacia",
+"artist_id": 718,
+"cover": "https://cdn-images.dzcdn.net/images/cover/00db310d3f9b9f98cf887bfcd8e530a3/250x250-000000-80-0-0.jpg",
+"date": "2015-11-06",
+"duration": 257,
+"full_title": "Left Outside Alone",
+"id": 111772876,
+"isrc": "USSM10400150",
+"rank": 336282,
+"title": "Left Outside Alone"
+},
 "111772878": null,
 "111772884": null,
 "111772898": {
@@ -16074,6 +16530,19 @@
 },
 "111780380": null,
 "111780390": null,
+"1117879062": {
+"album": "10",
+"artist": "The Piano Guys",
+"artist_id": 1616371,
+"cover": "https://cdn-images.dzcdn.net/images/cover/75b970ec4e3d5b8086021f0992e6f973/250x250-000000-80-0-0.jpg",
+"date": "2020-11-20",
+"duration": 232,
+"full_title": "Thinking Out Loud",
+"id": 1117879062,
+"isrc": "USQX92003974",
+"rank": 374069,
+"title": "Thinking Out Loud"
+},
 "1118977332": {
 "album": "Рикошет",
 "artist": "ВИА ГРА",
@@ -16302,6 +16771,19 @@
 "rank": 25146,
 "title": "Касета"
 },
+"113390660": {
+"album": "Unfold The Future (Bonus track edition)",
+"artist": "The Flower Kings",
+"artist_id": 619187,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a137b74de3a647654729c9f2c95c2f6d/250x250-000000-80-0-0.jpg",
+"date": "2002-09-29",
+"duration": 489,
+"full_title": "Genie in a Bottle",
+"id": 113390660,
+"isrc": "GBDHC0923208",
+"rank": 37235,
+"title": "Genie in a Bottle"
+},
 "1133983732": null,
 "1133983752": null,
 "1133983762": null,
@@ -16351,8 +16833,34 @@
 "rank": 816725,
 "title": "I Know What You Did Last Summer"
 },
+"1136715462": {
+"album": "Alone, Pt. II",
+"artist": "Color Music Choir",
+"artist_id": 94541432,
+"cover": "https://cdn-images.dzcdn.net/images/cover/572f280427c91ec5bc9ba103dab0f231/250x250-000000-80-0-0.jpg",
+"date": "2024-10-31",
+"duration": 184,
+"full_title": "Alone, Pt. II",
+"id": 1136715462,
+"isrc": "QZNWR2087889",
+"rank": 325924,
+"title": "Alone, Pt. II"
+},
 "1137168472": null,
 "1137168502": null,
+"113732202": {
+"album": "Road Running Hits",
+"artist": "Running Tracks",
+"artist_id": 7920672,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7e9114857fc22e746e03833f342d4c7b/250x250-000000-80-0-0.jpg",
+"date": "2015-12-10",
+"duration": 218,
+"full_title": "Summertime Sadness (124 BPM)",
+"id": 113732202,
+"isrc": "GBPS81501134",
+"rank": 72331,
+"title": "Summertime Sadness (124 BPM)"
+},
 "1138246": {
 "album": "From Under The Cork Tree",
 "artist": "Fall Out Boy",
@@ -16991,6 +17499,19 @@
 "1174605122": null,
 "1174605132": null,
 "1174605142": null,
+"1176202": {
+"album": "The Marshall Mathers LP",
+"artist": "Eminem",
+"artist_id": 13,
+"cover": "https://cdn-images.dzcdn.net/images/cover/941c2d3c366affdc662956559e078a4e/250x250-000000-80-0-0.jpg",
+"date": "2000-05-26",
+"duration": 284,
+"full_title": "The Real Slim Shady",
+"id": 1176202,
+"isrc": "USIR10000448",
+"rank": 646930,
+"title": "The Real Slim Shady"
+},
 "1176439": {
 "album": "Stars: The Best Of The Cranberries 1992-2002",
 "artist": "The Cranberries",
@@ -17095,6 +17616,19 @@
 "isrc": "FR10S1621815",
 "rank": 213323,
 "title": "Люди як кораблі"
+},
+"118140864": {
+"album": "Violin Covers Pt. III",
+"artist": "Daniel Jang",
+"artist_id": 7176620,
+"cover": "https://cdn-images.dzcdn.net/images/cover/70c6f3f42ae9a61144a081537c7c7b63/250x250-000000-80-0-0.jpg",
+"date": "2016-01-17",
+"duration": 311,
+"full_title": "Thinking Out Loud",
+"id": 118140864,
+"isrc": "USE831533646",
+"rank": 337870,
+"title": "Thinking Out Loud"
 },
 "1181640972": {
 "album": "Voda (feat. alyona alyona) (feat. alyona alyona)",
@@ -17470,6 +18004,19 @@
 "rank": 324598,
 "title": "She Will Be Loved (feat. Jonah Baker)"
 },
+"1207079852": {
+"album": "Memoirs of a Junkie",
+"artist": "Afoxx",
+"artist_id": 83761832,
+"cover": "https://cdn-images.dzcdn.net/images/cover/453f2fa3d152d6aa6a6fe428f15a85ec/250x250-000000-80-0-0.jpg",
+"date": "2021-01-14",
+"duration": 256,
+"full_title": "Thinking out Loud (Bonus Track)",
+"id": 1207079852,
+"isrc": "QZ5AB2124365",
+"rank": 26487,
+"title": "Thinking out Loud (Bonus Track)"
+},
 "1208036072": {
 "album": "Set Fire to the Rain",
 "artist": "No Resolve",
@@ -17482,6 +18029,19 @@
 "isrc": "QZFYY2167362",
 "rank": 420821,
 "title": "Set Fire to the Rain"
+},
+"121125304": {
+"album": "Genie in a Bottle",
+"artist": "Dove Cameron",
+"artist_id": 4459894,
+"cover": "https://cdn-images.dzcdn.net/images/cover/bef6454a9884beba0d66c06c31b4193d/250x250-000000-80-0-0.jpg",
+"date": "2016-03-18",
+"duration": 172,
+"full_title": "Genie in a Bottle",
+"id": 121125304,
+"isrc": "USWD11676077",
+"rank": 498511,
+"title": "Genie in a Bottle"
 },
 "121261442": {
 "album": "(Everything I Do) I Do It For You (Made Popular By Bryan Adams) [Performance Track]",
@@ -17681,6 +18241,19 @@
 "title": "We Belong Together"
 },
 "1217629782": null,
+"1218444622": {
+"album": "Oops!...I Did It Again (Wax Hero Rework)",
+"artist": "Brazil XXI",
+"artist_id": 1493952,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f4f2b8f1a12adc729fa56fd911dd0d92/250x250-000000-80-0-0.jpg",
+"date": "2021-02-05",
+"duration": 186,
+"full_title": "Oops!...I Did It Again (Wax Hero Rework)",
+"id": 1218444622,
+"isrc": "ARF412100019",
+"rank": 420150,
+"title": "Oops!...I Did It Again"
+},
 "121921340": {
 "album": "Up",
 "artist": "R.E.M.",
@@ -17724,6 +18297,19 @@
 },
 "121922404": null,
 "121926240": null,
+"1220419772": {
+"album": "Nights of Bliss",
+"artist": "Drew McGoo",
+"artist_id": 8479838,
+"cover": "https://cdn-images.dzcdn.net/images/cover/10d9022ea258d9aa787442008f365c95/250x250-000000-80-0-0.jpg",
+"date": "2021-01-22",
+"duration": 186,
+"full_title": "Sign Of The TImes (Bonus Track)",
+"id": 1220419772,
+"isrc": "QZFZ22196192",
+"rank": 100000,
+"title": "Sign Of The TImes (Bonus Track)"
+},
 "12206984": null,
 "122173396": {
 "album": "Перемирие",
@@ -17838,6 +18424,19 @@
 "12270341": null,
 "12270342": null,
 "12270346": null,
+"12270392": {
+"album": "Planet Pit (Deluxe Version)",
+"artist": "Pitbull",
+"artist_id": 776,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4863897b132d5c656b9190fc87e9c5bb/250x250-000000-80-0-0.jpg",
+"date": "2011-06-13",
+"duration": 256,
+"full_title": "Give Me Everything (feat. Nayer)",
+"id": 12270392,
+"isrc": "USJAY1100032",
+"rank": 527701,
+"title": "Give Me Everything (feat. Nayer)"
+},
 "1228736982": null,
 "122882544": {
 "album": "First Impressions",
@@ -18576,6 +19175,19 @@
 "isrc": "AUEL01600013",
 "rank": 327880,
 "title": "In Too Deep"
+},
+"126338421": {
+"album": "Vintage Reggae Café, Vol. 5",
+"artist": "Sublime Reggae Kings",
+"artist_id": 4957185,
+"cover": "https://cdn-images.dzcdn.net/images/cover/0da307e92eec5484c421be930c761f77/250x250-000000-80-0-0.jpg",
+"date": "2016-06-24",
+"duration": 231,
+"full_title": "Thinking out Loud",
+"id": 126338421,
+"isrc": "ARF411600365",
+"rank": 328852,
+"title": "Thinking out Loud"
 },
 "1263957932": {
 "album": "Twenty",
@@ -19771,6 +20383,19 @@
 "rank": 0,
 "title": "Are you with me (Synth Track)"
 },
+"130132909": {
+"album": "Phobia (Explicit Version)",
+"artist": "Breaking Benjamin",
+"artist_id": 5286,
+"cover": "https://cdn-images.dzcdn.net/images/cover/5198ae93044a7edf3fa22e69fc09f6cb/250x250-000000-80-0-0.jpg",
+"date": "2006-08-08",
+"duration": 227,
+"full_title": "Dance With The Devil",
+"id": 130132909,
+"isrc": "USHR10622232",
+"rank": 624681,
+"title": "Dance With The Devil"
+},
 "1301944302": {
 "album": "iнша рiка",
 "artist": "Друга Ріка",
@@ -19891,6 +20516,19 @@
 "rank": 63134,
 "title": "Стоп стоп стоп (Upbeat Version)"
 },
+"13128745": {
+"album": "Glee: The Music, Volume 6",
+"artist": "Glee Cast",
+"artist_id": 445137,
+"cover": "https://cdn-images.dzcdn.net/images/cover/22b526d3523d0be5c917630c22716c22/250x250-000000-80-0-0.jpg",
+"date": "2011-05-23",
+"duration": 204,
+"full_title": "Rolling In The Deep (feat. Jonathan Groff)",
+"id": 13128745,
+"isrc": "USQX91100408",
+"rank": 326920,
+"title": "Rolling In The Deep (feat. Jonathan Groff)"
+},
 "13131047": null,
 "13131048": {
 "album": "B'Day Deluxe Edition",
@@ -19904,6 +20542,19 @@
 "isrc": "USSM10603620",
 "rank": 769175,
 "title": "Irreplaceable"
+},
+"13131681": {
+"album": "Keeps Gettin' Better: A Decade of Hits",
+"artist": "Christina Aguilera",
+"artist_id": 116,
+"cover": "https://cdn-images.dzcdn.net/images/cover/92905e4be8c6f1c49a4796c96f3b1c26/250x250-000000-80-0-0.jpg",
+"date": "2008-11-12",
+"duration": 216,
+"full_title": "Genie In a Bottle",
+"id": 13131681,
+"isrc": "USRC19900032",
+"rank": 402975,
+"title": "Genie In a Bottle"
 },
 "13132635": null,
 "1314021782": {
@@ -20333,6 +20984,19 @@
 "rank": 462860,
 "title": "Don't Be so Shy"
 },
+"13377610": {
+"album": "Glee: The Music, Volume 4",
+"artist": "Glee Cast",
+"artist_id": 445137,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9b9ed20cbb11a614c8bae36b226dfb7c/250x250-000000-80-0-0.jpg",
+"date": "2010-11-26",
+"duration": 266,
+"full_title": "The Only Exception",
+"id": 13377610,
+"isrc": "USQX91001063",
+"rank": 346481,
+"title": "The Only Exception"
+},
 "133968722": {
 "album": "Секрет",
 "artist": "Kristina Si",
@@ -20617,6 +21281,19 @@
 "13529560": null,
 "13529563": null,
 "13529565": null,
+"135374512": {
+"album": "Through the Years: The Best of The Fray",
+"artist": "The Fray",
+"artist_id": 4527,
+"cover": "https://cdn-images.dzcdn.net/images/cover/882ff56a2cfc2b3ac079c48c5d7f7716/250x250-000000-80-0-0.jpg",
+"date": "2016-11-04",
+"duration": 261,
+"full_title": "How To Save A Life",
+"id": 135374512,
+"isrc": "USSM11607403",
+"rank": 481874,
+"title": "How To Save A Life"
+},
 "135374514": {
 "album": "Through the Years: The Best of The Fray",
 "artist": "The Fray",
@@ -20656,6 +21333,19 @@
 "isrc": "QZGWX2178515",
 "rank": 3461,
 "title": "Cry Me A River"
+},
+"135767290": {
+"album": "The One That Got Away",
+"artist": "Brielle Von Hugel",
+"artist_id": 7080627,
+"cover": "https://cdn-images.dzcdn.net/images/cover/0eadc16f4752f6eeff8f2f3c8271ecc6/250x250-000000-80-0-0.jpg",
+"date": "2025-02-02",
+"duration": 248,
+"full_title": "The One That Got Away",
+"id": 135767290,
+"isrc": "QZ4JJ1610736",
+"rank": 594412,
+"title": "The One That Got Away"
 },
 "1358838612": {
 "album": "Hidden in the Cross",
@@ -20708,6 +21398,19 @@
 "isrc": "US3M50459213",
 "rank": 651881,
 "title": "Extreme Ways"
+},
+"1362452412": {
+"album": "ÉTPM?!",
+"artist": "Jovem Dex",
+"artist_id": 52182182,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b27320c31940134734a560c768d08690/250x250-000000-80-0-0.jpg",
+"date": "2021-05-13",
+"duration": 163,
+"full_title": "Paparazzi! (feat. JD On Tha Track & SuperStarO)",
+"id": 1362452412,
+"isrc": "BXXCT2100027",
+"rank": 156954,
+"title": "Paparazzi! (feat. JD On Tha Track & SuperStarO)"
 },
 "136331376": null,
 "136331378": null,
@@ -20963,6 +21666,19 @@
 "rank": 26369,
 "title": "Beautiful Life"
 },
+"13677977": {
+"album": "Insidious",
+"artist": "Nightrage",
+"artist_id": 101130,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3fc903157f4a60bb80386f32927abcf7/250x250-000000-80-0-0.jpg",
+"date": "2011-09-23",
+"duration": 275,
+"full_title": "Photograph (Digital Bonus Track)",
+"id": 13677977,
+"isrc": "UP94P1111816",
+"rank": 25652,
+"title": "Photograph (Digital Bonus Track)"
+},
 "136804060": null,
 "136887008": {
 "album": "Starboy",
@@ -21090,6 +21806,19 @@
 "13705100": null,
 "13705102": null,
 "13705107": null,
+"1371385852": {
+"album": "Sunflower",
+"artist": "José Sequeira Guitar Lessons",
+"artist_id": 116341322,
+"cover": "https://cdn-images.dzcdn.net/images/cover/59a50210492747b741df2ea8747ac71a/250x250-000000-80-0-0.jpg",
+"date": "2021-05-19",
+"duration": 71,
+"full_title": "Sunflower (Backing Track)",
+"id": 1371385852,
+"isrc": "PT1IE2121010",
+"rank": 100000,
+"title": "Sunflower"
+},
 "137204110": null,
 "137233982": {
 "album": "Americana",
@@ -21635,6 +22364,19 @@
 "title": "The Sweet Escape"
 },
 "1388825212": null,
+"1391169102": {
+"album": "RelatedEmotions",
+"artist": "KP Kai",
+"artist_id": 140702962,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4b14eebb0d09c631213976b0a2c7f737/250x250-000000-80-0-0.jpg",
+"date": "2021-05-29",
+"duration": 198,
+"full_title": "Photograph (Bonus Track)",
+"id": 1391169102,
+"isrc": "QZHN92177388",
+"rank": 100000,
+"title": "Photograph (Bonus Track)"
+},
 "139138743": {
 "album": "The Ultimate Bee Gees",
 "artist": "Bee Gees",
@@ -21702,6 +22444,19 @@
 "isrc": "UABM11600877",
 "rank": 113997,
 "title": "Долоньки"
+},
+"1397693892": {
+"album": "Left Outside Alone",
+"artist": "Mike Gudmann",
+"artist_id": 67870592,
+"cover": "https://cdn-images.dzcdn.net/images/cover/558c9a6b47ab95f813dbf02d2ab62c4c/250x250-000000-80-0-0.jpg",
+"date": "2023-09-20",
+"duration": 143,
+"full_title": "Left Outside Alone",
+"id": 1397693892,
+"isrc": "QZHNA2174066",
+"rank": 487606,
+"title": "Left Outside Alone"
 },
 "139873393": {
 "album": "Everything In Time (B-Sides, Rarities, Remixes)",
@@ -21795,6 +22550,19 @@
 "isrc": "UASH52100010",
 "rank": 149979,
 "title": "Веснянка"
+},
+"1402950512": {
+"album": "Let's Have Some Fun",
+"artist": "Katy Perry",
+"artist_id": 144227,
+"cover": "https://cdn-images.dzcdn.net/images/cover/5eb14c1b42e6ec50029ab0041b7d61bd/250x250-000000-80-0-0.jpg",
+"date": "2021-06-18",
+"duration": 227,
+"full_title": "The One That Got Away",
+"id": 1402950512,
+"isrc": "USCA21001266",
+"rank": 404142,
+"title": "The One That Got Away"
 },
 "140295915": {
 "album": "Sing Me to Sleep",
@@ -22920,6 +23688,19 @@
 "rank": 183715,
 "title": "Ne napryagajsya"
 },
+"1432499182": {
+"album": "JO-JO (feat. Skofka)",
+"artist": "KALUSH",
+"artist_id": 75567382,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ae1a97c3f7c362d1b8e4ff35796bed1f/250x250-000000-80-0-0.jpg",
+"date": "2021-07-23",
+"duration": 216,
+"full_title": "Dodomu",
+"id": 1432499182,
+"isrc": "RUA012100417",
+"rank": 162101,
+"title": "Dodomu"
+},
 "1432499192": {
 "album": "JO-JO (feat. Skofka)",
 "artist": "KALUSH",
@@ -23305,6 +24086,19 @@
 "rank": 31192,
 "title": "Мой город"
 },
+"14489931": {
+"album": "Justice Crew Party Mix",
+"artist": "USHER",
+"artist_id": 17,
+"cover": "https://cdn-images.dzcdn.net/images/cover/762edffd1fd7d3a70f738559ccd60882/250x250-000000-80-0-0.jpg",
+"date": "2011-11-21",
+"duration": 220,
+"full_title": "DJ Got Us Fallin' In Love (feat. Pitbull)",
+"id": 14489931,
+"isrc": "USLF21000041",
+"rank": 537440,
+"title": "DJ Got Us Fallin' In Love (feat. Pitbull)"
+},
 "144945694": {
 "album": "Sheryl Crow & Jeff Trott: The History of Us (Track-by-Track)",
 "artist": "Sheryl Crow & Jeff Trott",
@@ -23388,6 +24182,19 @@
 "title": "Mein Herz brennt"
 },
 "14539454": null,
+"1453981802": {
+"album": "I Want It That Way",
+"artist": "Music Travel Love",
+"artist_id": 72042482,
+"cover": "https://cdn-images.dzcdn.net/images/cover/aaa77686b139b228df6ea1e58bac9cbe/250x250-000000-80-0-0.jpg",
+"date": "2021-08-10",
+"duration": 191,
+"full_title": "I Want It That Way",
+"id": 1453981802,
+"isrc": "TCAFR2199353",
+"rank": 451360,
+"title": "I Want It That Way"
+},
 "1454324742": {
 "album": "SHUM",
 "artist": "Go_A",
@@ -23866,6 +24673,19 @@
 },
 "14884869": null,
 "14884871": null,
+"1489421792": {
+"album": "I Want It That Way (Bonus Track)",
+"artist": "Felicity Saxophonist",
+"artist_id": 106614722,
+"cover": "https://cdn-images.dzcdn.net/images/cover/81d8a4ff89aa3e7043f38704694078dc/250x250-000000-80-0-0.jpg",
+"date": "2021-09-07",
+"duration": 220,
+"full_title": "I Want It That Way (Bonus Track)",
+"id": 1489421792,
+"isrc": "QZMEP2189411",
+"rank": 11622,
+"title": "I Want It That Way (Bonus Track)"
+},
 "1489753012": {
 "album": "Звучит",
 "artist": "MONATIK",
@@ -24316,6 +25136,19 @@
 "rank": 498485,
 "title": "All That She Wants"
 },
+"1516016272": {
+"album": "Memento Mori (Deluxe Version)",
+"artist": "Feuerschwanz",
+"artist_id": 327953,
+"cover": "https://cdn-images.dzcdn.net/images/cover/220eb0b77172fefbff1dd050da4d71ee/250x250-000000-80-0-0.jpg",
+"date": "2021-12-30",
+"duration": 203,
+"full_title": "Dragostea Din Tei",
+"id": 1516016272,
+"isrc": "ATN262108716",
+"rank": 447309,
+"title": "Dragostea Din Tei"
+},
 "1516379692": null,
 "1516379772": {
 "album": "It’s Time EP",
@@ -24468,6 +25301,19 @@
 },
 "15196521": null,
 "15197224": null,
+"1520408802": {
+"album": "True & Livin' (Bonus Track Version)",
+"artist": "Zion I",
+"artist_id": 6992,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9aa7dd2d3435dd29e59934f659613ee1/250x250-000000-80-0-0.jpg",
+"date": "2005-04-19",
+"duration": 163,
+"full_title": "Temperature",
+"id": 1520408802,
+"isrc": "USA2P0733913",
+"rank": 37928,
+"title": "Temperature"
+},
 "15211178": null,
 "15211808": null,
 "15215293": {
@@ -24512,6 +25358,19 @@
 "isrc": "SEAMA9079010",
 "rank": 578015,
 "title": "Joyride"
+},
+"1523534032": {
+"album": "Basso Profundo (10th Anniversary)",
+"artist": "Morningbell",
+"artist_id": 484164,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b24c2e9cb23c421fc222bcabc5a6bd99/250x250-000000-80-0-0.jpg",
+"date": "2021-10-15",
+"duration": 192,
+"full_title": "Lovefool (Bonus Track)",
+"id": 1523534032,
+"isrc": "QZPJ32112255",
+"rank": 100000,
+"title": "Lovefool"
 },
 "1524428152": {
 "album": "In the Heat of the Night",
@@ -24639,7 +25498,33 @@
 "title": "Sorry 2"
 },
 "15389508": null,
+"1538974082": {
+"album": "Dragostea din tei",
+"artist": "O-Zone",
+"artist_id": 22,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3b664214fcfd6ccbcd5434a1414f2176/250x250-000000-80-0-0.jpg",
+"date": "2005-09-15",
+"duration": 253,
+"full_title": "Dragostea din tei (Dj Ross Radio RMX)",
+"id": 1538974082,
+"isrc": "ROMSA0602909",
+"rank": 481089,
+"title": "Dragostea din tei"
+},
 "15391621": null,
+"15396985": {
+"album": "The Hits--Chapter One",
+"artist": "Backstreet Boys",
+"artist_id": 330,
+"cover": "https://cdn-images.dzcdn.net/images/cover/52f58f75fc623f6202d1825cc0081dcd/250x250-000000-80-0-0.jpg",
+"date": "2001-10-23",
+"duration": 214,
+"full_title": "I Want It That Way",
+"id": 15396985,
+"isrc": "USJI19910614",
+"rank": 413998,
+"title": "I Want It That Way"
+},
 "15396986": {
 "album": "The Hits--Chapter One",
 "artist": "Backstreet Boys",
@@ -24755,6 +25640,19 @@
 "isrc": "UABM12100630",
 "rank": 199412,
 "title": "Героям"
+},
+"15422120": {
+"album": "In Your Honor",
+"artist": "Foo Fighters",
+"artist_id": 566,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b2596baa92c5d6118ce1b773d06ab538/250x250-000000-80-0-0.jpg",
+"date": "2005-06-14",
+"duration": 256,
+"full_title": "Best of You",
+"id": 15422120,
+"isrc": "USRW30500001",
+"rank": 589814,
+"title": "Best of You"
 },
 "1543592112": {
 "album": "Nevermind (30th Anniversary Super Deluxe)",
@@ -25032,9 +25930,35 @@
 "title": "Sex on Fire"
 },
 "15531173": null,
+"15547212": {
+"album": "Glee: The Music presents The Warblers",
+"artist": "Glee Cast",
+"artist_id": 445137,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d2d7c3b2779d6e3d6c890d9fbaa2f39d/250x250-000000-80-0-0.jpg",
+"date": "2011-04-19",
+"duration": 220,
+"full_title": "Hey, Soul Sister (feat. Darren Criss)",
+"id": 15547212,
+"isrc": "USQX91001362",
+"rank": 324204,
+"title": "Hey, Soul Sister (feat. Darren Criss)"
+},
 "1555231712": null,
 "1557137132": null,
 "1557137152": null,
+"1558136712": {
+"album": "World Of Walker",
+"artist": "Alan Walker",
+"artist_id": 4999707,
+"cover": "https://cdn-images.dzcdn.net/images/cover/364dad8523668a7240f6311185658318/250x250-000000-80-0-0.jpg",
+"date": "2021-11-26",
+"duration": 179,
+"full_title": "Alone, Pt. II",
+"id": 1558136712,
+"isrc": "NOG841907010",
+"rank": 358578,
+"title": "Alone, Pt. II"
+},
 "15587465": {
 "album": "Let Go",
 "artist": "Avril Lavigne",
@@ -25111,6 +26035,19 @@
 "title": "Hey Daddy (Daddy's Home)"
 },
 "15597227": null,
+"15597237": {
+"album": "Raymond v Raymond (Expanded Edition)",
+"artist": "USHER",
+"artist_id": 17,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f1aa5306342e4098b0cc8328bff78b75/250x250-000000-80-0-0.jpg",
+"date": "2010-03-30",
+"duration": 220,
+"full_title": "DJ Got Us Fallin' In Love (feat. Pitbull)",
+"id": 15597237,
+"isrc": "USLF21000041",
+"rank": 522001,
+"title": "DJ Got Us Fallin' In Love (feat. Pitbull)"
+},
 "15597245": {
 "album": "Versus",
 "artist": "USHER",
@@ -25142,6 +26079,19 @@
 "isrc": "ITMO62000211",
 "rank": 2769,
 "title": "Chlorine"
+},
+"1560467172": {
+"album": "How To Save A Life (feat. loafers & The High)",
+"artist": "Timmy Trumpet",
+"artist_id": 661247,
+"cover": "https://cdn-images.dzcdn.net/images/cover/df1a3fbd974631d32de77b90c84064da/250x250-000000-80-0-0.jpg",
+"date": "2021-12-03",
+"duration": 197,
+"full_title": "How To Save A Life (feat. loafers & The High)",
+"id": 1560467172,
+"isrc": "FR9W12139804",
+"rank": 466033,
+"title": "How To Save A Life (feat. loafers & The High)"
 },
 "15608663": {
 "album": "Backstreet's Back (European Version)",
@@ -25254,6 +26204,19 @@
 "title": "Merry Christmas"
 },
 "15696783": null,
+"15696867": {
+"album": "Teenage Dream",
+"artist": "Katy Perry",
+"artist_id": 144227,
+"cover": "https://cdn-images.dzcdn.net/images/cover/770d18694739ed7a241f97f81367caf4/250x250-000000-80-0-0.jpg",
+"date": "2010-08-24",
+"duration": 227,
+"full_title": "The One That Got Away",
+"id": 15696867,
+"isrc": "USCA21001266",
+"rank": 604095,
+"title": "The One That Got Away"
+},
 "15715632": null,
 "15715634": {
 "album": "Siamese Dream (Deluxe Edition)",
@@ -25965,6 +26928,19 @@
 "rank": 317337,
 "title": "All That She Wants"
 },
+"1603263762": {
+"album": "Rolling in the Deep",
+"artist": "Bossa Nova Covers",
+"artist_id": 59192102,
+"cover": "https://cdn-images.dzcdn.net/images/cover/25bbd434b88d3b80a7a2bf91fc8006fd/250x250-000000-80-0-0.jpg",
+"date": "2022-01-21",
+"duration": 223,
+"full_title": "Rolling in the Deep",
+"id": 1603263762,
+"isrc": "SEBGA2100889",
+"rank": 611551,
+"title": "Rolling in the Deep"
+},
 "1603395312": {
 "album": "Танцюй",
 "artist": "Антитіла",
@@ -26045,6 +27021,19 @@
 "rank": 114403,
 "title": "Losing My Religion"
 },
+"1617696442": {
+"album": "...Baby One More Time",
+"artist": "Bossa Bros",
+"artist_id": 207759,
+"cover": "https://cdn-images.dzcdn.net/images/cover/618ed6e42d2f02b43c6d665e92869a11/250x250-000000-80-0-0.jpg",
+"date": "2022-01-28",
+"duration": 240,
+"full_title": "...Baby One More Time",
+"id": 1617696442,
+"isrc": "SEBGA2200040",
+"rank": 562615,
+"title": "...Baby One More Time"
+},
 "1618525222": {
 "album": "Devochka, ne plach",
 "artist": "Артем Качер",
@@ -26057,6 +27046,45 @@
 "isrc": "RUA582106403",
 "rank": 262406,
 "title": "Materik"
+},
+"1618907662": {
+"album": "Create Your Stem Files Collection, Vol. 39 (Instrumental Versions And Tracks With Separate Sounds)",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/305b1a16b9a438fc332bda8324feb567/250x250-000000-80-0-0.jpg",
+"date": "2021-11-01",
+"duration": 179,
+"full_title": "Where Are You Now (Extended Bass Track)",
+"id": 1618907662,
+"isrc": "ITQ792210108",
+"rank": 100000,
+"title": "Where Are You Now"
+},
+"1618907672": {
+"album": "Create Your Stem Files Collection, Vol. 39 (Instrumental Versions And Tracks With Separate Sounds)",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/305b1a16b9a438fc332bda8324feb567/250x250-000000-80-0-0.jpg",
+"date": "2021-11-01",
+"duration": 179,
+"full_title": "Where Are You Now (Extended Synths Track)",
+"id": 1618907672,
+"isrc": "ITQ792210109",
+"rank": 100000,
+"title": "Where Are You Now"
+},
+"1618907682": {
+"album": "Create Your Stem Files Collection, Vol. 39 (Instrumental Versions And Tracks With Separate Sounds)",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/305b1a16b9a438fc332bda8324feb567/250x250-000000-80-0-0.jpg",
+"date": "2021-11-01",
+"duration": 179,
+"full_title": "Where Are You Now (Extended All Sounds Without Drum Track)",
+"id": 1618907682,
+"isrc": "ITQ792210110",
+"rank": 211,
+"title": "Where Are You Now"
 },
 "1619770952": null,
 "1619770962": {
@@ -26143,6 +27171,19 @@
 "rank": 70458,
 "title": "Люби меня"
 },
+"1630721072": {
+"album": "Acoustic Session, Vol. 1",
+"artist": "Another Perspective",
+"artist_id": 114559632,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3efc354bd693c77cbd7be340b38cc18d/250x250-000000-80-0-0.jpg",
+"date": "2022-01-14",
+"duration": 180,
+"full_title": "Where Are You Now? (Bonus Track)",
+"id": 1630721072,
+"isrc": "USCGH2234869",
+"rank": 225,
+"title": "Where Are You Now? (Bonus Track)"
+},
 "1630897412": {
 "album": "Небо",
 "artist": "SadSvit",
@@ -26155,6 +27196,19 @@
 "isrc": "GX53U2070640",
 "rank": 364939,
 "title": "Небо"
+},
+"1630914932": {
+"album": "Universal Language",
+"artist": "David Reece",
+"artist_id": 4894260,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8dbf9ffe933f37225f2dfb708fbe46d2/250x250-000000-80-0-0.jpg",
+"date": "2022-01-21",
+"duration": 302,
+"full_title": "Angels (Bonus Track)",
+"id": 1630914932,
+"isrc": "GB4J92106714",
+"rank": 7919,
+"title": "Angels"
 },
 "1631072712": {
 "album": "Наркомани на городі",
@@ -26170,6 +27224,19 @@
 "title": "Наркомани на городі"
 },
 "1633684282": null,
+"1634421122": {
+"album": "IS",
+"artist": "Hey Ocean!",
+"artist_id": 390081,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9f54b2314f9de5f43aeb2768435e6b89/250x250-000000-80-0-0.jpg",
+"date": "2013-01-29",
+"duration": 283,
+"full_title": "Maps (Bonus Track)",
+"id": 1634421122,
+"isrc": "CAHK11100031",
+"rank": 48919,
+"title": "Maps"
+},
 "1634665912": {
 "album": "V dorogu",
 "artist": "SKOFKA",
@@ -26491,6 +27558,19 @@
 "1666877302": null,
 "1666877332": null,
 "1667129732": null,
+"1670331742": {
+"album": "Covering the World (2021)",
+"artist": "Music Travel Love",
+"artist_id": 72042482,
+"cover": "https://cdn-images.dzcdn.net/images/cover/10c6da2d8bef0096296cfe8e56a8de73/250x250-000000-80-0-0.jpg",
+"date": "2022-03-09",
+"duration": 191,
+"full_title": "I Want It That Way",
+"id": 1670331742,
+"isrc": "TCAFR2199353",
+"rank": 342548,
+"title": "I Want It That Way"
+},
 "1670331772": {
 "album": "Covering the World (2021)",
 "artist": "Music Travel Love",
@@ -26690,6 +27770,19 @@
 "isrc": "DEE862200344",
 "rank": 256539,
 "title": "Stefania (Kalush Orchestra)"
+},
+"1693225187": {
+"album": "Bridgerton Season Two (Covers from the Netflix Series)",
+"artist": "Steve Horner",
+"artist_id": 5494336,
+"cover": "https://cdn-images.dzcdn.net/images/cover/26ad000e60ec14897c5d87b2bf09595d/250x250-000000-80-0-0.jpg",
+"date": "2022-03-25",
+"duration": 159,
+"full_title": "Sign of the Times (Stripped)",
+"id": 1693225187,
+"isrc": "QZ25C1700632",
+"rank": 494172,
+"title": "Sign of the Times"
 },
 "1694993057": {
 "album": "I AM NOT OK",
@@ -27205,6 +28298,19 @@
 "rank": 271122,
 "title": "Мам"
 },
+"1708923157": {
+"album": "The Real Slim Shady",
+"artist": "Oli Parker",
+"artist_id": 127508852,
+"cover": "https://cdn-images.dzcdn.net/images/cover/145a34b0e1f4f71e8b1f68a9457d36bb/250x250-000000-80-0-0.jpg",
+"date": "2022-04-22",
+"duration": 234,
+"full_title": "The Real Slim Shady",
+"id": 1708923157,
+"isrc": "QZHN32203869",
+"rank": 296708,
+"title": "The Real Slim Shady"
+},
 "1709131357": {
 "album": "Балади",
 "artist": "Скрябін",
@@ -27500,6 +28606,19 @@
 "rank": 411342,
 "title": "Set Fire To The Rain (arr. string quartet)"
 },
+"1721703147": {
+"album": "It Wasn't Me",
+"artist": "Tenchi",
+"artist_id": 52780472,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ee75407cf5d5d469cd858235ffd2d134/250x250-000000-80-0-0.jpg",
+"date": "2022-04-22",
+"duration": 178,
+"full_title": "It Wasn't Me",
+"id": 1721703147,
+"isrc": "DEUM72201966",
+"rank": 408350,
+"title": "It Wasn't Me"
+},
 "1721713987": {
 "album": "Mixes / Extended / Live",
 "artist": "Cutting Crew",
@@ -27723,6 +28842,19 @@
 "rank": 832693,
 "title": "In The Stars"
 },
+"1732920357": {
+"album": "Eurobeat for Dj, Vol. 4",
+"artist": "Vicky Vale",
+"artist_id": 5776,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6d6ee8b3e3bd7df5d650c00a3239ca3d/250x250-000000-80-0-0.jpg",
+"date": "2022-05-02",
+"duration": 105,
+"full_title": "Photograph (Bonus Track)",
+"id": 1732920357,
+"isrc": "ITM682100754",
+"rank": 100000,
+"title": "Photograph (Bonus Track)"
+},
 "1732974307": {
 "album": "По секрету",
 "artist": "MAX BARSKIH",
@@ -27840,6 +28972,19 @@
 "rank": 56631,
 "title": "Имена"
 },
+"17370640": {
+"album": "Let Your Love Out",
+"artist": "Luke Benward",
+"artist_id": 1673032,
+"cover": "https://cdn-images.dzcdn.net/images/cover/dcb2755f909cc401401f8c61b97f40a2/250x250-000000-80-0-0.jpg",
+"date": "2009-04-28",
+"duration": 208,
+"full_title": "Higher Love (Sing-Along Track)",
+"id": 17370640,
+"isrc": "US3AW0900009",
+"rank": 172,
+"title": "Higher Love"
+},
 "1738831217": null,
 "1739142987": {
 "album": "Веди (original motion picture soundtrack носоріг)",
@@ -27931,6 +29076,19 @@
 "isrc": "USUM72206801",
 "rank": 641184,
 "title": "Lady Marmalade"
+},
+"1753866317": {
+"album": "It Wasn't Me",
+"artist": "Blandos",
+"artist_id": 131027702,
+"cover": "https://cdn-images.dzcdn.net/images/cover/790b4a6551ced202300471295c552d14/250x250-000000-80-0-0.jpg",
+"date": "2022-06-02",
+"duration": 139,
+"full_title": "It Wasn't Me",
+"id": 1753866317,
+"isrc": "QZHNB2211471",
+"rank": 319131,
+"title": "It Wasn't Me"
 },
 "1754909067": {
 "album": "Viola Time Sprinters",
@@ -28119,6 +29277,19 @@
 "title": "No One Knows"
 },
 "1763078677": null,
+"1763261747": {
+"album": "Born To Die (Bonus Track Version)",
+"artist": "Lana Del Rey",
+"artist_id": 1424821,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e1c60553a4244d931e35fe4e71fed210/250x250-000000-80-0-0.jpg",
+"date": "2012-01-31",
+"duration": 265,
+"full_title": "Summertime Sadness",
+"id": 1763261747,
+"isrc": "GBUM71111565",
+"rank": 64121,
+"title": "Summertime Sadness"
+},
 "1763424697": {
 "album": "Чекай мене",
 "artist": "MAX BARSKIH",
@@ -28197,6 +29368,19 @@
 "rank": 878698,
 "title": "I Ain't Worried"
 },
+"1765598967": {
+"album": "How To Save A Life",
+"artist": "TALK",
+"artist_id": 532159,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8e3f373c5feb41c1ab9386c89e8d0b3e/250x250-000000-80-0-0.jpg",
+"date": "2022-05-27",
+"duration": 218,
+"full_title": "How To Save A Life",
+"id": 1765598967,
+"isrc": "USUM72210117",
+"rank": 379834,
+"title": "How To Save A Life"
+},
 "1767402317": {
 "album": "EVERYTHING YOU WANTED",
 "artist": "Jay Park",
@@ -28239,6 +29423,32 @@
 "title": "Take Me Out"
 },
 "1780549867": null,
+"1782623937": {
+"album": "Create Your Stem Files Collection, Vol. 43 (Instrumental Versions And Tracks With Separate Sounds)",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/49d6072f753547dd5b8c3e7f79ba5ab5/250x250-000000-80-0-0.jpg",
+"date": "2022-06-05",
+"duration": 221,
+"full_title": "Enemy (Extended Bass Track)",
+"id": 1782623937,
+"isrc": "ITQ792210559",
+"rank": 100000,
+"title": "Enemy"
+},
+"1782623947": {
+"album": "Create Your Stem Files Collection, Vol. 43 (Instrumental Versions And Tracks With Separate Sounds)",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/49d6072f753547dd5b8c3e7f79ba5ab5/250x250-000000-80-0-0.jpg",
+"date": "2022-06-05",
+"duration": 221,
+"full_title": "Enemy (Extended Synths Track)",
+"id": 1782623947,
+"isrc": "ITQ792210560",
+"rank": 100000,
+"title": "Enemy"
+},
 "1785482227": {
 "album": "Mobbing Musik (Deluxe Version)",
 "artist": "Majoe",
@@ -28469,9 +29679,35 @@
 "rank": 255128,
 "title": "про Київ"
 },
+"1814977627": {
+"album": "Thinking out Loud",
+"artist": "Music Travel Love",
+"artist_id": 72042482,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d3f4f8e9c89a411f660444ea60d673a4/250x250-000000-80-0-0.jpg",
+"date": "2022-07-12",
+"duration": 256,
+"full_title": "Thinking out Loud",
+"id": 1814977627,
+"isrc": "TCAGH2276421",
+"rank": 357547,
+"title": "Thinking out Loud"
+},
 "1817599637": null,
 "18205216": null,
 "1820595587": null,
+"1822936727": {
+"album": "Lies Here - Track by Track",
+"artist": "Alanna Lyes",
+"artist_id": 13001105,
+"cover": "https://cdn-images.dzcdn.net/images/cover/da2f53e430d8704154c284dcb6baed3c/250x250-000000-80-0-0.jpg",
+"date": "2022-08-12",
+"duration": 105,
+"full_title": "My House (Track by Track)",
+"id": 1822936727,
+"isrc": "GBJCN2226111",
+"rank": 21403,
+"title": "My House"
+},
 "18232117": null,
 "1824691387": {
 "album": "Losing My Religion",
@@ -28577,6 +29813,19 @@
 "isrc": "DEE862201128",
 "rank": 107624,
 "title": "За нами перемога"
+},
+"1841754307": {
+"album": "Drums Of The Big Hits 2022, Vol. 2 (Special Drum Versions)",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7a4c285df23f03ab8eec3a8e924b51ca/250x250-000000-80-0-0.jpg",
+"date": "2022-07-25",
+"duration": 221,
+"full_title": "Enemy (Extended Drum Track)",
+"id": 1841754307,
+"isrc": "ITQ792210752",
+"rank": 100000,
+"title": "Enemy"
 },
 "1842063477": null,
 "1842063487": null,
@@ -29189,6 +30438,19 @@
 "rank": 175863,
 "title": "#НЕСЕСТРИ"
 },
+"1904632127": {
+"album": "Monarch (Original Soundtrack) (Season 1, Episode 2)",
+"artist": "Monarch Cast",
+"artist_id": 152952952,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4b4dda26056213942aabce14d6876d34/250x250-000000-80-0-0.jpg",
+"date": "2022-09-16",
+"duration": 249,
+"full_title": "Photograph",
+"id": 1904632127,
+"isrc": "USAR12100283",
+"rank": 109630,
+"title": "Photograph"
+},
 "1905359967": {
 "album": "Як відгримить війна",
 "artist": "Kozak System",
@@ -29377,6 +30639,32 @@
 "isrc": "QZNWZ2291057",
 "rank": 365269,
 "title": "Kiss from a Rose"
+},
+"1936925727": {
+"album": "Revolutionary, Vol. 1 (Bonus Edition)",
+"artist": "Immortal Technique",
+"artist_id": 3525,
+"cover": "https://cdn-images.dzcdn.net/images/cover/750a53c0ae7ae2ecb4fdef5937c8285b/250x250-000000-80-0-0.jpg",
+"date": "2005-08-02",
+"duration": 579,
+"full_title": "Dance with the Devil",
+"id": 1936925727,
+"isrc": "USA560568230",
+"rank": 636878,
+"title": "Dance with the Devil"
+},
+"1936927427": {
+"album": "Revolutionary, Vol. 1",
+"artist": "Immortal Technique",
+"artist_id": 3525,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b74cc6f2647094656364504a8ab58989/250x250-000000-80-0-0.jpg",
+"date": "2001-09-14",
+"duration": 579,
+"full_title": "Dance With The Devil",
+"id": 1936927427,
+"isrc": "USA370629088",
+"rank": 347268,
+"title": "Dance With The Devil"
 },
 "1947216977": null,
 "1948296987": null,
@@ -29691,6 +30979,32 @@
 "isrc": "TCJPT2233372",
 "rank": 100000,
 "title": "Telephone"
+},
+"1973212157": {
+"album": "& Juliet (Original Broadway Cast Recording)",
+"artist": "Betsy Wolfe",
+"artist_id": 4097825,
+"cover": "https://cdn-images.dzcdn.net/images/cover/28e22f7237d847cf00f8aae9a4efd723/250x250-000000-80-0-0.jpg",
+"date": "2022-10-28",
+"duration": 103,
+"full_title": "I Want It That Way",
+"id": 1973212157,
+"isrc": "USAT22214052",
+"rank": 386459,
+"title": "I Want It That Way"
+},
+"1973212257": {
+"album": "& Juliet (Original Broadway Cast Recording)",
+"artist": "Lorna Courtney",
+"artist_id": 182069507,
+"cover": "https://cdn-images.dzcdn.net/images/cover/28e22f7237d847cf00f8aae9a4efd723/250x250-000000-80-0-0.jpg",
+"date": "2022-10-28",
+"duration": 112,
+"full_title": "Oops!...I Did it Again",
+"id": 1973212257,
+"isrc": "USAT22214062",
+"rank": 417751,
+"title": "Oops!...I Did it Again"
 },
 "1974134497": {
 "album": "Пуля-дура",
@@ -30431,6 +31745,19 @@
 "rank": 138235,
 "title": "Я вдома"
 },
+"2041834597": {
+"album": "Killing Time",
+"artist": "Nic Norton and Alice Morell",
+"artist_id": 111237972,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a725476c405400e018c58da4d0404791/250x250-000000-80-0-0.jpg",
+"date": "2022-12-03",
+"duration": 190,
+"full_title": "Sunflower (Bonus Track)",
+"id": 2041834597,
+"isrc": "UKXN22287854",
+"rank": 100000,
+"title": "Sunflower"
+},
 "2046889477": {
 "album": "Інь Ян (Із к/ф \"Сусідка\")",
 "artist": "MONATIK",
@@ -30589,6 +31916,19 @@
 "rank": 160061,
 "title": "Жовті мальви"
 },
+"2062913177": {
+"album": "Uncovered, Vol. 1",
+"artist": "Tommy Vext",
+"artist_id": 8653828,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1fd649a570840e28730835c6ec30665a/250x250-000000-80-0-0.jpg",
+"date": "2022-12-23",
+"duration": 245,
+"full_title": "Take Me To Church",
+"id": 2062913177,
+"isrc": "TCAGF2242208",
+"rank": 347068,
+"title": "Take Me To Church"
+},
 "2063038397": {
 "album": "Юність",
 "artist": "Христина Соловій",
@@ -30640,6 +31980,19 @@
 "isrc": "PL2DY2200141",
 "rank": 155354,
 "title": "Шлях"
+},
+"2073332027": {
+"album": "Perfect Man",
+"artist": "Rage",
+"artist_id": 4836,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6b2accecc7ebfdec96a3a3a220dfd5b0/250x250-000000-80-0-0.jpg",
+"date": "1988-06-06",
+"duration": 249,
+"full_title": "Sign of the Times (Bonus Track)",
+"id": 2073332027,
+"isrc": "FRX762010273",
+"rank": 26964,
+"title": "Sign of the Times"
 },
 "2073411327": {
 "album": "СВЯТА (The Best Of Kazka)",
@@ -30745,6 +32098,19 @@
 "rank": 128484,
 "title": "Земля"
 },
+"2092911787": {
+"album": "Dragostea din tei (Remixes)",
+"artist": "O-Zone",
+"artist_id": 22,
+"cover": "https://cdn-images.dzcdn.net/images/cover/109098bdf3a0ddbffe04a10ed3c57dba/250x250-000000-80-0-0.jpg",
+"date": "2003-06-03",
+"duration": 215,
+"full_title": "Dragostea Din Tei",
+"id": 2092911787,
+"isrc": "ROMSA0600487",
+"rank": 524943,
+"title": "Dragostea Din Tei"
+},
 "2093931837": {
 "album": "Подих",
 "artist": "Jamala",
@@ -30784,6 +32150,19 @@
 "rank": 52301,
 "title": "Обещание"
 },
+"2094151337": {
+"album": "It Wasn't Me",
+"artist": "Yann Muller",
+"artist_id": 13381609,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3675c1997551c7ed0cf71801465ad55a/250x250-000000-80-0-0.jpg",
+"date": "2023-01-26",
+"duration": 146,
+"full_title": "It Wasn't Me",
+"id": 2094151337,
+"isrc": "NLT2H2201070",
+"rank": 443116,
+"title": "It Wasn't Me"
+},
 "2095334077": {
 "album": "10",
 "artist": "Jamala",
@@ -30822,6 +32201,19 @@
 "isrc": "RUA1H1537017",
 "rank": 97171,
 "title": "Заманили"
+},
+"2095722007": {
+"album": "Killer Tracks Chapter 1",
+"artist": "Edvvin",
+"artist_id": 133622722,
+"cover": "https://cdn-images.dzcdn.net/images/cover/5f817a91231aceaa521f1ff145c9bb93/250x250-000000-80-0-0.jpg",
+"date": "2022-12-23",
+"duration": 299,
+"full_title": "Pump It",
+"id": 2095722007,
+"isrc": "NLCK42224502",
+"rank": 127384,
+"title": "Pump It"
 },
 "2096737617": {
 "album": "Thank You",
@@ -31129,6 +32521,19 @@
 "2111636447": null,
 "2111636457": null,
 "2111636477": null,
+"2114623557": {
+"album": "How to Save a Life",
+"artist": "Michel Dj",
+"artist_id": 64492752,
+"cover": "https://cdn-images.dzcdn.net/images/cover/107985750e7f52bd83d6235bf1eb5b96/250x250-000000-80-0-0.jpg",
+"date": "2023-01-19",
+"duration": 122,
+"full_title": "How to Save a Life",
+"id": 2114623557,
+"isrc": "QZFZ32345885",
+"rank": 303049,
+"title": "How to Save a Life"
+},
 "2116145187": null,
 "2121681987": {
 "album": "Біля тополі",
@@ -31380,6 +32785,19 @@
 "rank": 571652,
 "title": "The Phantom Of The Opera"
 },
+"2137930307": {
+"album": "Bullet With Butterfly Wings",
+"artist": "Marie Seyrat",
+"artist_id": 9436416,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a101f517fe23ddd0c11ae64f65c62350/250x250-000000-80-0-0.jpg",
+"date": "2023-04-05",
+"duration": 285,
+"full_title": "Bullet With Butterfly Wings",
+"id": 2137930307,
+"isrc": "TCAGU2324156",
+"rank": 466681,
+"title": "Bullet With Butterfly Wings"
+},
 "2141500787": {
 "album": "Чорноморчик",
 "artist": "Христина Соловій",
@@ -31589,6 +33007,19 @@
 "isrc": "QM4TX2305006",
 "rank": 254206,
 "title": "Романтично"
+},
+"2163161377": {
+"album": "Call Of The Sirens",
+"artist": "Craving",
+"artist_id": 1202077,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6340a927f13a2fbab81290cd6e35f6fa/250x250-000000-80-0-0.jpg",
+"date": "2023-05-19",
+"duration": 193,
+"full_title": "Shum (Bonus Track)",
+"id": 2163161377,
+"isrc": "DER372330910",
+"rank": 25539,
+"title": "Shum"
 },
 "2163694017": {
 "album": "Рекорди",
@@ -32201,6 +33632,32 @@
 "rank": 280802,
 "title": "Give It to Me"
 },
+"2207890617": {
+"album": "Take Me to Church",
+"artist": "MILCK",
+"artist_id": 9646632,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c677644d2a80a23c41c07fab5d553369/250x250-000000-80-0-0.jpg",
+"date": "2016-08-23",
+"duration": 206,
+"full_title": "Take Me to Church",
+"id": 2207890617,
+"isrc": "TCACR1633861",
+"rank": 286862,
+"title": "Take Me to Church"
+},
+"2209461247": {
+"album": "StArs TO AlIGN: Impossible love, Pt. 2 (Deluxe)",
+"artist": "John Cluxe",
+"artist_id": 58387582,
+"cover": "https://cdn-images.dzcdn.net/images/cover/09b6a54e8637a787bb4fa38154c5e687/250x250-000000-80-0-0.jpg",
+"date": "2021-07-16",
+"duration": 239,
+"full_title": "Girlfriend (Bonus Track)",
+"id": 2209461247,
+"isrc": "SE6HN2133965",
+"rank": 100000,
+"title": "Girlfriend"
+},
 "2210446237": {
 "album": "Elephant (Deluxe)",
 "artist": "The White Stripes",
@@ -32253,6 +33710,19 @@
 "rank": 240504,
 "title": "Автомагістралі"
 },
+"2213667307": {
+"album": "Skeletons in the Closet (Deluxe)",
+"artist": "Children Of Bodom",
+"artist_id": 530,
+"cover": "https://cdn-images.dzcdn.net/images/cover/318af46a719e6e59435593a580d657ee/250x250-000000-80-0-0.jpg",
+"date": "2009-01-01",
+"duration": 200,
+"full_title": "Oops!...I Did It Again",
+"id": 2213667307,
+"isrc": "FISFS0500164",
+"rank": 467375,
+"title": "Oops!...I Did It Again"
+},
 "2215207097": {
 "album": "Порічка",
 "artist": "YAKTAK",
@@ -32278,6 +33748,19 @@
 "isrc": "KRA381601469",
 "rank": 378347,
 "title": "give it to me"
+},
+"2218800857": {
+"album": "Meteora 20th Anniversary Edition",
+"artist": "Linkin Park",
+"artist_id": 92,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f0970ff176aa59c727e8b8ca07684bbc/250x250-000000-80-0-0.jpg",
+"date": "2023-04-07",
+"duration": 214,
+"full_title": "Somewhere I Belong",
+"id": 2218800857,
+"isrc": "USWB11201329",
+"rank": 472599,
+"title": "Somewhere I Belong"
 },
 "2218875347": {
 "album": "Loose Screws",
@@ -32554,6 +34037,19 @@
 "title": "Livin' On The Edge"
 },
 "2246520717": null,
+"2248430": {
+"album": "Curtain Call: The Hits (Deluxe Edition)",
+"artist": "Eminem",
+"artist_id": 13,
+"cover": "https://cdn-images.dzcdn.net/images/cover/2d160b4c0d72272b4f5d7f55037d4864/250x250-000000-80-0-0.jpg",
+"date": "2006-06-29",
+"duration": 284,
+"full_title": "The Real Slim Shady",
+"id": 2248430,
+"isrc": "USIR10000448",
+"rank": 397167,
+"title": "The Real Slim Shady"
+},
 "2248961537": {
 "album": "Cloud Surfer",
 "artist": "$ammy",
@@ -32566,6 +34062,19 @@
 "isrc": "QZHNB2308427",
 "rank": 100000,
 "title": "*Beautiful Life* (BONUS TRACK)"
+},
+"2252468307": {
+"album": "Cryptic",
+"artist": "J.K. Donaldson",
+"artist_id": 159870492,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b84fed6438a1cb39402e426de5b6ad68/250x250-000000-80-0-0.jpg",
+"date": "2023-04-06",
+"duration": 152,
+"full_title": "Enemy (bonus track)",
+"id": 2252468307,
+"isrc": "GX8LD2351607",
+"rank": 100000,
+"title": "Enemy (bonus track)"
 },
 "2254470427": {
 "album": "Правда",
@@ -32699,6 +34208,19 @@
 },
 "2262781797": null,
 "2267825": null,
+"2270704717": {
+"album": "My Life",
+"artist": "2A Viking",
+"artist_id": 212649337,
+"cover": "https://cdn-images.dzcdn.net/images/cover/08bc72d8d87cfdc124ad8c8e3ce02d13/250x250-000000-80-0-0.jpg",
+"date": "2023-05-13",
+"duration": 167,
+"full_title": "Say My Name (Bonus Track)",
+"id": 2270704717,
+"isrc": "FRDKW2307490",
+"rank": 100000,
+"title": "Say My Name"
+},
 "2271580987": {
 "album": "Random Access Memories (10th Anniversary Edition)",
 "artist": "Daft Punk",
@@ -32931,6 +34453,19 @@
 "title": "Stand By Me (feat. Morgan Wallen)"
 },
 "2298068": null,
+"2299038675": {
+"album": "How To Save A Life (medley)",
+"artist": "Samuel Harness",
+"artist_id": 13090623,
+"cover": "https://cdn-images.dzcdn.net/images/cover/44efb064e7c7668e343e2014c861c663/250x250-000000-80-0-0.jpg",
+"date": "2023-05-20",
+"duration": 138,
+"full_title": "How To Save A Life (medley)",
+"id": 2299038675,
+"isrc": "QZK6J2335096",
+"rank": 435250,
+"title": "How To Save A Life (medley)"
+},
 "2299840635": null,
 "2299883415": {
 "album": "Trax For The Track 025",
@@ -33041,6 +34576,19 @@
 },
 "2310149235": null,
 "2315240": null,
+"2315719845": {
+"album": "The Worst Love Story",
+"artist": "Ron A.P.",
+"artist_id": 15318541,
+"cover": "https://cdn-images.dzcdn.net/images/cover/53bbb2bd0ac1e5cb423c56954b467de0/250x250-000000-80-0-0.jpg",
+"date": "2023-06-05",
+"duration": 211,
+"full_title": "Complicated (Bonus Track)",
+"id": 2315719845,
+"isrc": "QZK6G2393305",
+"rank": 100000,
+"title": "Complicated (Bonus Track)"
+},
 "2316617665": {
 "album": "Квіти",
 "artist": "SadSvit",
@@ -34132,6 +35680,19 @@
 "isrc": "QMPU51271974",
 "rank": 57990,
 "title": "Лише у нас на Україні"
+},
+"2449209675": {
+"album": "I Love Covers",
+"artist": "Greta Van Fleet",
+"artist_id": 5674606,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f5752578bbd4fb86c1c12edef99f572c/250x250-000000-80-0-0.jpg",
+"date": "2023-09-19",
+"duration": 237,
+"full_title": "Rolling In The Deep (Recorded At Spotify Studios NYC)",
+"id": 2449209675,
+"isrc": "USUM71714153",
+"rank": 314317,
+"title": "Rolling In The Deep"
 },
 "2453455985": null,
 "2454007465": {
@@ -35230,6 +36791,19 @@
 "rank": 300138,
 "title": "ТРИ ПОЛОСИ"
 },
+"2520215": {
+"album": "The Marshall Mathers LP",
+"artist": "Eminem",
+"artist_id": 13,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ede4eb76c5387e6a5b058283d3d77be5/250x250-000000-80-0-0.jpg",
+"date": "2000-05-23",
+"duration": 284,
+"full_title": "The Real Slim Shady",
+"id": 2520215,
+"isrc": "USIR10000449",
+"rank": 437642,
+"title": "The Real Slim Shady"
+},
 "2522389641": null,
 "2522393121": {
 "album": "А я на морі (Новий сезон)",
@@ -35295,6 +36869,19 @@
 "isrc": "UABG11300321",
 "rank": 230025,
 "title": "Я не знаю"
+},
+"2522395781": {
+"album": "Dragostea Din Tei",
+"artist": "Dan Balan",
+"artist_id": 373906,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9e34d3795ccbf33ce87950776a0c007e/250x250-000000-80-0-0.jpg",
+"date": "2023-11-06",
+"duration": 197,
+"full_title": "Dragostea Din Tei",
+"id": 2522395781,
+"isrc": "UABM11900124",
+"rank": 343979,
+"title": "Dragostea Din Tei"
 },
 "2522403681": {
 "album": "Forever",
@@ -35832,6 +37419,19 @@
 "2537712271": null,
 "2537712291": null,
 "2537712341": null,
+"2537889": {
+"album": "Universal Masters Collection",
+"artist": "Aswad",
+"artist_id": 5353,
+"cover": "https://cdn-images.dzcdn.net/images/cover/29622a080616b409629cee561118c000/250x250-000000-80-0-0.jpg",
+"date": "1999-12-27",
+"duration": 218,
+"full_title": "Don't Turn Around",
+"id": 2537889,
+"isrc": "GBAPA8800004",
+"rank": 325508,
+"title": "Don't Turn Around"
+},
 "2538019231": {
 "album": "Absolution XX Anniversary",
 "artist": "Muse",
@@ -36173,6 +37773,19 @@
 "rank": 280632,
 "title": "Behind Blue Eyes"
 },
+"2591054892": {
+"album": "How To Save A Life",
+"artist": "Wyatt Flores",
+"artist_id": 129902452,
+"cover": "https://cdn-images.dzcdn.net/images/cover/5b4a695d181dc91c07200d700c6a8cf0/250x250-000000-80-0-0.jpg",
+"date": "2023-12-26",
+"duration": 205,
+"full_title": "How To Save A Life",
+"id": 2591054892,
+"isrc": "USUG12306341",
+"rank": 304102,
+"title": "How To Save A Life"
+},
 "2591166": null,
 "2593186012": {
 "album": "Сніг",
@@ -36282,6 +37895,19 @@
 "title": "Distant Dreamer"
 },
 "2606196": null,
+"2606424082": {
+"album": "Rolling In The Deep (Cardio hiit)",
+"artist": "Fusion tracks",
+"artist_id": 249047872,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f5052f1990dc9bc29d04fe7b083d36d0/250x250-000000-80-0-0.jpg",
+"date": "2024-01-29",
+"duration": 176,
+"full_title": "Rolling In The Deep (Cardio hiit)",
+"id": 2606424082,
+"isrc": "QZFYX2451245",
+"rank": 1187,
+"title": "Rolling In The Deep (Cardio hiit)"
+},
 "2607938392": {
 "album": "All The Small Things",
 "artist": "Dream Tunes",
@@ -36346,6 +37972,19 @@
 "isrc": "UAEO12300107",
 "rank": 516762,
 "title": "Teresa & Maria"
+},
+"2611071182": {
+"album": "The Poop Tour Sampler EP",
+"artist": "Rectus Abdominus",
+"artist_id": 12952125,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b48e2f3419ace9652f2747987befb2c5/250x250-000000-80-0-0.jpg",
+"date": "2024-01-06",
+"duration": 251,
+"full_title": "I Want It That Way (Unfinished People Order Our Patties Album Track)",
+"id": 2611071182,
+"isrc": "QZFYY2454572",
+"rank": 100000,
+"title": "I Want It That Way (Unfinished People Order Our Patties Album Track)"
 },
 "2611278062": {
 "album": "In too deep",
@@ -36710,6 +38349,19 @@
 "rank": 261980,
 "title": "журба"
 },
+"2657814942": {
+"album": "WHAT THE HELL",
+"artist": "jxdn",
+"artist_id": 94627492,
+"cover": "https://cdn-images.dzcdn.net/images/cover/dc39aa705f0b70a10ffc1b87ad9463a1/250x250-000000-80-0-0.jpg",
+"date": "2024-03-15",
+"duration": 172,
+"full_title": "WHAT THE HELL",
+"id": 2657814942,
+"isrc": "USAT22400771",
+"rank": 307342,
+"title": "WHAT THE HELL"
+},
 "2658723742": null,
 "2659939": null,
 "2659940": {
@@ -36777,6 +38429,19 @@
 "isrc": "QMFME1589849",
 "rank": 420069,
 "title": "Is It Any Wonder?"
+},
+"2662624352": {
+"album": "Complicated",
+"artist": "Track Chemist Beats",
+"artist_id": 105938272,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c884b1aa6321f544f9ae08a3e713f949/250x250-000000-80-0-0.jpg",
+"date": "2024-02-11",
+"duration": 157,
+"full_title": "Complicated",
+"id": 2662624352,
+"isrc": "QZDA82453910",
+"rank": 100000,
+"title": "Complicated"
 },
 "2664862692": {
 "album": "Rock Your Body",
@@ -36921,6 +38586,19 @@
 "rank": 875694,
 "title": "Beautiful Things"
 },
+"2674697362": {
+"album": "Kung Fu Panda 4 (Original Motion Picture Soundtrack)",
+"artist": "Tenacious D",
+"artist_id": 445,
+"cover": "https://cdn-images.dzcdn.net/images/cover/941ac84d7a86efd76114fd42653cc040/250x250-000000-80-0-0.jpg",
+"date": "2024-03-08",
+"duration": 193,
+"full_title": "...Baby One More Time (from Kung Fu Panda 4)",
+"id": 2674697362,
+"isrc": "USQ4E2205653",
+"rank": 616407,
+"title": "...Baby One More Time (from Kung Fu Panda 4)"
+},
 "2674888252": {
 "album": "Project X",
 "artist": "The Abstract Kid",
@@ -37056,6 +38734,58 @@
 },
 "2698933042": null,
 "2700228632": null,
+"27027031": {
+"album": "I Will Always Love You (As Made Popular By Whitney Houston) [Performance Tracks]",
+"artist": "Praise Hymn Tracks",
+"artist_id": 134160,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a17207fe4f4cc20df8bb87c7e3adcab7/250x250-000000-80-0-0.jpg",
+"date": "2012-05-04",
+"duration": 266,
+"full_title": "I Will Always Love You (Low With Background Vocals) (Performance Track)",
+"id": 27027031,
+"isrc": "USA5W1200134",
+"rank": 19499,
+"title": "I Will Always Love You (Low With Background Vocals)"
+},
+"27027051": {
+"album": "I Will Always Love You (As Made Popular By Whitney Houston) [Performance Tracks]",
+"artist": "Praise Hymn Tracks",
+"artist_id": 134160,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a17207fe4f4cc20df8bb87c7e3adcab7/250x250-000000-80-0-0.jpg",
+"date": "2012-05-04",
+"duration": 266,
+"full_title": "I Will Always Love You (High Without Background Vocals) (Performance Track)",
+"id": 27027051,
+"isrc": "USA5W1200135",
+"rank": 11852,
+"title": "I Will Always Love You (High Without Background Vocals)"
+},
+"27027801": {
+"album": "I Will Always Love You (As Made Popular By Whitney Houston) [Performance Tracks]",
+"artist": "Praise Hymn Tracks",
+"artist_id": 134160,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a17207fe4f4cc20df8bb87c7e3adcab7/250x250-000000-80-0-0.jpg",
+"date": "2012-05-04",
+"duration": 266,
+"full_title": "I Will Always Love You (Low Without Background Vocals) (Performance Track)",
+"id": 27027801,
+"isrc": "USA5W1200137",
+"rank": 7802,
+"title": "I Will Always Love You (Low Without Background Vocals)"
+},
+"2703415852": {
+"album": "I Want It That Way (Ao Vivo)",
+"artist": "Grupo Versão!",
+"artist_id": 258186002,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a33fa8c03431ee2201131a96c8465a3c/250x250-000000-80-0-0.jpg",
+"date": "2024-03-29",
+"duration": 206,
+"full_title": "I Want It That Way (Ao Vivo)",
+"id": 2703415852,
+"isrc": "FR0W62368514",
+"rank": 308079,
+"title": "I Want It That Way"
+},
 "2703805502": {
 "album": "Имя",
 "artist": "Loboda",
@@ -37433,6 +39163,19 @@
 "rank": 25520,
 "title": "Кохаю"
 },
+"2786925892": {
+"album": "Papercuts",
+"artist": "Linkin Park",
+"artist_id": 92,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c8a47dcf0d6442eabf2d4a5d34b4941e/250x250-000000-80-0-0.jpg",
+"date": "2024-04-12",
+"duration": 214,
+"full_title": "Somewhere I Belong",
+"id": 2786925892,
+"isrc": "USWB11201329",
+"rank": 342916,
+"title": "Somewhere I Belong"
+},
 "2787220572": {
 "album": "У долі своя весна \"Дім Звукозапису\"",
 "artist": "SHUMEI",
@@ -37445,6 +39188,19 @@
 "isrc": "QM6N22438955",
 "rank": 166674,
 "title": "У долі своя весна \"Дім Звукозапису\""
+},
+"2788708532": {
+"album": "Ignoring the Elements and Chasing Forever",
+"artist": "Until This Day",
+"artist_id": 5794617,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ac793b1a6928fa0779e1f1126ea80609/250x250-000000-80-0-0.jpg",
+"date": "2005-06-01",
+"duration": 62,
+"full_title": "Photograph (Bonus Track)",
+"id": 2788708532,
+"isrc": "USHM22443347",
+"rank": 3085,
+"title": "Photograph (Bonus Track)"
 },
 "2791410372": {
 "album": "А що?",
@@ -37794,6 +39550,19 @@
 "title": "Wake up"
 },
 "2825782592": null,
+"2826552092": {
+"album": "Hotel Room Service",
+"artist": "Fyex",
+"artist_id": 278426311,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d8c2aa2d4d61b7eb8ec54bbe4f951121/250x250-000000-80-0-0.jpg",
+"date": "2023-11-03",
+"duration": 136,
+"full_title": "Hotel Room Service",
+"id": 2826552092,
+"isrc": "QZNFJ2305781",
+"rank": 526347,
+"title": "Hotel Room Service"
+},
 "2830427622": {
 "album": "Хартбіт",
 "artist": "DOROFEEVA",
@@ -37821,6 +39590,19 @@
 "title": "Tourner Dans Le Vide"
 },
 "2831602002": null,
+"2834510392": {
+"album": "Bridgerton Season Three (Covers from the Netflix Series)",
+"artist": "Archer Marsh",
+"artist_id": 191732217,
+"cover": "https://cdn-images.dzcdn.net/images/cover/30d243fe1e19680b1f7eafa9548defb8/250x250-000000-80-0-0.jpg",
+"date": "2024-06-13",
+"duration": 132,
+"full_title": "Give Me Everything (Stripped)",
+"id": 2834510392,
+"isrc": "QMRSZ2202878",
+"rank": 425705,
+"title": "Give Me Everything"
+},
 "2836479072": {
 "album": "Don't Look Back In Anger",
 "artist": "Franck Thomason",
@@ -37885,6 +39667,19 @@
 "isrc": "UABM12300229",
 "rank": 57828,
 "title": "Кожний раз"
+},
+"2839585892": {
+"album": "Stranger Things",
+"artist": "Quanchoo",
+"artist_id": 218405415,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9902a1c0fb4e529033403dc541aa7402/250x250-000000-80-0-0.jpg",
+"date": "2024-06-12",
+"duration": 116,
+"full_title": "Smack That (feat. Sosa EK, Kii Wavy & Jmoney) (Bonus Track)",
+"id": 2839585892,
+"isrc": "QZNWT2447594",
+"rank": 100000,
+"title": "Smack That (feat. Sosa EK, Kii Wavy & Jmoney) (Bonus Track)"
 },
 "2842341082": null,
 "2843893532": {
@@ -38162,6 +39957,19 @@
 "rank": 226722,
 "title": "Температура"
 },
+"2876681162": {
+"album": "lost track of time",
+"artist": "Jak3 / Trashman",
+"artist_id": 15242517,
+"cover": "https://cdn-images.dzcdn.net/images/cover/fa0c9ffa1260eb2bfd0204fba7eaf344/250x250-000000-80-0-0.jpg",
+"date": "2024-07-07",
+"duration": 379,
+"full_title": "get busy (feat. big up menace x)",
+"id": 2876681162,
+"isrc": "QZPLS2433527",
+"rank": 11445,
+"title": "get busy (feat. big up menace x)"
+},
 "2878041392": {
 "album": "Фата",
 "artist": "Vivienne Mort",
@@ -38227,6 +40035,19 @@
 "isrc": "QM7282417307",
 "rank": 189393,
 "title": "Намалюй мені ніч \"Дім Звукозапису\""
+},
+"2886963902": {
+"album": "How To Save A Life",
+"artist": "BNHM",
+"artist_id": 142300222,
+"cover": "https://cdn-images.dzcdn.net/images/cover/23966fe8637ff44d3f67f1879b5773a7/250x250-000000-80-0-0.jpg",
+"date": "2024-10-18",
+"duration": 136,
+"full_title": "How To Save A Life",
+"id": 2886963902,
+"isrc": "BE8LH2400248",
+"rank": 303041,
+"title": "How To Save A Life"
 },
 "2887264442": {
 "album": "I Adore You",
@@ -38633,6 +40454,19 @@
 "title": "Спитай у чата джипіті"
 },
 "2915762031": null,
+"2923353641": {
+"album": "Dance with the Devil",
+"artist": "Delain",
+"artist_id": 12013,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6c344a3f146a119e9eb2e358566a052d/250x250-000000-80-0-0.jpg",
+"date": "2024-09-05",
+"duration": 234,
+"full_title": "Dance with the Devil",
+"id": 2923353641,
+"isrc": "ATN262429901",
+"rank": 323801,
+"title": "Dance with the Devil"
+},
 "2923410151": null,
 "2923572051": {
 "album": "Rostro Roto Dado por Perdido",
@@ -38673,10 +40507,36 @@
 "rank": 100000,
 "title": "creep (feat. Track by Crise Da God fka Lil Crise)"
 },
+"2926964381": {
+"album": "96 Months",
+"artist": "Calvin Harris",
+"artist_id": 12178,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8342119b4d3e0c4fa6fdb4c7f624974c/250x250-000000-80-0-0.jpg",
+"date": "2024-08-09",
+"duration": 222,
+"full_title": "This Is What You Came For",
+"id": 2926964381,
+"isrc": "GBARL1600460",
+"rank": 318002,
+"title": "This Is What You Came For"
+},
 "2929354381": null,
 "2934902631": null,
 "2935318981": null,
 "2935703341": null,
+"2935920541": {
+"album": "96 Months",
+"artist": "Calvin Harris",
+"artist_id": 12178,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8342119b4d3e0c4fa6fdb4c7f624974c/250x250-000000-80-0-0.jpg",
+"date": "2024-08-08",
+"duration": 222,
+"full_title": "This Is What You Came For",
+"id": 2935920541,
+"isrc": "GBARL1600460",
+"rank": 405657,
+"title": "This Is What You Came For"
+},
 "2937475681": {
 "album": "Вибране",
 "artist": "Vivienne Mort",
@@ -38879,8 +40739,47 @@
 "rank": 78172,
 "title": "Skyfall (feat. Young Thug)"
 },
+"2957917861": {
+"album": "Flight Plan",
+"artist": "Jet Red",
+"artist_id": 175408007,
+"cover": "https://cdn-images.dzcdn.net/images/cover/cf4968f31395e997f7fb39b193cfb6af/250x250-000000-80-0-0.jpg",
+"date": "2011-11-11",
+"duration": 200,
+"full_title": "Lonely (bonus track)",
+"id": 2957917861,
+"isrc": "USHM91154376",
+"rank": 4854,
+"title": "Lonely (bonus track)"
+},
 "2960118": null,
 "2963248": null,
+"2967191941": {
+"album": "How to Save a Life",
+"artist": "Emily Dawn",
+"artist_id": 238676321,
+"cover": "https://cdn-images.dzcdn.net/images/cover/43b4c467b8721df71188e9bea236d940/250x250-000000-80-0-0.jpg",
+"date": "2024-09-06",
+"duration": 209,
+"full_title": "How to Save a Life",
+"id": 2967191941,
+"isrc": "NLYK92400189",
+"rank": 455968,
+"title": "How to Save a Life"
+},
+"2969551651": {
+"album": "Say My Name (TWT2 Bonus Track)",
+"artist": "RubzyyBeats",
+"artist_id": 100897292,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a08a4ff94dd3c48de340e44a0000f8b0/250x250-000000-80-0-0.jpg",
+"date": "2024-08-29",
+"duration": 250,
+"full_title": "Say My Name (TWT2 Bonus Track)",
+"id": 2969551651,
+"isrc": "QZTBA2456332",
+"rank": 100000,
+"title": "Say My Name (TWT2 Bonus Track)"
+},
 "2969764491": {
 "album": "ШІ",
 "artist": "Kola",
@@ -38986,6 +40885,19 @@
 "isrc": "DGA0H2431815",
 "rank": 123758,
 "title": "Без настроения"
+},
+"2984574691": {
+"album": "Ambitones (10th Anniversary with Bonus track 2024 Remaster)",
+"artist": "Olaru",
+"artist_id": 6607270,
+"cover": "https://cdn-images.dzcdn.net/images/cover/07d34749afb01a1af9c1ac92bb212fa3/250x250-000000-80-0-0.jpg",
+"date": "2024-09-07",
+"duration": 221,
+"full_title": "Dolphins (Bonus Track)",
+"id": 2984574691,
+"isrc": "QZTBD2478306",
+"rank": 100000,
+"title": "Dolphins (Bonus Track)"
 },
 "2988652451": null,
 "2990307971": null,
@@ -39658,6 +41570,19 @@
 },
 "3040002541": null,
 "3041584631": null,
+"3042385941": {
+"album": "The Elements",
+"artist": "Dj PresHur",
+"artist_id": 282429281,
+"cover": "https://cdn-images.dzcdn.net/images/cover/31c17a654d88d8812d54bdfd77cc067a/250x250-000000-80-0-0.jpg",
+"date": "2024-10-12",
+"duration": 214,
+"full_title": "Temperature (Bonus Track)",
+"id": 3042385941,
+"isrc": "QZWFP2461062",
+"rank": 100000,
+"title": "Temperature (Bonus Track)"
+},
 "3045279611": {
 "album": "Любовь до конца света",
 "artist": "Loboda",
@@ -39702,6 +41627,19 @@
 "title": "We Found Love"
 },
 "3059980221": null,
+"3061526311": {
+"album": "The Element of Blood",
+"artist": "Social Enemy",
+"artist_id": 239701361,
+"cover": "https://cdn-images.dzcdn.net/images/cover/341f62f938a636a6af4c26ba1bad123b/250x250-000000-80-0-0.jpg",
+"date": "2020-04-19",
+"duration": 216,
+"full_title": "Enemy (Bonus Track)",
+"id": 3061526311,
+"isrc": "FR9DZ2000609",
+"rank": 100000,
+"title": "Enemy"
+},
 "3062756471": {
 "album": "Цвіт магнолії",
 "artist": "SadSvit",
@@ -39862,6 +41800,19 @@
 "title": "ЄРЕМІЯ ПЛАКАВ (НАЖИВО)"
 },
 "3070297111": null,
+"3073166131": {
+"album": "Elevate",
+"artist": "Y345T",
+"artist_id": 277268491,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1eee034a20a27644b1d2eba69d521f82/250x250-000000-80-0-0.jpg",
+"date": "2024-11-03",
+"duration": 227,
+"full_title": "Disturbia (Secret Track)",
+"id": 3073166131,
+"isrc": "QZWFX2474865",
+"rank": 100000,
+"title": "Disturbia (Secret Track)"
+},
 "3073833271": {
 "album": "Твої Вірші, Мої Ноти PT.2",
 "artist": "Artem Pivovarov",
@@ -40332,6 +42283,19 @@
 "rank": 98602,
 "title": "Ой сивая та і зозуленька"
 },
+"3106841701": {
+"album": "Hey, Soul Sister",
+"artist": "Skye",
+"artist_id": 394218291,
+"cover": "https://cdn-images.dzcdn.net/images/cover/314c95e75093b15be62754be332edd8c/250x250-000000-80-0-0.jpg",
+"date": "2024-12-20",
+"duration": 181,
+"full_title": "Hey, Soul Sister",
+"id": 3106841701,
+"isrc": "NLYK92400292",
+"rank": 553582,
+"title": "Hey, Soul Sister"
+},
 "3107395": {
 "album": "Are You Gonna Go My Way",
 "artist": "Lenny Kravitz",
@@ -40358,6 +42322,19 @@
 "isrc": "DEPI82454126",
 "rank": 316864,
 "title": "Rock Your Body"
+},
+"3111077961": {
+"album": "Rhythm of the Night",
+"artist": "Janaina",
+"artist_id": 5954866,
+"cover": "https://cdn-images.dzcdn.net/images/cover/288e8a65c42301de6b607c9b8b225273/250x250-000000-80-0-0.jpg",
+"date": "2024-11-29",
+"duration": 215,
+"full_title": "Genie In a Bottle",
+"id": 3111077961,
+"isrc": "SEBGA2401642",
+"rank": 413077,
+"title": "Genie In a Bottle"
 },
 "3113200541": null,
 "3113695951": {
@@ -41004,6 +42981,19 @@
 "rank": 161793,
 "title": "Arktika"
 },
+"3141914311": {
+"album": "Left Outside Alone",
+"artist": "Blind Channel",
+"artist_id": 6264218,
+"cover": "https://cdn-images.dzcdn.net/images/cover/87b1724003a6737a4a2b20758ee7ddf9/250x250-000000-80-0-0.jpg",
+"date": "2020-07-01",
+"duration": 228,
+"full_title": "Left Outside Alone",
+"id": 3141914311,
+"isrc": "FIRAN2000040",
+"rank": 323466,
+"title": "Left Outside Alone"
+},
 "3141978731": {
 "album": "Season One",
 "artist": "LATEXFAUNA",
@@ -41082,6 +43072,19 @@
 "isrc": "QMFMF2429036",
 "rank": 122891,
 "title": "Щедрик, щедрик, щедрівочка \"Дім Звукозапису\""
+},
+"3147928281": {
+"album": "Waiting For Love",
+"artist": "The Palm Tree Boy",
+"artist_id": 264788112,
+"cover": "https://cdn-images.dzcdn.net/images/cover/fbfbe1a89b0b609d10e44360aed42783/250x250-000000-80-0-0.jpg",
+"date": "2025-01-17",
+"duration": 162,
+"full_title": "Waiting For Love",
+"id": 3147928281,
+"isrc": "NLYK92400280",
+"rank": 327931,
+"title": "Waiting For Love"
 },
 "3148894571": null,
 "3148894581": {
@@ -42636,6 +44639,32 @@
 "rank": 241338,
 "title": "Запроси мене"
 },
+"3298448241": {
+"album": "Dance With The Devil",
+"artist": "Keanu Silva",
+"artist_id": 9545626,
+"cover": "https://cdn-images.dzcdn.net/images/cover/fa32917d4bffe3e2cc9c006d00132914/250x250-000000-80-0-0.jpg",
+"date": "2025-04-04",
+"duration": 131,
+"full_title": "Dance With The Devil",
+"id": 3298448241,
+"isrc": "DEUM72501670",
+"rank": 479939,
+"title": "Dance With The Devil"
+},
+"3300384621": {
+"album": "Hey Daddy (Daddy's Home)",
+"artist": "dreamsoda",
+"artist_id": 249459912,
+"cover": "https://cdn-images.dzcdn.net/images/cover/82f370208c22372df95a01e35736a929/250x250-000000-80-0-0.jpg",
+"date": "2024-01-20",
+"duration": 224,
+"full_title": "Hey Daddy (Daddy's Home)",
+"id": 3300384621,
+"isrc": "CA5KR2422856",
+"rank": 308398,
+"title": "Hey Daddy"
+},
 "3301313941": {
 "album": "If you had my love",
 "artist": "TEEMID LAB",
@@ -42703,6 +44732,19 @@
 "isrc": "FR96X2578129",
 "rank": 471565,
 "title": "Asereje"
+},
+"3310963021": {
+"album": "ETERNO",
+"artist": "Prince Royce",
+"artist_id": 380955,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6a18144eb727e9ae7ab571a32f4529cf/250x250-000000-80-0-0.jpg",
+"date": "2025-05-16",
+"duration": 158,
+"full_title": "I Want It That Way",
+"id": 3310963021,
+"isrc": "QZUFT2210099",
+"rank": 441449,
+"title": "I Want It That Way"
 },
 "3312587851": {
 "album": "Pain Freak",
@@ -42937,6 +44979,19 @@
 "isrc": "QZMZ92556466",
 "rank": 100000,
 "title": "Everlong"
+},
+"3322009501": {
+"album": "Thinking Out Loud (Endless Track)",
+"artist": "Tasukete",
+"artist_id": 84593512,
+"cover": "https://cdn-images.dzcdn.net/images/cover/685cc5ab2a39bda595e87382cfbd8b2b/250x250-000000-80-0-0.jpg",
+"date": "2025-04-12",
+"duration": 181,
+"full_title": "Thinking Out Loud (Endless Track)",
+"id": 3322009501,
+"isrc": "QZMEN2538330",
+"rank": 17089,
+"title": "Thinking Out Loud (Endless Track)"
 },
 "3322348291": {
 "album": "Sing Like A Siren",
@@ -43233,6 +45288,19 @@
 "rank": 24465,
 "title": "Élan"
 },
+"3353937371": {
+"album": "LEASH",
+"artist": "Little Cloud 작꾸",
+"artist_id": 299989641,
+"cover": "https://cdn-images.dzcdn.net/images/cover/22e764fb772f80d36b47e36d2365bbb9/250x250-000000-80-0-0.jpg",
+"date": "2025-05-07",
+"duration": 183,
+"full_title": "Say My Name (Alt Ver. [Bonus Track])",
+"id": 3353937371,
+"isrc": "QZNWW2521485",
+"rank": 100000,
+"title": "Say My Name (Alt Ver. [Bonus Track])"
+},
 "3356107321": {
 "album": "Seven Nation Army",
 "artist": "Laza Bossa",
@@ -43246,6 +45314,19 @@
 "rank": 505250,
 "title": "Seven Nation Army"
 },
+"3358297691": {
+"album": "I Want It That Way",
+"artist": "Prince Royce",
+"artist_id": 380955,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6a18144eb727e9ae7ab571a32f4529cf/250x250-000000-80-0-0.jpg",
+"date": "2025-05-15",
+"duration": 158,
+"full_title": "I Want It That Way",
+"id": 3358297691,
+"isrc": "QZUFT2210099",
+"rank": 364069,
+"title": "I Want It That Way"
+},
 "3362863571": {
 "album": "Пінаколада",
 "artist": "Віталій Козловський",
@@ -43258,6 +45339,19 @@
 "isrc": "FRX282514689",
 "rank": 243599,
 "title": "Пінаколада"
+},
+"3363471171": {
+"album": "Oops!... I Did It Again",
+"artist": "Britney Spears",
+"artist_id": 483,
+"cover": "https://cdn-images.dzcdn.net/images/cover/99fb26e7e99533033582ceea61b6e3c0/250x250-000000-80-0-0.jpg",
+"date": "2000-04-11",
+"duration": 210,
+"full_title": "Oops!...I Did It Again",
+"id": 3363471171,
+"isrc": "USJI10000100",
+"rank": 390164,
+"title": "Oops!...I Did It Again"
 },
 "3364290481": {
 "album": "2020damnvibe",
@@ -43613,6 +45707,19 @@
 "rank": 25517,
 "title": "Ready to Go (Bonus Track)"
 },
+"3403183351": {
+"album": "Bullet With Butterfly Wings (Inspired By The Motion Picture \"Divinity\")",
+"artist": "Palaye Royale",
+"artist_id": 4029489,
+"cover": "https://cdn-images.dzcdn.net/images/cover/50bc0d367d70f8daa8fd6f4eb433eef5/250x250-000000-80-0-0.jpg",
+"date": "2023-11-22",
+"duration": 259,
+"full_title": "Bullet With Butterfly Wings (Inspired By The Motion Picture \"Divinity\")",
+"id": 3403183351,
+"isrc": "USYFZ2397901",
+"rank": 292233,
+"title": "Bullet With Butterfly Wings (Inspired By The Motion Picture \"Divinity\")"
+},
 "3406490581": {
 "album": "Альбомба",
 "artist": "Kasta",
@@ -43902,6 +46009,19 @@
 "rank": 138754,
 "title": "Шик і Дим"
 },
+"3430612401": {
+"album": "the music is fucking dead",
+"artist": "Chris Kazaroff",
+"artist_id": 332560021,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e87a8d6caa53d291d47be92a7fd960bc/250x250-000000-80-0-0.jpg",
+"date": "2025-01-01",
+"duration": 209,
+"full_title": "wonderful life (bonus track)",
+"id": 3430612401,
+"isrc": "GX5MX2571126",
+"rank": 100000,
+"title": "wonderful life"
+},
 "3430732861": {
 "album": "Тільки там",
 "artist": "The Hardkiss",
@@ -44061,6 +46181,19 @@
 "title": "The Pretender (Arr. By Noam Lederman) [Backing Track Without Click]"
 },
 "3444264081": null,
+"3444560411": {
+"album": "Millennium 2.0",
+"artist": "Backstreet Boys",
+"artist_id": 330,
+"cover": "https://cdn-images.dzcdn.net/images/cover/92990f90acdd98caac071eb7c6b4d95d/250x250-000000-80-0-0.jpg",
+"date": "2025-07-11",
+"duration": 214,
+"full_title": "I Want It That Way",
+"id": 3444560411,
+"isrc": "USJI19910614",
+"rank": 319801,
+"title": "I Want It That Way"
+},
 "3445479751": {
 "album": "Para Mis Tres Amores",
 "artist": "Banda La Traicionera",
@@ -44434,6 +46567,19 @@
 "3474983411": null,
 "3474983421": null,
 "3474983461": null,
+"347721781": {
+"album": "Bossa N' Rihanna",
+"artist": "Michelle Simonal",
+"artist_id": 984071,
+"cover": "https://cdn-images.dzcdn.net/images/cover/434d7c87dfafa4c4b1f5acad4be88f5f/250x250-000000-80-0-0.jpg",
+"date": "2017-04-14",
+"duration": 184,
+"full_title": "This Is What You Came For",
+"id": 347721781,
+"isrc": "ARF411701245",
+"rank": 348146,
+"title": "This Is What You Came For"
+},
 "3477348801": {
 "album": "Rock That Body",
 "artist": "16 Psychē",
@@ -44566,6 +46712,19 @@
 },
 "3497263701": null,
 "3497475891": null,
+"3498055221": {
+"album": "No Need To Argue (2025 Remastered)",
+"artist": "The Cranberries",
+"artist_id": 196,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3cb8a08f542ee1a6961b4e5ce5248393/250x250-000000-80-0-0.jpg",
+"date": "2025-08-15",
+"duration": 271,
+"full_title": "Ode To My Family (2025 Remastered)",
+"id": 3498055221,
+"isrc": "USUM72009882",
+"rank": 501078,
+"title": "Ode To My Family"
+},
 "3498055251": null,
 "3498057591": {
 "album": "The Collection",
@@ -44759,6 +46918,19 @@
 "rank": 269861,
 "title": "Clocks (Αs performed by Coldplay)"
 },
+"3508551621": {
+"album": "Waiting for Love",
+"artist": "Tudor",
+"artist_id": 5577748,
+"cover": "https://cdn-images.dzcdn.net/images/cover/cf1c6576b42f8fc5b340f43b8c41ab72/250x250-000000-80-0-0.jpg",
+"date": "2025-09-19",
+"duration": 155,
+"full_title": "Waiting for Love",
+"id": 3508551621,
+"isrc": "DES232500340",
+"rank": 368631,
+"title": "Waiting for Love"
+},
 "3511884531": {
 "album": "Shaman King",
 "artist": "Hey Dji",
@@ -44878,6 +47050,19 @@
 },
 "3529873551": null,
 "3529873581": null,
+"3530264951": {
+"album": "Waiting For Love",
+"artist": "Anna of the North",
+"artist_id": 5975270,
+"cover": "https://cdn-images.dzcdn.net/images/cover/377a01efdb35dcece86abc38c9b36197/250x250-000000-80-0-0.jpg",
+"date": "2025-09-12",
+"duration": 269,
+"full_title": "Waiting For Love",
+"id": 3530264951,
+"isrc": "GBENL2504502",
+"rank": 321422,
+"title": "Waiting For Love"
+},
 "3532231051": {
 "album": "If you know what I mean",
 "artist": "MONATIK",
@@ -45313,6 +47498,19 @@
 "rank": 171698,
 "title": "АЛЛО, ПІДТРИМКА!"
 },
+"3590387081": {
+"album": "Pump It",
+"artist": "Fast Eddie",
+"artist_id": 107882,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8be48e063f184523501f56fdd0876d4c/250x250-000000-80-0-0.jpg",
+"date": "2014-09-29",
+"duration": 189,
+"full_title": "Pump It (Beat Track Mixx)",
+"id": 3590387081,
+"isrc": "QM8RJ1400069",
+"rank": 967,
+"title": "Pump It"
+},
 "35909331": {
 "album": "Lambada (Best Remix)",
 "artist": "Kaoma",
@@ -45552,6 +47750,19 @@
 "rank": 174645,
 "title": "У времени нет любви"
 },
+"360866521": {
+"album": "XV",
+"artist": "King's x",
+"artist_id": 15704,
+"cover": "https://cdn-images.dzcdn.net/images/cover/17c1774dd404b7dae18fa111e4cfec0a/250x250-000000-80-0-0.jpg",
+"date": "2017-05-26",
+"duration": 320,
+"full_title": "No Lie (Bonus Track)",
+"id": 360866521,
+"isrc": "QM3MF1700105",
+"rank": 31857,
+"title": "No Lie (Bonus Track)"
+},
 "361012431": {
 "album": "Behind the Fallen Monuments of Time",
 "artist": "Introspect Void",
@@ -45630,6 +47841,19 @@
 "rank": 100000,
 "title": "Rockstar (BONUS TRACK)"
 },
+"3612800472": {
+"album": "Son Of Spergy",
+"artist": "Daniel Caesar",
+"artist_id": 5245183,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7bb834c5a9024844641b7ffe1ce297ef/250x250-000000-80-0-0.jpg",
+"date": "2025-10-24",
+"duration": 231,
+"full_title": "Sign Of The Times",
+"id": 3612800472,
+"isrc": "USUG12505896",
+"rank": 476512,
+"title": "Sign Of The Times"
+},
 "3613002742": null,
 "3613306222": {
 "album": "Take Me Out",
@@ -45643,6 +47867,19 @@
 "isrc": "QT5M52554179",
 "rank": 375977,
 "title": "Take Me Out"
+},
+"3619415412": {
+"album": "Rizz God",
+"artist": "Trvxzen",
+"artist_id": 15079977,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6e20b44ce62d28e21ba7c6184540d6fd/250x250-000000-80-0-0.jpg",
+"date": "2025-05-09",
+"duration": 157,
+"full_title": "Complicated (Gwola 3) [Bonus Track]",
+"id": 3619415412,
+"isrc": "AEA2W2557880",
+"rank": 100000,
+"title": "Complicated (Gwola 3) [Bonus Track]"
 },
 "3622800182": {
 "album": "I Lost Track Of The Things I've Ever Known",
@@ -45749,6 +47986,19 @@
 "isrc": "QMFMG2502075",
 "rank": 372335,
 "title": "Японія"
+},
+"3638754122": {
+"album": "True & Livin (Bonus Track Version)",
+"artist": "Zion I",
+"artist_id": 6992,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9aa7dd2d3435dd29e59934f659613ee1/250x250-000000-80-0-0.jpg",
+"date": "2005-04-19",
+"duration": 163,
+"full_title": "Temperature",
+"id": 3638754122,
+"isrc": "USA2P0733913",
+"rank": 21750,
+"title": "Temperature"
 },
 "3640750692": {
 "album": "Ніколи назад",
@@ -45898,6 +48148,19 @@
 "isrc": "GBCEJ0800392",
 "rank": 609761,
 "title": "Omen"
+},
+"365406641": {
+"album": "30 Chart Topping Backing Tracks",
+"artist": "UK Top 40 Backing Tracks 2017",
+"artist_id": 12489874,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e517cb1940a766ea4e75f16ee34bae5a/250x250-000000-80-0-0.jpg",
+"date": "2017-05-22",
+"duration": 343,
+"full_title": "Sign of the Times (In the Style of Harry Styles)",
+"id": 365406641,
+"isrc": "GBPS82136355",
+"rank": 100741,
+"title": "Sign of the Times (In the Style of Harry Styles)"
 },
 "3654296672": {
 "album": "Колишній",
@@ -46145,6 +48408,19 @@
 "isrc": "FRX762144293",
 "rank": 102180,
 "title": "Темна вода"
+},
+"3684534672": {
+"album": "Best of You",
+"artist": "Andy Grammer",
+"artist_id": 864595,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f43e087d11cad421b742f0f8637a5610/250x250-000000-80-0-0.jpg",
+"date": "2020-02-07",
+"duration": 185,
+"full_title": "Best of You",
+"id": 3684534672,
+"isrc": "QMRSZ2000146",
+"rank": 305992,
+"title": "Best of You"
 },
 "3684632442": null,
 "368993461": {
@@ -46580,7 +48856,33 @@
 "rank": 136120,
 "title": "Переможе добро"
 },
+"3713431522": {
+"album": "The Deer",
+"artist": "Serena Blue",
+"artist_id": 305100571,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f8d093d95e5d9054599a70f50ab2e87e/250x250-000000-80-0-0.jpg",
+"date": "2025-12-20",
+"duration": 342,
+"full_title": "The Only Exception (Bonus Track)",
+"id": 3713431522,
+"isrc": "QT6FN2526803",
+"rank": 100000,
+"title": "The Only Exception (Bonus Track)"
+},
 "3713864022": null,
+"3714168922": {
+"album": "every song is about you (deluxe)",
+"artist": "Emyrson Flora",
+"artist_id": 266914992,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1976469e6fe5d4b2a2708c386e221483/250x250-000000-80-0-0.jpg",
+"date": "2025-03-06",
+"duration": 181,
+"full_title": "drive by (bonus track)",
+"id": 3714168922,
+"isrc": "US3DF2507330",
+"rank": 780,
+"title": "drive by"
+},
 "3716122242": {
 "album": "505 (Remix)",
 "artist": "DOROFEEVA",
@@ -46743,6 +49045,19 @@
 "rank": 100000,
 "title": "Stand by Me (Bonus Track)"
 },
+"3732250302": {
+"album": "SKY PART.1",
+"artist": "ARPIERRE",
+"artist_id": 88771802,
+"cover": "https://cdn-images.dzcdn.net/images/cover/5048b49b381728fe9fd345045d804d38/250x250-000000-80-0-0.jpg",
+"date": "2026-01-06",
+"duration": 162,
+"full_title": "(Bouns Track) WANNABE",
+"id": 3732250302,
+"isrc": "KRG032507227",
+"rank": 100000,
+"title": "(Bouns Track) WANNABE"
+},
 "3734437722": {
 "album": "Midnight Carousel",
 "artist": "S'MASH",
@@ -46826,9 +49141,35 @@
 "rank": 346801,
 "title": "Young And Beautiful"
 },
+"3759848742": {
+"album": "Apocalypse Pop",
+"artist": "xX-Dart-Darling-Xx <3",
+"artist_id": 288335701,
+"cover": "https://cdn-images.dzcdn.net/images/cover/86098c76545df26468c6502410291339/250x250-000000-80-0-0.jpg",
+"date": "2025-07-22",
+"duration": 82,
+"full_title": "Bullet with Butterfly Wings (Bonus Track)",
+"id": 3759848742,
+"isrc": "QZFZ42611844",
+"rank": 22663,
+"title": "Bullet with Butterfly Wings (Bonus Track)"
+},
 "3761244202": null,
 "3761288502": null,
 "3761288542": null,
+"3761465742": {
+"album": "Chop Suey (Reggae Concept track)",
+"artist": "Surinees. Concept Songs",
+"artist_id": 289033061,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a3b8bf1aa638aa3e180353e826c48204/250x250-000000-80-0-0.jpg",
+"date": "2026-01-07",
+"duration": 181,
+"full_title": "Chop Suey (Reggae Concept track)",
+"id": 3761465742,
+"isrc": "QZFZ42658018",
+"rank": 33986,
+"title": "Chop Suey (Reggae Concept track)"
+},
 "376215011": null,
 "376215041": {
 "album": "Who We Are (Expanded Edition)",
@@ -46900,6 +49241,19 @@
 },
 "3772048412": null,
 "37734411": null,
+"3776509562": {
+"album": "Mixed Feelings (Bonus Track Edition)",
+"artist": "Minelli",
+"artist_id": 4634422,
+"cover": "https://cdn-images.dzcdn.net/images/cover/0cb6c0c112c3c4b83904d9967dbb6997/250x250-000000-80-0-0.jpg",
+"date": "2026-01-30",
+"duration": 137,
+"full_title": "Disturbia",
+"id": 3776509562,
+"isrc": "ROGRA2500018",
+"rank": 81671,
+"title": "Disturbia"
+},
 "3776840052": {
 "album": "Enema Of The Garden State",
 "artist": "Madi Diaz",
@@ -47158,6 +49512,19 @@
 "title": "What Is Love"
 },
 "3786808562": null,
+"3788099152": {
+"album": "The One That Got Away",
+"artist": "Duck",
+"artist_id": 204294,
+"cover": "https://cdn-images.dzcdn.net/images/cover/60019cccfc17f63538d29fd8c98a8159/250x250-000000-80-0-0.jpg",
+"date": "2026-02-06",
+"duration": 114,
+"full_title": "The One That Got Away",
+"id": 3788099152,
+"isrc": "DE1Q42600005",
+"rank": 394522,
+"title": "The One That Got Away"
+},
 "3788156152": null,
 "3788265822": null,
 "3788265842": null,
@@ -47189,6 +49556,19 @@
 "isrc": "USQX92506671",
 "rank": 571065,
 "title": "Do I Wanna Know?"
+},
+"3789184332": {
+"album": "This Is What You Came For (Hoodtrap)",
+"artist": "RAW NOIZE",
+"artist_id": 368589582,
+"cover": "https://cdn-images.dzcdn.net/images/cover/2635b4f7b6a3c51ffb95ee29aaa9928a/250x250-000000-80-0-0.jpg",
+"date": "2026-01-20",
+"duration": 95,
+"full_title": "This Is What You Came For (Hoodtrap)",
+"id": 3789184332,
+"isrc": "QZAKB2545501",
+"rank": 427508,
+"title": "This Is What You Came For (Hoodtrap)"
 },
 "3790614572": {
 "album": "Тернистий шлях",
@@ -47362,6 +49742,32 @@
 "title": "It's My Life"
 },
 "3801542962": null,
+"3801558402": {
+"album": "Sequēns",
+"artist": "Archer Marsh",
+"artist_id": 191732217,
+"cover": "https://cdn-images.dzcdn.net/images/cover/566b75f7784187313201df10b039bfec/250x250-000000-80-0-0.jpg",
+"date": "2026-01-28",
+"duration": 132,
+"full_title": "Give Me Everything",
+"id": 3801558402,
+"isrc": "QMRSZ2202872",
+"rank": 414382,
+"title": "Give Me Everything"
+},
+"3801558462": {
+"album": "Sequēns",
+"artist": "Archer Marsh",
+"artist_id": 191732217,
+"cover": "https://cdn-images.dzcdn.net/images/cover/566b75f7784187313201df10b039bfec/250x250-000000-80-0-0.jpg",
+"date": "2026-01-28",
+"duration": 132,
+"full_title": "Give Me Everything (Stripped)",
+"id": 3801558462,
+"isrc": "QMRSZ2202878",
+"rank": 596562,
+"title": "Give Me Everything"
+},
 "3803445032": null,
 "3804963362": {
 "album": "New Love (Track by Track Version)",
@@ -47445,6 +49851,19 @@
 "isrc": "USCGH2690140",
 "rank": 100000,
 "title": "Out of Control (Bonus Conservatives Track)"
+},
+"3818370711": {
+"album": "Dance with the Devil",
+"artist": "Flymeon",
+"artist_id": 15201259,
+"cover": "https://cdn-images.dzcdn.net/images/cover/acee5faf55e1207df60d7ec6e1161472/250x250-000000-80-0-0.jpg",
+"date": "2026-02-27",
+"duration": 159,
+"full_title": "Dance with the Devil",
+"id": 3818370711,
+"isrc": "DE1QW2605069",
+"rank": 525428,
+"title": "Dance with the Devil"
 },
 "3822147171": {
 "album": "Пробач",
@@ -47556,6 +49975,32 @@
 "isrc": "CBDXM2400011",
 "rank": 627423,
 "title": "Je suis de toi"
+},
+"3832510531": {
+"album": "Take Me To Church",
+"artist": "Bossa Nova Covers",
+"artist_id": 59192102,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4bf47f65d611a5dea63726f6791cc467/250x250-000000-80-0-0.jpg",
+"date": "2026-02-20",
+"duration": 284,
+"full_title": "Take Me To Church",
+"id": 3832510531,
+"isrc": "SEBGA2600165",
+"rank": 522818,
+"title": "Take Me To Church"
+},
+"3832638341": {
+"album": "GIVE ME EVERYTHING (HARDTEKK - THE DARK TRIAD)",
+"artist": "DARKTRIAD HARDTEKK",
+"artist_id": 372289021,
+"cover": "https://cdn-images.dzcdn.net/images/cover/95d95c7b081325097f79d50a7a28ea4f/250x250-000000-80-0-0.jpg",
+"date": "2026-02-10",
+"duration": 149,
+"full_title": "Give Me Everything (HARDTEKK)",
+"id": 3832638341,
+"isrc": "BAA052651149",
+"rank": 426361,
+"title": "Give Me Everything"
 },
 "383301631": null,
 "3833153": {
@@ -47823,6 +50268,19 @@
 "rank": 17588,
 "title": "Joyride"
 },
+"3854282711": {
+"album": "Bridgerton Season Four (Covers from the Netflix Series)",
+"artist": "Strings From Paris",
+"artist_id": 200496637,
+"cover": "https://cdn-images.dzcdn.net/images/cover/20d16e6df2d82bef97f9dc1b1540e369/250x250-000000-80-0-0.jpg",
+"date": "2026-02-26",
+"duration": 202,
+"full_title": "DJ Got US Fallin’ In Love",
+"id": 3854282711,
+"isrc": "CBDVX2500001",
+"rank": 478126,
+"title": "DJ Got US Fallin’ In Love"
+},
 "3854282741": {
 "album": "Bridgerton Season Four (Covers from the Netflix Series)",
 "artist": "Vitamin String Quartet",
@@ -47848,6 +50306,19 @@
 "isrc": "USUG12600306",
 "rank": 465244,
 "title": "Fields Of Gold (arr. String Quartet)"
+},
+"3855357801": {
+"album": "After The Buzzer",
+"artist": "Mickey Moore",
+"artist_id": 481239,
+"cover": "https://cdn-images.dzcdn.net/images/cover/10a75c12af943bd8d22f93e8e722d882/250x250-000000-80-0-0.jpg",
+"date": "2026-02-22",
+"duration": 1943,
+"full_title": "Sunflower (Bonus Track)",
+"id": 3855357801,
+"isrc": "QZK6F2670979",
+"rank": 100000,
+"title": "Sunflower (Bonus Track)"
 },
 "3855982771": {
 "album": "Relaxing Bossa Lounge 4",
@@ -47902,6 +50373,19 @@
 "isrc": "UKWLG2600033",
 "rank": 952516,
 "title": "Save Me Tonight"
+},
+"3864355421": {
+"album": "The One That Got Away (Hardstyle)",
+"artist": "prodArvee",
+"artist_id": 275876381,
+"cover": "https://cdn-images.dzcdn.net/images/cover/33a16e077e047d4e0fee044ecb597c7e/250x250-000000-80-0-0.jpg",
+"date": "2026-02-27",
+"duration": 95,
+"full_title": "The One That Got Away (Hardstyle)",
+"id": 3864355421,
+"isrc": "CZA232600301",
+"rank": 426257,
+"title": "The One That Got Away"
 },
 "3864408281": {
 "album": "Before The Fall (Preapocalyptic Soundtrack)",
@@ -48068,6 +50552,19 @@
 "isrc": "DEH842500107",
 "rank": 97730,
 "title": "Boulevard of Broken Dreams"
+},
+"3886788101": {
+"album": "This Is What You Came For (Hoodtrap / Mylancore)",
+"artist": "KRYD",
+"artist_id": 137890562,
+"cover": "https://cdn-images.dzcdn.net/images/cover/935bd1b1a9a58c712e6a7dbd97c1bc06/250x250-000000-80-0-0.jpg",
+"date": "2026-02-27",
+"duration": 95,
+"full_title": "This Is What You Came For (Hoodtrap / Mylancore)",
+"id": 3886788101,
+"isrc": "QZVEM2642543",
+"rank": 341933,
+"title": "This Is What You Came For (Hoodtrap / Mylancore)"
 },
 "389059101": {
 "album": "00s Mixtape",
@@ -48242,6 +50739,19 @@
 "isrc": "QT47L2600022",
 "rank": 587128,
 "title": "Favour"
+},
+"3906997031": {
+"album": "Drag Me Down",
+"artist": "Jared Benjamin",
+"artist_id": 5200416,
+"cover": "https://cdn-images.dzcdn.net/images/cover/274ead25a00d6d09940096a6bbd63e43/250x250-000000-80-0-0.jpg",
+"date": "2026-04-10",
+"duration": 134,
+"full_title": "Drag Me Down",
+"id": 3906997031,
+"isrc": "QM6MZ2663449",
+"rank": 448220,
+"title": "Drag Me Down"
 },
 "39077271": {
 "album": "Kentalope Island",
@@ -48456,6 +50966,45 @@
 "rank": 990265,
 "title": "Mr. Know It All"
 },
+"393290492": {
+"album": "Create Your Stem Files Vol 4 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To The Chainsmokers-Avi",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/337ba23b179fb894dc6c76f0e3ba8bd8/250x250-000000-80-0-0.jpg",
+"date": "2017-07-16",
+"duration": 238,
+"full_title": "Want To Want Me (Special Extended Dance Drum Track)",
+"id": 393290492,
+"isrc": "ITQ791710295",
+"rank": 0,
+"title": "Want To Want Me (Special Extended Dance Drum Track)"
+},
+"393290502": {
+"album": "Create Your Stem Files Vol 4 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To The Chainsmokers-Avi",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/337ba23b179fb894dc6c76f0e3ba8bd8/250x250-000000-80-0-0.jpg",
+"date": "2017-07-16",
+"duration": 238,
+"full_title": "Want To Want Me (Special Extended Dance Bass Track)",
+"id": 393290502,
+"isrc": "ITQ791710296",
+"rank": 0,
+"title": "Want To Want Me (Special Extended Dance Bass Track)"
+},
+"393290512": {
+"album": "Create Your Stem Files Vol 4 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To The Chainsmokers-Avi",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/337ba23b179fb894dc6c76f0e3ba8bd8/250x250-000000-80-0-0.jpg",
+"date": "2017-07-16",
+"duration": 238,
+"full_title": "Want To Want Me (Special Extended Dance Synths Track)",
+"id": 393290512,
+"isrc": "ITQ791710297",
+"rank": 0,
+"title": "Want To Want Me (Special Extended Dance Synths Track)"
+},
 "393290752": {
 "album": "Create Your Stem Files Vol 4 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To The Chainsmokers-Avi",
 "artist": "Express Groove",
@@ -48512,6 +51061,19 @@
 "title": "Колишня"
 },
 "393544332": null,
+"3937770821": {
+"album": "BRUME",
+"artist": "MKIC",
+"artist_id": 372423281,
+"cover": "https://cdn-images.dzcdn.net/images/cover/705ed7650c3038fe56f172a7cea5da49/250x250-000000-80-0-0.jpg",
+"date": "2026-04-01",
+"duration": 186,
+"full_title": "ENEMY (bonus track)",
+"id": 3937770821,
+"isrc": "QZTB72625871",
+"rank": 100000,
+"title": "ENEMY (bonus track)"
+},
 "3945788321": {
 "album": "Відлік",
 "artist": "YARMAK",
@@ -48828,6 +51390,45 @@
 "rank": 18790,
 "title": "Love On The Brain (Special Extended All Sound Track)"
 },
+"396402102": {
+"album": "Create Your Stem Files Collection Vol 6 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To Shakira-R",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/85a7d944231271f3210516b40f36e905/250x250-000000-80-0-0.jpg",
+"date": "2017-07-30",
+"duration": 340,
+"full_title": "Sign of the Times (Special Drum Track)",
+"id": 396402102,
+"isrc": "ITQ791710440",
+"rank": 0,
+"title": "Sign of the Times (Special Drum Track)"
+},
+"396402112": {
+"album": "Create Your Stem Files Collection Vol 6 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To Shakira-R",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/85a7d944231271f3210516b40f36e905/250x250-000000-80-0-0.jpg",
+"date": "2017-07-30",
+"duration": 340,
+"full_title": "Sign of the Times (Special Bass Track)",
+"id": 396402112,
+"isrc": "ITQ791710441",
+"rank": 6977,
+"title": "Sign of the Times (Special Bass Track)"
+},
+"396402122": {
+"album": "Create Your Stem Files Collection Vol 6 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To Shakira-R",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/85a7d944231271f3210516b40f36e905/250x250-000000-80-0-0.jpg",
+"date": "2017-07-30",
+"duration": 340,
+"full_title": "Sign of the Times (Special Synths Track)",
+"id": 396402122,
+"isrc": "ITQ791710442",
+"rank": 15975,
+"title": "Sign of the Times (Special Synths Track)"
+},
 "3966005331": {
 "album": "Ми залишимось людьми",
 "artist": "alyona alyona",
@@ -48892,6 +51493,19 @@
 "isrc": "UAEO12600795",
 "rank": 171878,
 "title": "Залишила"
+},
+"39745021": {
+"album": "Don't Turn Around: The Best Of Aswad",
+"artist": "Aswad",
+"artist_id": 5353,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8d1467c5d3efe2394aec53deadabf64d/250x250-000000-80-0-0.jpg",
+"date": "2012-07-23",
+"duration": 211,
+"full_title": "Don't Turn Around",
+"id": 39745021,
+"isrc": "GBAPA8800004",
+"rank": 371993,
+"title": "Don't Turn Around"
 },
 "3978193871": null,
 "3978193901": null,
@@ -49096,6 +51710,19 @@
 "rank": 359137,
 "title": "Залишайся"
 },
+"4001482841": {
+"album": "No Lie",
+"artist": "Kita On Tha Track",
+"artist_id": 84118842,
+"cover": "https://cdn-images.dzcdn.net/images/cover/98143e5d3b54b0e61930a33886535b10/250x250-000000-80-0-0.jpg",
+"date": "2026-05-16",
+"duration": 174,
+"full_title": "No Lie",
+"id": 4001482841,
+"isrc": "QZWFX2667711",
+"rank": 100000,
+"title": "No Lie"
+},
 "4002317221": {
 "album": "Живий",
 "artist": "Бумбокс",
@@ -49108,6 +51735,32 @@
 "isrc": "FRX202445574",
 "rank": 246590,
 "title": "Фіртка"
+},
+"4002529921": {
+"album": "My Own Way",
+"artist": "Nana Guerra",
+"artist_id": 287884061,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1abcc4865c8d7534f5d11329551c17d8/250x250-000000-80-0-0.jpg",
+"date": "2026-04-08",
+"duration": 158,
+"full_title": "SAY MY NAME (Bonus Track)",
+"id": 4002529921,
+"isrc": "AUQ9D2634348",
+"rank": 100000,
+"title": "SAY MY NAME"
+},
+"4002979431": {
+"album": "Grupo Versão! Ao Vivo em São Paulo",
+"artist": "Grupo Versão!",
+"artist_id": 258186002,
+"cover": "https://cdn-images.dzcdn.net/images/cover/51446262f446982646113092b4d33f85/250x250-000000-80-0-0.jpg",
+"date": "2026-06-12",
+"duration": 211,
+"full_title": "I Want It That Way (Ao Vivo)",
+"id": 4002979431,
+"isrc": "BCPXV2600009",
+"rank": 332752,
+"title": "I Want It That Way"
 },
 "4003382561": {
 "album": "Твоя мама",
@@ -49217,6 +51870,19 @@
 "isrc": "USQX92602558",
 "rank": 990618,
 "title": "Dai Dai"
+},
+"4018683641": {
+"album": "The Ones That Got The Plays",
+"artist": "Katy Perry",
+"artist_id": 144227,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1cf4f021d2daba9df460168b7722bf05/250x250-000000-80-0-0.jpg",
+"date": "2026-05-13",
+"duration": 227,
+"full_title": "The One That Got Away",
+"id": 4018683641,
+"isrc": "USCA21001266",
+"rank": 493121,
+"title": "The One That Got Away"
 },
 "4019144511": null,
 "4019144521": null,
@@ -49379,6 +52045,19 @@
 "isrc": "USA2P2624775",
 "rank": 970576,
 "title": "des fleurs x stromae"
+},
+"403463612": {
+"album": "Natural Light",
+"artist": "Track and Field",
+"artist_id": 13250129,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c9c817c48472103dcc988e327f54bf31/250x250-000000-80-0-0.jpg",
+"date": "2017-11-10",
+"duration": 241,
+"full_title": "Stitches",
+"id": 403463612,
+"isrc": "UKJMA1700009",
+"rank": 22232,
+"title": "Stitches"
 },
 "4035605871": {
 "album": "Guitar",
@@ -49701,6 +52380,19 @@
 "title": "Літо"
 },
 "4089915601": null,
+"4090855221": {
+"album": "Dance With The Devil (Ocean Drive)",
+"artist": "L.B. One",
+"artist_id": 363724,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4144393267e9415e10e66b9d9c02f69f/250x250-000000-80-0-0.jpg",
+"date": "2026-07-03",
+"duration": 153,
+"full_title": "Dance With The Devil (Ocean Drive)",
+"id": 4090855221,
+"isrc": "GBKQU2665759",
+"rank": 397187,
+"title": "Dance With The Devil (Ocean Drive)"
+},
 "409166172": null,
 "409166202": null,
 "4091850": null,
@@ -49745,6 +52437,19 @@
 "title": "Smells Like Teen Spirit"
 },
 "410107152": null,
+"4104428211": {
+"album": "Left Outside Alone",
+"artist": "Anastacia",
+"artist_id": 718,
+"cover": "https://cdn-images.dzcdn.net/images/cover/859a0fbbb92ecc02722947c7b132f27c/250x250-000000-80-0-0.jpg",
+"date": "2026-06-26",
+"duration": 299,
+"full_title": "Left Outside Alone (Symphonic Revolution)",
+"id": 4104428211,
+"isrc": "DEH842604634",
+"rank": 341433,
+"title": "Left Outside Alone"
+},
 "4105891491": {
 "album": "SYENKE",
 "artist": "LELEK",
@@ -49774,6 +52479,19 @@
 },
 "4109366": null,
 "4109799741": null,
+"4111940471": {
+"album": "Track of cowboy",
+"artist": "Spartan's Blaze",
+"artist_id": 390494031,
+"cover": "https://cdn-images.dzcdn.net/images/cover/de016b9bde10349a52f67554e8ea842b/250x250-000000-80-0-0.jpg",
+"date": "2026-06-24",
+"duration": 219,
+"full_title": "Last resort",
+"id": 4111940471,
+"isrc": "QT6EC2601824",
+"rank": 100000,
+"title": "Last resort"
+},
 "4111964221": null,
 "4111964271": null,
 "411502692": {
@@ -49828,6 +52546,19 @@
 "rank": 415343,
 "title": "Good Riddance (Time of Your Life)"
 },
+"4119015461": {
+"album": "Witness to a Journey (Original Cast Sountrack)",
+"artist": "Casey M. Boswell",
+"artist_id": 399916771,
+"cover": "https://cdn-images.dzcdn.net/images/cover/2c3ee71302bac720f8f915c74bf3a79b/250x250-000000-80-0-0.jpg",
+"date": "2026-07-02",
+"duration": 233,
+"full_title": "Say my Name (Bonus Track)",
+"id": 4119015461,
+"isrc": "QT6EE2635490",
+"rank": 100000,
+"title": "Say my Name (Bonus Track)"
+},
 "4121258011": {
 "album": "We Belong Together (Two Sides of the Same Coin)",
 "artist": "KOTSUBO Guitar Lab",
@@ -49870,7 +52601,46 @@
 "title": "Shots"
 },
 "4123279": null,
+"4123672171": {
+"album": "I Will Always Love You (Two Sides of the Same Coin)",
+"artist": "KOTSUBO Guitar Lab",
+"artist_id": 398001391,
+"cover": "https://cdn-images.dzcdn.net/images/cover/adc3c51938c501937005a8a378432bd8/250x250-000000-80-0-0.jpg",
+"date": "2026-07-10",
+"duration": 241,
+"full_title": "I Will Always Love You (Track 1)",
+"id": 4123672171,
+"isrc": "QT6EG2647090",
+"rank": 100000,
+"title": "I Will Always Love You (Track 1)"
+},
+"4123672181": {
+"album": "I Will Always Love You (Two Sides of the Same Coin)",
+"artist": "KOTSUBO Guitar Lab",
+"artist_id": 398001391,
+"cover": "https://cdn-images.dzcdn.net/images/cover/adc3c51938c501937005a8a378432bd8/250x250-000000-80-0-0.jpg",
+"date": "2026-07-10",
+"duration": 219,
+"full_title": "I Will Always Love You (Track 2)",
+"id": 4123672181,
+"isrc": "QT6EG2647092",
+"rank": 100000,
+"title": "I Will Always Love You (Track 2)"
+},
 "4124628921": null,
+"4124807421": {
+"album": "19 VOL. 2",
+"artist": "93purple",
+"artist_id": 198468367,
+"cover": "https://cdn-images.dzcdn.net/images/cover/47d99cb962d5f2dcf3309a9d73d854ba/250x250-000000-80-0-0.jpg",
+"date": "2026-07-10",
+"duration": 185,
+"full_title": "Angels (Bonus Track)",
+"id": 4124807421,
+"isrc": "FRX282647036",
+"rank": 100000,
+"title": "Angels"
+},
 "4124945911": {
 "album": "Deu Rock (Ao Vivo)",
 "artist": "Lucas Lucco",
@@ -49925,6 +52695,19 @@
 "isrc": "NLF712603895",
 "rank": 119101,
 "title": "Open Your Eyes (ASOT 1284) [Trending Track]"
+},
+"4126590511": {
+"album": "Nihilistic Music to Dance to: Demos, Rarities and Early Tracks 1985-88",
+"artist": "scott crow, Lesson Seven",
+"artist_id": 348573361,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1adc869da61acb5da2ea5f6c90f69712/250x250-000000-80-0-0.jpg",
+"date": "2020-10-16",
+"duration": 219,
+"full_title": "Enemy (Lesson Seven Early Track 1988)",
+"id": 4126590511,
+"isrc": "GBMJG2618460",
+"rank": 100000,
+"title": "Enemy (Lesson Seven Early Track 1988)"
 },
 "4127307011": {
 "album": "Очі",
@@ -49992,6 +52775,19 @@
 "title": "На нашій вулиці"
 },
 "414340242": null,
+"4145257992": {
+"album": "Genie in a Bottle",
+"artist": "Kendall",
+"artist_id": 4565654,
+"cover": "https://cdn-images.dzcdn.net/images/cover/dcfedf33b11f7367373c69a601f3a5be/250x250-000000-80-0-0.jpg",
+"date": "2026-07-13",
+"duration": 137,
+"full_title": "Genie in a Bottle",
+"id": 4145257992,
+"isrc": "QT6672611833",
+"rank": 472901,
+"title": "Genie in a Bottle"
+},
 "4145278252": {
 "album": "Losing My Religion",
 "artist": "Defreeze",
@@ -50124,6 +52920,19 @@
 "rank": 260059,
 "title": "Горлиці"
 },
+"4157672222": {
+"album": "Psychic Lovers",
+"artist": "Dinner",
+"artist_id": 389490,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a9a5c7f458ac31ba6487c80a46045b41/250x250-000000-80-0-0.jpg",
+"date": "2016-04-01",
+"duration": 219,
+"full_title": "Say My Name (Bonus Track)",
+"id": 4157672222,
+"isrc": "QMMZN1601086",
+"rank": 25485,
+"title": "Say My Name"
+},
 "4157881192": {
 "album": "Losing My Religion (Club Edit)",
 "artist": "Oscar And The Wolf",
@@ -50136,6 +52945,19 @@
 "isrc": "BENN12600001",
 "rank": 380296,
 "title": "Losing My Religion"
+},
+"4158729222": {
+"album": "DJ GOT US FALLIN' IN LOVE (HARDTEKK)",
+"artist": "Merryattack",
+"artist_id": 198230767,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1913f8f76700a02e0b531d7d582ac844/250x250-000000-80-0-0.jpg",
+"date": "2026-07-17",
+"duration": 240,
+"full_title": "DJ GOT US FALLIN' IN LOVE (HARDTEKK)",
+"id": 4158729222,
+"isrc": "CA5KR2664665",
+"rank": 337413,
+"title": "DJ GOT US FALLIN' IN LOVE (HARDTEKK)"
 },
 "41594361": {
 "album": "One Love (Deluxe)",
@@ -50228,6 +53050,19 @@
 "rank": 100000,
 "title": "Joyride"
 },
+"4171279932": {
+"album": "Sign Of The Times",
+"artist": "Íkaro Mendes",
+"artist_id": 58866982,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4ead58ff087e3693fc67f25b74493f9e/250x250-000000-80-0-0.jpg",
+"date": "2026-07-21",
+"duration": 167,
+"full_title": "Sign Of The Times (Arrocha)",
+"id": 4171279932,
+"isrc": "BXBMP2600053",
+"rank": 655571,
+"title": "Sign Of The Times"
+},
 "4172420832": {
 "album": "Стерти Чат",
 "artist": "MAX BARSKIH",
@@ -50279,6 +53114,19 @@
 "isrc": "FRX452611637",
 "rank": 241171,
 "title": "О ней"
+},
+"4175319112": {
+"album": "I Want It That Way",
+"artist": "Coral Reef",
+"artist_id": 1249134,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8254629d86543d9ca5fc6fa9753f3a1c/250x250-000000-80-0-0.jpg",
+"date": "2026-07-31",
+"duration": 154,
+"full_title": "I Want It That Way",
+"id": 4175319112,
+"isrc": "NLYK92600753",
+"rank": 539766,
+"title": "I Want It That Way"
 },
 "4175635452": {
 "album": "Вулиці, які не перейдеш",
@@ -50556,6 +53404,19 @@
 "rank": 50059,
 "title": "Crazy (Bonus Track)"
 },
+"4229250642": {
+"album": "HOW TO SAVE A LIFE",
+"artist": "Sam Tompkins",
+"artist_id": 13173401,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a4774c11cc8494287b6a3c8c7dc19f14/250x250-000000-80-0-0.jpg",
+"date": "2026-08-21",
+"duration": 199,
+"full_title": "HOW TO SAVE A LIFE",
+"id": 4229250642,
+"isrc": "GBUM72605103",
+"rank": 684489,
+"title": "HOW TO SAVE A LIFE"
+},
 "4230955072": {
 "album": "Дівчина з села",
 "artist": "Tarasya",
@@ -50683,6 +53544,32 @@
 "rank": 721563,
 "title": "Pieces"
 },
+"4243003492": {
+"album": "The One That Got Away",
+"artist": "Everything Hurts",
+"artist_id": 396980061,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7697e24205b81b7c5d4158c85a51f099/250x250-000000-80-0-0.jpg",
+"date": "2026-08-28",
+"duration": 119,
+"full_title": "The One That Got Away",
+"id": 4243003492,
+"isrc": "CA5KR2670023",
+"rank": 372185,
+"title": "The One That Got Away"
+},
+"4243208102": {
+"album": "Volume Juan - REDUX",
+"artist": "Pene Corrida",
+"artist_id": 11213822,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a7cf48f791b26795e9009cdf29d400da/250x250-000000-80-0-0.jpg",
+"date": "2026-09-24",
+"duration": 172,
+"full_title": "Wannabe (Bonus Track)",
+"id": 4243208102,
+"isrc": "NLP7C2600009",
+"rank": 30048,
+"title": "Wannabe"
+},
 "4243223582": {
 "album": "Play to Win!",
 "artist": "808dash!",
@@ -50722,6 +53609,19 @@
 "rank": 516424,
 "title": "Christmas Song (Chestnuts Roasting)"
 },
+"4251524261": {
+"album": "I Want It That Way",
+"artist": "Janaina",
+"artist_id": 5954866,
+"cover": "https://cdn-images.dzcdn.net/images/cover/502a05d096f64c3eed6c09844433b077/250x250-000000-80-0-0.jpg",
+"date": "2026-09-11",
+"duration": 210,
+"full_title": "I Want It That Way",
+"id": 4251524261,
+"isrc": "SEBGA2600987",
+"rank": 539590,
+"title": "I Want It That Way"
+},
 "425695572": null,
 "4259129031": {
 "album": "Люди для людей",
@@ -50737,6 +53637,19 @@
 "title": "Люди для людей"
 },
 "4259537121": null,
+"4260530081": {
+"album": "Fire,Water, & Baking Soda",
+"artist": "Iggyman",
+"artist_id": 156220802,
+"cover": "https://cdn-images.dzcdn.net/images/cover/0d279c5e312f7688ed6acc18192ae281/250x250-000000-80-0-0.jpg",
+"date": "2026-09-02",
+"duration": 240,
+"full_title": "Say my name (bonus track)",
+"id": 4260530081,
+"isrc": "QT6HZ2619266",
+"rank": 100000,
+"title": "Say my name (bonus track)"
+},
 "4260661851": null,
 "4262372891": {
 "album": "I'm Not 20 Anymore",
@@ -50776,6 +53689,19 @@
 "isrc": "FRX762633846",
 "rank": 64110,
 "title": "океана пена"
+},
+"4264303072": {
+"album": "ARE WE GONNA SING? (DELUXE)",
+"artist": "Sam Tompkins",
+"artist_id": 13173401,
+"cover": "https://cdn-images.dzcdn.net/images/cover/da6fad8ebc1f66ebf672763ca3b9a2f9/250x250-000000-80-0-0.jpg",
+"date": "2026-09-07",
+"duration": 199,
+"full_title": "HOW TO SAVE A LIFE",
+"id": 4264303072,
+"isrc": "GBUM72605103",
+"rank": 294612,
+"title": "HOW TO SAVE A LIFE"
 },
 "4264585822": null,
 "4264641442": null,
@@ -50983,6 +53909,19 @@
 "rank": 215128,
 "title": "Анна"
 },
+"429125282": {
+"album": "Hip Hop 2000",
+"artist": "Shaggy",
+"artist_id": 461,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b448b3ea65a447ea14a7bc0e6a0c6162/250x250-000000-80-0-0.jpg",
+"date": "2017-11-10",
+"duration": 227,
+"full_title": "It Wasn't Me",
+"id": 429125282,
+"isrc": "USMC10000393",
+"rank": 351251,
+"title": "It Wasn't Me"
+},
 "4292125022": {
 "album": "Beauty And A Beat",
 "artist": "Our Last Night",
@@ -51022,6 +53961,19 @@
 "isrc": "QT9XP2644591",
 "rank": 100000,
 "title": "THANK YOU (BONUS TRACK)"
+},
+"4298394422": {
+"album": "Rolling in the Deep",
+"artist": "Garnic",
+"artist_id": 286159501,
+"cover": "https://cdn-images.dzcdn.net/images/cover/dccebb34b40737373a40560822dd566e/250x250-000000-80-0-0.jpg",
+"date": "2026-09-25",
+"duration": 128,
+"full_title": "Rolling in the Deep",
+"id": 4298394422,
+"isrc": "QT8CG2634425",
+"rank": 330954,
+"title": "Rolling in the Deep"
 },
 "429929542": {
 "album": "On Love: A Holiday Album",
@@ -51064,6 +54016,19 @@
 "title": "Колосок"
 },
 "4302194": null,
+"4302312962": {
+"album": "DJ Got Us Fallin' In Love",
+"artist": "Krachmatt",
+"artist_id": 417897642,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7fc12f86b46eb1a00225f96bd50b5f44/250x250-000000-80-0-0.jpg",
+"date": "2026-09-25",
+"duration": 191,
+"full_title": "DJ Got Us Fallin' In Love",
+"id": 4302312962,
+"isrc": "CA5KR2674917",
+"rank": 351558,
+"title": "DJ Got Us Fallin' In Love"
+},
 "4302331542": {
 "album": "BETTER OVER TIME",
 "artist": "BigXthaPlug",
@@ -51244,6 +54209,45 @@
 "4311601": null,
 "4311602": null,
 "4311603": null,
+"431389452": {
+"album": "Create Your Stem Files Collection Vol 8 (Special Instrumental Versions And tracks with separate sounds Tribute To One Direction-Dua Lipa-U2-",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ed0773b89eafefa52528c388c61a6663/250x250-000000-80-0-0.jpg",
+"date": "2017-10-01",
+"duration": 276,
+"full_title": "The Hills (Special Extended Drum Track)",
+"id": 431389452,
+"isrc": "ITQ791710850",
+"rank": 27052,
+"title": "The Hills"
+},
+"431389462": {
+"album": "Create Your Stem Files Collection Vol 8 (Special Instrumental Versions And tracks with separate sounds Tribute To One Direction-Dua Lipa-U2-",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ed0773b89eafefa52528c388c61a6663/250x250-000000-80-0-0.jpg",
+"date": "2017-10-01",
+"duration": 276,
+"full_title": "The Hills (Special Extended Bass Track)",
+"id": 431389462,
+"isrc": "ITQ791710851",
+"rank": 21611,
+"title": "The Hills"
+},
+"431389472": {
+"album": "Create Your Stem Files Collection Vol 8 (Special Instrumental Versions And tracks with separate sounds Tribute To One Direction-Dua Lipa-U2-",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ed0773b89eafefa52528c388c61a6663/250x250-000000-80-0-0.jpg",
+"date": "2017-10-01",
+"duration": 276,
+"full_title": "The Hills (Special Extended Synths Track)",
+"id": 431389472,
+"isrc": "ITQ791710852",
+"rank": 22032,
+"title": "The Hills"
+},
 "4314292712": {
 "album": "Voices",
 "artist": "2de",
@@ -51359,6 +54363,19 @@
 "rank": 100000,
 "title": "3AM (feat. RAELLE) (Bonus Track)"
 },
+"4318511782": {
+"album": "Junky Musik Brothers",
+"artist": "YungTM JMB",
+"artist_id": 290872021,
+"cover": "https://cdn-images.dzcdn.net/images/cover/2fb14b8dc2e630eac674540147738a78/250x250-000000-80-0-0.jpg",
+"date": "2026-10-12",
+"duration": 139,
+"full_title": "Thinking Out Loud (Bonus Track)",
+"id": 4318511782,
+"isrc": "QZNMY2681548",
+"rank": 100000,
+"title": "Thinking Out Loud (Bonus Track)"
+},
 "431884512": {
 "album": "Ditch",
 "artist": "Yuko",
@@ -51371,6 +54388,32 @@
 "isrc": "UAKK11700121",
 "rank": 168198,
 "title": "Hreblia"
+},
+"4319272112": {
+"album": "Empty Canvas",
+"artist": "Roughdrigo",
+"artist_id": 419335152,
+"cover": "https://cdn-images.dzcdn.net/images/cover/14f277cc0a0937c648002c2f001bc797/250x250-000000-80-0-0.jpg",
+"date": "2026-09-30",
+"duration": 113,
+"full_title": "Complicated (Bonus Track)",
+"id": 4319272112,
+"isrc": "QTA2U2675965",
+"rank": 100000,
+"title": "Complicated (Bonus Track)"
+},
+"4320240232": {
+"album": "2151",
+"artist": "Bucc Skanless",
+"artist_id": 206587747,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ca7e73e66956e7d6a1690333582fca02/250x250-000000-80-0-0.jpg",
+"date": "2026-10-02",
+"duration": 140,
+"full_title": "Dance With The Devil (Bonus Track)",
+"id": 4320240232,
+"isrc": "QZNMY2683451",
+"rank": 100000,
+"title": "Dance With The Devil (Bonus Track)"
 },
 "4324726312": {
 "album": "Sing Along Collection - Best of Pop, Vol. 1",
@@ -51465,6 +54508,19 @@
 "title": "Best Hits"
 },
 "4335528222": null,
+"4336288452": {
+"album": "Say My Name (Bonus Track)",
+"artist": "J-son Aftamath",
+"artist_id": 95049602,
+"cover": "https://cdn-images.dzcdn.net/images/cover/2274268aa72e32a36b795967237f668d/250x250-000000-80-0-0.jpg",
+"date": "2026-09-17",
+"duration": 129,
+"full_title": "Say My Name (Bonus Track)",
+"id": 4336288452,
+"isrc": "GX4R52102662",
+"rank": 100000,
+"title": "Say My Name"
+},
 "4337056292": {
 "album": "Терпи",
 "artist": "SKOFKA",
@@ -51516,6 +54572,19 @@
 "isrc": "UAEO12601200",
 "rank": 152927,
 "title": "Холодний дощ"
+},
+"4338945782": {
+"album": "Sing Along Sessions - Best of Rock, Vol. 1",
+"artist": "Clara Oaks",
+"artist_id": 4512965,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d7c92bc633574872502ee609f3ae5ee0/250x250-000000-80-0-0.jpg",
+"date": "2026-09-03",
+"duration": 208,
+"full_title": "Last Resort (Performance Track)",
+"id": 4338945782,
+"isrc": "GXJQL2627477",
+"rank": 100000,
+"title": "Last Resort"
 },
 "4343841062": null,
 "4343951052": {
@@ -51919,6 +54988,32 @@
 "rank": 23508,
 "title": "Échale"
 },
+"4377213071": {
+"album": "Lexi and Toya Music",
+"artist": "Kita On Tha Track",
+"artist_id": 84118842,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a64b8511355303cb51b8b58f9a45e783/250x250-000000-80-0-0.jpg",
+"date": "2026-11-06",
+"duration": 174,
+"full_title": "No Lie",
+"id": 4377213071,
+"isrc": "QZWFX2667711",
+"rank": 100000,
+"title": "No Lie"
+},
+"4379509541": {
+"album": "Sing Along Collection - Best of Alternative Rock, Vol. 1",
+"artist": "Clara Oaks",
+"artist_id": 4512965,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f77c4e8607ffd9de1380bf5fca4dc33f/250x250-000000-80-0-0.jpg",
+"date": "2026-09-22",
+"duration": 226,
+"full_title": "Mr. Brightside (Performance Track)",
+"id": 4379509541,
+"isrc": "GZJQK2609281",
+"rank": 100000,
+"title": "Mr. Brightside"
+},
 "4379509611": {
 "album": "Sing Along Collection - Best of Alternative Rock, Vol. 1",
 "artist": "Clara Oaks",
@@ -52112,6 +55207,19 @@
 "4404379581": null,
 "4404379611": null,
 "4404379621": null,
+"4405031071": {
+"album": "Hotel Room Service",
+"artist": "Jaax",
+"artist_id": 80925062,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6f0750360c78e4429ace575bc6d44c29/250x250-000000-80-0-0.jpg",
+"date": "2026-11-13",
+"duration": 182,
+"full_title": "Hotel Room Service",
+"id": 4405031071,
+"isrc": "NL9KQ2691657",
+"rank": 400483,
+"title": "Hotel Room Service"
+},
 "4405963531": {
 "album": "Under The Bridge",
 "artist": "Buck Meek",
@@ -52442,6 +55550,19 @@
 "isrc": "QT8CR2665898",
 "rank": 342001,
 "title": "Somebody Told Me"
+},
+"4421947061": {
+"album": "Waiting For Love",
+"artist": "Costa",
+"artist_id": 54855492,
+"cover": "https://cdn-images.dzcdn.net/images/cover/76ff8875b642749c3b296fa0533eaf47/250x250-000000-80-0-0.jpg",
+"date": "2026-12-11",
+"duration": 226,
+"full_title": "Waiting For Love",
+"id": 4421947061,
+"isrc": "NLC732601072",
+"rank": 122058,
+"title": "Waiting For Love"
 },
 "4422162131": null,
 "4422162161": null,
@@ -52894,6 +56015,32 @@
 "rank": 392699,
 "title": "Я її дуже"
 },
+"4474133102": {
+"album": "VELVET MIXTAPE",
+"artist": "VV 2ukso",
+"artist_id": 411015662,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b2ba5252ad8789a6efcef387e73ce377/250x250-000000-80-0-0.jpg",
+"date": "2026-12-12",
+"duration": 135,
+"full_title": "ENEMY (bonus track) (feat. VV Trev)",
+"id": 4474133102,
+"isrc": "QTAJJ2605546",
+"rank": 100000,
+"title": "ENEMY (bonus track) (feat. VV Trev)"
+},
+"4477528802": {
+"album": "Otro Vato Atrapado En El Pasado",
+"artist": "T ant",
+"artist_id": 295350911,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e906b2e5c8de1676bbaa5dbdafd19de1/250x250-000000-80-0-0.jpg",
+"date": "2026-12-19",
+"duration": 155,
+"full_title": "Happy? (Bonus Track)",
+"id": 4477528802,
+"isrc": "QTAJK2630253",
+"rank": 100000,
+"title": "Happy? (Bonus Track)"
+},
 "447783222": null,
 "4481880312": {
 "album": "Toxicity",
@@ -53249,6 +56396,19 @@
 "title": "We Belong Together"
 },
 "473784012": null,
+"4739529": {
+"album": "Just Dance 2009 - Top 40 Club House & Electro Tracks",
+"artist": "YANA",
+"artist_id": 134295,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f77b5a64984f6eb807664daf7b427993/250x250-000000-80-0-0.jpg",
+"date": "2009-11-23",
+"duration": 204,
+"full_title": "Don't Turn Around (Electrify)",
+"id": 4739529,
+"isrc": "DEAF75109769",
+"rank": 3333,
+"title": "Don't Turn Around"
+},
 "476199512": {
 "album": "Піраміда",
 "artist": "Друга Ріка",
@@ -53381,6 +56541,32 @@
 "rank": 6958,
 "title": "You're Beautiful (Accompaniment Track)"
 },
+"479573562": {
+"album": "Cover Sessions, Vol. 3",
+"artist": "Boyce Avenue",
+"artist_id": 372617,
+"cover": "https://cdn-images.dzcdn.net/images/cover/dbc0055f569d36f813f37e8d55583c0a/250x250-000000-80-0-0.jpg",
+"date": "2018-05-06",
+"duration": 278,
+"full_title": "Thinking out Loud",
+"id": 479573562,
+"isrc": "USM951500002",
+"rank": 395403,
+"title": "Thinking out Loud"
+},
+"482348542": {
+"album": "Lovefool",
+"artist": "Tiago Fragateiro",
+"artist_id": 887858,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f63950c02485108b5c192ec49e5e2741/250x250-000000-80-0-0.jpg",
+"date": "2011-07-15",
+"duration": 490,
+"full_title": "Lovefool",
+"id": 482348542,
+"isrc": "DEZ651105466",
+"rank": 32373,
+"title": "Lovefool"
+},
 "482986842": {
 "album": "Invasion of Privacy",
 "artist": "Cardi B",
@@ -53409,6 +56595,45 @@
 },
 "483557692": null,
 "484274992": null,
+"486841952": {
+"album": "Create Your Stem Files Collection Vol 10 (Special Instrumental Versions And tracks with separate sounds Tribute To Imagine Dragons-Jonas Blue",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3c746f09efa75a50a5b11f8e79d85f05/250x250-000000-80-0-0.jpg",
+"date": "2018-03-18",
+"duration": 290,
+"full_title": "Photograph (Special Extended Drum Track)",
+"id": 486841952,
+"isrc": "ITQ791810495",
+"rank": 26131,
+"title": "Photograph (Special Extended Drum Track)"
+},
+"486841962": {
+"album": "Create Your Stem Files Collection Vol 10 (Special Instrumental Versions And tracks with separate sounds Tribute To Imagine Dragons-Jonas Blue",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3c746f09efa75a50a5b11f8e79d85f05/250x250-000000-80-0-0.jpg",
+"date": "2018-03-18",
+"duration": 290,
+"full_title": "Photograph (Special Extended Guitars Track)",
+"id": 486841962,
+"isrc": "ITQ791810496",
+"rank": 1758,
+"title": "Photograph (Special Extended Guitars Track)"
+},
+"486841972": {
+"album": "Create Your Stem Files Collection Vol 10 (Special Instrumental Versions And tracks with separate sounds Tribute To Imagine Dragons-Jonas Blue",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3c746f09efa75a50a5b11f8e79d85f05/250x250-000000-80-0-0.jpg",
+"date": "2018-03-18",
+"duration": 290,
+"full_title": "Photograph (Special Extended Synths Track)",
+"id": 486841972,
+"isrc": "ITQ791810497",
+"rank": 83333,
+"title": "Photograph (Special Extended Synths Track)"
+},
 "486842752": {
 "album": "Create Your Stem Files Collection Vol 10 (Special Instrumental Versions And tracks with separate sounds Tribute To Imagine Dragons-Jonas Blue",
 "artist": "Express Groove",
@@ -53598,6 +56823,19 @@
 "title": "Locked Up (Bonus Track)"
 },
 "496428212": null,
+"4969109": {
+"album": "Hey Daddy (Daddy's Home) (feat. Plies)",
+"artist": "USHER",
+"artist_id": 17,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4d0cfc3045de1a02a82eac380b143534/250x250-000000-80-0-0.jpg",
+"date": "2009-12-08",
+"duration": 256,
+"full_title": "Hey Daddy (Daddy's Home) (feat. Plies)",
+"id": 4969109,
+"isrc": "USLF20900087",
+"rank": 636090,
+"title": "Hey Daddy (Daddy's Home) (feat. Plies)"
+},
 "497415082": {
 "album": "Solo (feat. Demi Lovato)",
 "artist": "Clean Bandit",
@@ -53637,6 +56875,19 @@
 "isrc": "ARF411800237",
 "rank": 324203,
 "title": "Learn to Fly"
+},
+"499344682": {
+"album": "Dragostea Din Tei",
+"artist": "Haiducii",
+"artist_id": 16253,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1e8fa812f70083ccd2398cccdafc4423/250x250-000000-80-0-0.jpg",
+"date": "2003-03-21",
+"duration": 213,
+"full_title": "Dragostea Din Tei",
+"id": 499344682,
+"isrc": "ITB780300226",
+"rank": 339723,
+"title": "Dragostea Din Tei"
 },
 "500145562": {
 "album": "Asquith Sessions No.1",
@@ -53888,6 +57139,45 @@
 "rank": 3714,
 "title": "Shallow"
 },
+"527480161": {
+"album": "Create Your Stem Files Collection, Vol. 11 (Special Instrumental Versions And tracks with separate sounds Tribute To David Guetta-Ariana Grande",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/36834c188ecd486fe5803abfd428bfca/250x250-000000-80-0-0.jpg",
+"date": "2018-06-17",
+"duration": 230,
+"full_title": "Heathens (Special Extended Drum Track)",
+"id": 527480161,
+"isrc": "ITQ791810440",
+"rank": 3417,
+"title": "Heathens"
+},
+"527480181": {
+"album": "Create Your Stem Files Collection, Vol. 11 (Special Instrumental Versions And tracks with separate sounds Tribute To David Guetta-Ariana Grande",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/36834c188ecd486fe5803abfd428bfca/250x250-000000-80-0-0.jpg",
+"date": "2018-06-17",
+"duration": 230,
+"full_title": "Heathens (Special Extended Synths Track)",
+"id": 527480181,
+"isrc": "ITQ791810442",
+"rank": 83333,
+"title": "Heathens"
+},
+"527480191": {
+"album": "Create Your Stem Files Collection, Vol. 11 (Special Instrumental Versions And tracks with separate sounds Tribute To David Guetta-Ariana Grande",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/36834c188ecd486fe5803abfd428bfca/250x250-000000-80-0-0.jpg",
+"date": "2018-06-17",
+"duration": 230,
+"full_title": "Heathens (Special Extended All Sounds Track)",
+"id": 527480191,
+"isrc": "ITQ791810443",
+"rank": 83333,
+"title": "Heathens"
+},
 "528330411": null,
 "528330431": null,
 "529900431": null,
@@ -54063,6 +57353,19 @@
 "title": "Home"
 },
 "534854": null,
+"535006212": {
+"album": "Speak Your Mind (Deluxe)",
+"artist": "Clean Bandit",
+"artist_id": 1000956,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c77d6e7bf0f2fab4e0fd325e1f67c12d/250x250-000000-80-0-0.jpg",
+"date": "2018-04-27",
+"duration": 251,
+"full_title": "Rockabye (feat. Sean Paul & Anne-Marie)",
+"id": 535006212,
+"isrc": "GBAHS1600363",
+"rank": 453527,
+"title": "Rockabye (feat. Sean Paul & Anne-Marie)"
+},
 "535483002": {
 "album": "The Legend of Micah",
 "artist": "Micah John",
@@ -54222,6 +57525,19 @@
 "isrc": "UALA10900757",
 "rank": 75098,
 "title": "\"Карпати\" програли в футбол"
+},
+"539690442": {
+"album": "The Ghost Parade",
+"artist": "Hemlock Smith",
+"artist_id": 56434,
+"cover": "https://cdn-images.dzcdn.net/images/cover/bf9682489828b5768d8eef04541c85f7/250x250-000000-80-0-0.jpg",
+"date": "2018-09-14",
+"duration": 189,
+"full_title": "Heathens (Bonus Track)",
+"id": 539690442,
+"isrc": "CH3771800022",
+"rank": 188,
+"title": "Heathens (Bonus Track)"
 },
 "539889032": {
 "album": "LOMALA",
@@ -54843,6 +58159,19 @@
 "rank": 530587,
 "title": "Blue (Da Ba Dee)"
 },
+"567771": {
+"album": "Jolene (Expanded Edition)",
+"artist": "Dolly Parton",
+"artist_id": 8741,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d47fc7a27a0d40cc2a8c119ed2bc53b7/250x250-000000-80-0-0.jpg",
+"date": "1974-02-04",
+"duration": 174,
+"full_title": "I Will Always Love You",
+"id": 567771,
+"isrc": "USRN17300007",
+"rank": 693247,
+"title": "I Will Always Love You"
+},
 "568166752": null,
 "568846222": null,
 "569580452": {
@@ -55147,6 +58476,19 @@
 "title": "It's My Life"
 },
 "577487362": null,
+"577813412": {
+"album": "Once Upon a Time in 2007",
+"artist": "Flo Rida",
+"artist_id": 64333,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1e74e38d97734d23cccc05804aa65aaa/250x250-000000-80-0-0.jpg",
+"date": "2015-02-20",
+"duration": 229,
+"full_title": "Low",
+"id": 577813412,
+"isrc": "FR0Z50036085",
+"rank": 472478,
+"title": "Low"
+},
 "578072442": {
 "album": "Greatest Hits",
 "artist": "Train",
@@ -55379,6 +58721,19 @@
 "rank": 445478,
 "title": "Symphony (feat. Zara Larsson)"
 },
+"595082282": {
+"album": "What Is Love? (Deluxe Edition)",
+"artist": "Clean Bandit",
+"artist_id": 1000956,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7fd111acb4fe3fb2ebfd8e92e01f19c6/250x250-000000-80-0-0.jpg",
+"date": "2018-11-30",
+"duration": 251,
+"full_title": "Rockabye (feat. Sean Paul & Anne-Marie)",
+"id": 595082282,
+"isrc": "GBAHS1600363",
+"rank": 425392,
+"title": "Rockabye (feat. Sean Paul & Anne-Marie)"
+},
 "595112082": null,
 "595112162": null,
 "595519442": {
@@ -55517,6 +58872,19 @@
 "title": "Blank Space"
 },
 "602092432": null,
+"60229871": {
+"album": "Audition Songs - New Chart Hits",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/953e2dcc417db072f5e31ef38cfdf852/250x250-000000-80-0-0.jpg",
+"date": "2014-01-30",
+"duration": 237,
+"full_title": "Disturbia",
+"id": 60229871,
+"isrc": "NLG620502391",
+"rank": 7,
+"title": "Disturbia"
+},
 "60230031": {
 "album": "Audition Songs for Professional Singers",
 "artist": "The Backing Tracks ",
@@ -55734,6 +59102,19 @@
 "rank": 510329,
 "title": "Where Is the Love (feat. Glenn Lewis & Amel Larrieux) (feat. Glenn Lewis & Amel Larrieux)"
 },
+"608905082": {
+"album": "The First Tree (Original Soundtrack from the Video Game)",
+"artist": "Josh Kramer",
+"artist_id": 105651,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c28dcca7191e29e08579e597fa14fba3/250x250-000000-80-0-0.jpg",
+"date": "2018-12-21",
+"duration": 283,
+"full_title": "Starlight (Bonus Track)",
+"id": 608905082,
+"isrc": "TCAEA1819720",
+"rank": 103459,
+"title": "Starlight (Bonus Track)"
+},
 "609240": null,
 "609244": {
 "album": "Dangerously In Love",
@@ -55859,8 +59240,34 @@
 "rank": 17863,
 "title": "You Oughta Know"
 },
+"61293247": {
+"album": "Audition Songs for Female Singers 7: Hits of the 90s",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9964e3db23d615d69b6441f968970914/250x250-000000-80-0-0.jpg",
+"date": "2014-01-30",
+"duration": 204,
+"full_title": "Lovefool",
+"id": 61293247,
+"isrc": "NLG620502366",
+"rank": 1460,
+"title": "Lovefool"
+},
 "613138092": null,
 "613831892": null,
+"61394562": {
+"album": "00s Chart Hits - Professional Backing Tracks, Vol.1 (Hits of the Decade)",
+"artist": "You Entertain",
+"artist_id": 4047156,
+"cover": "https://cdn-images.dzcdn.net/images/cover/70592aa7d7817d2f7a1932ff19e1f086/250x250-000000-80-0-0.jpg",
+"date": "2012-01-01",
+"duration": 236,
+"full_title": "Crazy in Love (Professional Backing Track) (In the Style of Beyoncé Feat. Jay-Z)",
+"id": 61394562,
+"isrc": "FR6V81372642",
+"rank": 7407,
+"title": "Crazy in Love (Professional Backing Track)"
+},
 "61394564": {
 "album": "00s Chart Hits - Professional Backing Tracks, Vol.1 (Hits of the Decade)",
 "artist": "You Entertain",
@@ -55873,6 +59280,19 @@
 "isrc": "FR6V81372644",
 "rank": 15987,
 "title": "Where Is the Love? (Professional Backing Track)"
+},
+"61414774": {
+"album": "Play guitar with Paul Weller",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/45510ac83a2d0aaf00a58aae02f12bc4/250x250-000000-80-0-0.jpg",
+"date": "2014-01-30",
+"duration": 253,
+"full_title": "Sunflower (backing track only without guitar)",
+"id": 61414774,
+"isrc": "NLG620501546",
+"rank": 21076,
+"title": "Sunflower"
 },
 "61419156": {
 "album": "Gigi D'Agostino - L'Amour Toujours (MP3 Album)",
@@ -55929,6 +59349,19 @@
 "rank": 33236,
 "title": "This Fire"
 },
+"61520909": {
+"album": "Play Guitar With Foo Fighters",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/163a9cfa23a109dc3047216c1b9e5461/250x250-000000-80-0-0.jpg",
+"date": "2014-02-14",
+"duration": 262,
+"full_title": "Best of You (backing track only without guitar)",
+"id": 61520909,
+"isrc": "NLG620501761",
+"rank": 17958,
+"title": "Best of You"
+},
 "61520911": {
 "album": "Play Guitar With Foo Fighters",
 "artist": "The Backing Tracks ",
@@ -55954,6 +59387,19 @@
 "isrc": "NLG620501491",
 "rank": 0,
 "title": "Everyday I Love You Less and Less"
+},
+"6160021": {
+"album": "Reggae Gold 2003",
+"artist": "Shaggy",
+"artist_id": 461,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d27338acea72e252ebc07efceca55656/250x250-000000-80-0-0.jpg",
+"date": "2003-06-17",
+"duration": 200,
+"full_title": "Hey Sexy Lady (feat. Brian & Tony Gold)",
+"id": 6160021,
+"isrc": "USVPR0309096",
+"rank": 332909,
+"title": "Hey Sexy Lady (feat. Brian & Tony Gold)"
 },
 "61631980": {
 "album": "Play Guitar with Alanis Morissette",
@@ -56155,6 +59601,19 @@
 "62126193": null,
 "62126198": null,
 "621418512": null,
+"62224837": {
+"album": "The Piano Guys",
+"artist": "The Piano Guys",
+"artist_id": 1616371,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d1bebc47a6cc832c20961fa18f84760e/250x250-000000-80-0-0.jpg",
+"date": "2013-01-18",
+"duration": 231,
+"full_title": "Rolling in the Deep",
+"id": 62224837,
+"isrc": "USQX91201533",
+"rank": 347858,
+"title": "Rolling in the Deep"
+},
 "62224838": {
 "album": "The Piano Guys",
 "artist": "The Piano Guys",
@@ -56236,6 +59695,19 @@
 "62417658": null,
 "62417689": null,
 "62417695": null,
+"624566402": {
+"album": "Dance With the Devil (Bonus Track)",
+"artist": "Mojo Griggs",
+"artist_id": 101495682,
+"cover": "https://cdn-images.dzcdn.net/images/cover/716adf47c280708efa5a2d50c29cab58/250x250-000000-80-0-0.jpg",
+"date": "2019-02-28",
+"duration": 255,
+"full_title": "Dance With the Devil (Bonus Track)",
+"id": 624566402,
+"isrc": "QZDA51910572",
+"rank": 26659,
+"title": "Dance With the Devil (Bonus Track)"
+},
 "625530": null,
 "626868902": {
 "album": "Холодно (З к/ф \"Крути 1918\")",
@@ -56359,6 +59831,19 @@
 },
 "62724017": null,
 "62724019": null,
+"62738614": {
+"album": "Mellon Collie And The Infinite Sadness (Remastered)",
+"artist": "The Smashing Pumpkins",
+"artist_id": 193331,
+"cover": "https://cdn-images.dzcdn.net/images/cover/eebc22076a527fa2ae9159a9b1b95649/250x250-000000-80-0-0.jpg",
+"date": "2012-11-30",
+"duration": 258,
+"full_title": "Bullet With Butterfly Wings (Remastered 2012)",
+"id": 62738614,
+"isrc": "USVI21200897",
+"rank": 553389,
+"title": "Bullet With Butterfly Wings"
+},
 "62791734": {
 "album": "Mellon Collie And The Infinite Sadness (Deluxe Edition)",
 "artist": "The Smashing Pumpkins",
@@ -56615,6 +60100,32 @@
 "title": "You're My Heart, You're My Soul"
 },
 "633351172": null,
+"63360905": {
+"album": "Play Guitar With Pop Anthems",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e568a8d0c183828334440aba357b262f/250x250-000000-80-0-0.jpg",
+"date": "2014-01-30",
+"duration": 204,
+"full_title": "Lovefool (backing track only without guitar)",
+"id": 63360905,
+"isrc": "NLG620501671",
+"rank": 0,
+"title": "Lovefool"
+},
+"63361026": {
+"album": "Play Guitar with Nü Metal",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/17e86de21d4aa91bcb083d9906e5ba0c/250x250-000000-80-0-0.jpg",
+"date": "2014-02-14",
+"duration": 206,
+"full_title": "Last Resort (Backing Tracks Only without Guitar)",
+"id": 63361026,
+"isrc": "NLG620501747",
+"rank": 21529,
+"title": "Last Resort"
+},
 "63361027": {
 "album": "Play Guitar with Nü Metal",
 "artist": "The Backing Tracks ",
@@ -56641,6 +60152,19 @@
 "rank": 26837,
 "title": "Between Angels and Insects"
 },
+"63361053": {
+"album": "Play Guitar with Linkin Park, Limp Bizkit, System of a Down, P.O.D., Papa Roach and Marilyn Manson",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f5db30a02d53906e072b838effcae825/250x250-000000-80-0-0.jpg",
+"date": "2014-01-27",
+"duration": 222,
+"full_title": "Chop Suey! (Backing Tracks Only without Guitar)",
+"id": 63361053,
+"isrc": "NLG620501201",
+"rank": 232,
+"title": "Chop Suey!"
+},
 "63361076": {
 "album": "Play Guitar with Blink 182, Sum 41, Alien Ant Farm, Andrew W.K., the Dandy Warhols and American Hi-Fi",
 "artist": "The Backing Tracks ",
@@ -56653,6 +60177,19 @@
 "isrc": "NLG620501133",
 "rank": 22049,
 "title": "Fat Lip"
+},
+"63400007": {
+"album": "Riddim Driven: Sexy Lady Explosion",
+"artist": "Shaggy",
+"artist_id": 461,
+"cover": "https://cdn-images.dzcdn.net/images/cover/233e58885aa7686d5fbd58023510ed04/250x250-000000-80-0-0.jpg",
+"date": "2003-04-29",
+"duration": 226,
+"full_title": "Hey Sexy Lady",
+"id": 63400007,
+"isrc": "USVPR0308936",
+"rank": 543317,
+"title": "Hey Sexy Lady"
 },
 "63401188": null,
 "634434452": {
@@ -56819,6 +60356,19 @@
 "rank": 16412,
 "title": "Breathe"
 },
+"638407": {
+"album": "Anastacia",
+"artist": "Anastacia",
+"artist_id": 718,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e550f19538f883c6663e1f1da24b7359/250x250-000000-80-0-0.jpg",
+"date": "2001-01-01",
+"duration": 257,
+"full_title": "Left Outside Alone",
+"id": 638407,
+"isrc": "USSM10400150",
+"rank": 543475,
+"title": "Left Outside Alone"
+},
 "639775942": {
 "album": "Till I Collapse",
 "artist": "NEFFEX Remixes",
@@ -56834,6 +60384,32 @@
 },
 "63985692": null,
 "6410052": null,
+"641862762": {
+"album": "Zeros & Heroes (Limited Edition)",
+"artist": "Clawfinger",
+"artist_id": 2218,
+"cover": "https://cdn-images.dzcdn.net/images/cover/95198c497ff20e05f6a58f4519ca9089/250x250-000000-80-0-0.jpg",
+"date": "2014-03-07",
+"duration": 201,
+"full_title": "Where Are You Now (Bonus Track)",
+"id": 641862762,
+"isrc": "DEC760300096",
+"rank": 88084,
+"title": "Where Are You Now"
+},
+"64212060": {
+"album": "Anthem: The String Quartet Tribute to Good Charlotte",
+"artist": "Vitamin String Quartet",
+"artist_id": 275309,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f597c7a260282c16b3cd136ef32b6419/250x250-000000-80-0-0.jpg",
+"date": "2004-05-11",
+"duration": 159,
+"full_title": "Complicated (Bonus Track)",
+"id": 64212060,
+"isrc": "USEWC0710093",
+"rank": 61057,
+"title": "Complicated"
+},
 "6435662": {
 "album": "To Be Loved: The Best Of Papa Roach (Explicit Version)",
 "artist": "Papa Roach",
@@ -57000,6 +60576,32 @@
 "rank": 168203,
 "title": "PLAKALA (R3HAB Remix)"
 },
+"64837679": {
+"album": "Learn to Play Guitar - The One That Got Away",
+"artist": "iPlay Country Hits",
+"artist_id": 4463520,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e634229970b21b51d9c310882e52d625/250x250-000000-80-0-0.jpg",
+"date": "2015-02-03",
+"duration": 200,
+"full_title": "The One That Got Away (Play Along Track)",
+"id": 64837679,
+"isrc": "US6R21202602",
+"rank": 0,
+"title": "The One That Got Away (Play Along Track)"
+},
+"64837680": {
+"album": "Learn to Play Guitar - The One That Got Away",
+"artist": "iPlay Country Hits",
+"artist_id": 4463520,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e634229970b21b51d9c310882e52d625/250x250-000000-80-0-0.jpg",
+"date": "2015-02-03",
+"duration": 198,
+"full_title": "The One That Got Away (Guitar Only Track)",
+"id": 64837680,
+"isrc": "US6R21202603",
+"rank": 25600,
+"title": "The One That Got Away (Guitar Only Track)"
+},
 "648721102": null,
 "648735302": null,
 "648737742": {
@@ -57089,6 +60691,19 @@
 "rank": 41595,
 "title": "Vesnianka"
 },
+"65126062": {
+"album": "Rock Guitar Backing Tracks (The Best of the Movie Soundtracks)",
+"artist": "Msmd",
+"artist_id": 3748301,
+"cover": "https://cdn-images.dzcdn.net/images/cover/289c2ab585aff50163773934ddaa8838/250x250-000000-80-0-0.jpg",
+"date": "2013-01-01",
+"duration": 235,
+"full_title": "I Will Always Love You (Rock Guitar Backing Track) (From the \"bodyguard\" Originally Performed By Whitney Houston)",
+"id": 65126062,
+"isrc": "ITSU11300014",
+"rank": 25602,
+"title": "I Will Always Love You (Rock Guitar Backing Track)"
+},
 "65232776": null,
 "65283981": {
 "album": "Hits from Oasis - Professional Backing Tracks",
@@ -57155,6 +60770,19 @@
 "rank": 25529,
 "title": "All That She Wants (Professional Backing Track)"
 },
+"65331078": {
+"album": "90's No.1s - Professional Backing Tracks, Vol. 1",
+"artist": "You Entertain",
+"artist_id": 4047156,
+"cover": "https://cdn-images.dzcdn.net/images/cover/652f5cc680df0608584fcc5698009cad/250x250-000000-80-0-0.jpg",
+"date": "2013-01-01",
+"duration": 239,
+"full_title": "I Will Always Love You (Professional Backing Track) (Originally Performed By Whitney Houston)",
+"id": 65331078,
+"isrc": "FR6V81636379",
+"rank": 8341,
+"title": "I Will Always Love You (Professional Backing Track)"
+},
 "65331088": {
 "album": "90's No.1s - Professional Backing Tracks, Vol. 1",
 "artist": "You Entertain",
@@ -57201,6 +60829,19 @@
 "isrc": "FR6V81646985",
 "rank": 15698,
 "title": "Where Is the Love? (Professional Backing Track)"
+},
+"65512137": {
+"album": "00's No.1s - Professional Backing Tracks, Vol.1",
+"artist": "You Entertain",
+"artist_id": 4047156,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c8e420dbf526e07985a5297253587377/250x250-000000-80-0-0.jpg",
+"date": "2013-01-01",
+"duration": 225,
+"full_title": "It Wasn't Me (Professional Backing Track) (In the Style of Shaggy, Ricardo 'rikrok' Ducent)",
+"id": 65512137,
+"isrc": "FR6V81647006",
+"rank": 10261,
+"title": "It Wasn't Me (Professional Backing Track)"
 },
 "655356162": null,
 "6558033": {
@@ -57419,6 +61060,19 @@
 "rank": 125104,
 "title": "Koroleva"
 },
+"662073212": {
+"album": "Belle-Issima! Sweet Memories…",
+"artist": "The Belle Stars",
+"artist_id": 260228,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a4d1969ab1af42248279f3cf8d7043f2/250x250-000000-80-0-0.jpg",
+"date": "2004-05-24",
+"duration": 174,
+"full_title": "Sign of the Times",
+"id": 662073212,
+"isrc": "GBAFR8310055",
+"rank": 632257,
+"title": "Sign of the Times"
+},
 "662085372": {
 "album": "Вихід є!",
 "artist": "Фліт",
@@ -57485,6 +61139,19 @@
 "rank": 702394,
 "title": "Temperature"
 },
+"66278914": {
+"album": "Female Solos - Professional Backing Tracks, Vol. 5",
+"artist": "You Entertain",
+"artist_id": 4047156,
+"cover": "https://cdn-images.dzcdn.net/images/cover/60d65784efa6457f20f6f2fea23ad74b/250x250-000000-80-0-0.jpg",
+"date": "2013-01-01",
+"duration": 181,
+"full_title": "I Kissed a Girl (Professional Backing Track) (In the Style of Katy Perry)",
+"id": 66278914,
+"isrc": "FR6V81676709",
+"rank": 0,
+"title": "I Kissed a Girl (Professional Backing Track)"
+},
 "66278961": {
 "album": "Female Solos - Professional Backing Tracks, Vol. 4",
 "artist": "You Entertain",
@@ -57498,6 +61165,19 @@
 "rank": 3103,
 "title": "Shiver (Professional Backing Track)"
 },
+"66279189": {
+"album": "Female Solos - Professional Backing Tracks, Vol. 1",
+"artist": "You Entertain",
+"artist_id": 4047156,
+"cover": "https://cdn-images.dzcdn.net/images/cover/db729e6af723266864efde124cfd6671/250x250-000000-80-0-0.jpg",
+"date": "2013-01-01",
+"duration": 213,
+"full_title": "Rehab (Professional Backing Track) (In the Style of Amy Winehouse)",
+"id": 66279189,
+"isrc": "FR6V81676807",
+"rank": 21687,
+"title": "Rehab (Professional Backing Track)"
+},
 "66279195": {
 "album": "Female Solos - Professional Backing Tracks, Vol. 1",
 "artist": "You Entertain",
@@ -57510,6 +61190,19 @@
 "isrc": "FR6V81676813",
 "rank": 17846,
 "title": "Come As You Are (Professional Backing Track)"
+},
+"66279200": {
+"album": "Female Solos - Professional Backing Tracks, Vol. 1",
+"artist": "You Entertain",
+"artist_id": 4047156,
+"cover": "https://cdn-images.dzcdn.net/images/cover/db729e6af723266864efde124cfd6671/250x250-000000-80-0-0.jpg",
+"date": "2013-01-01",
+"duration": 213,
+"full_title": "...baby One More Time (Professional Backing Track) (In the Style of Britney Spears)",
+"id": 66279200,
+"isrc": "FR6V81676818",
+"rank": 0,
+"title": "...baby One More Time (Professional Backing Track)"
 },
 "66280201": {
 "album": "Avocado",
@@ -57633,6 +61326,19 @@
 "isrc": "GBUM71301823",
 "rank": 929561,
 "title": "Young And Beautiful"
+},
+"666791752": {
+"album": "Chillout Pop inc. John Legend, Miley Cyrus & John Mayer",
+"artist": "P!nk",
+"artist_id": 69925,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ba93a5c22fefa46a5097e34b47d90dcd/250x250-000000-80-0-0.jpg",
+"date": "2019-04-19",
+"duration": 242,
+"full_title": "Just Give Me a Reason (feat. Nate Ruess)",
+"id": 666791752,
+"isrc": "USRC11200786",
+"rank": 462558,
+"title": "Just Give Me a Reason (feat. Nate Ruess)"
 },
 "66741170": {
 "album": "Alchemy",
@@ -57781,6 +61487,19 @@
 },
 "675656882": null,
 "675656962": null,
+"675969442": {
+"album": "I Want It That Way",
+"artist": "Backstreet Boys",
+"artist_id": 330,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f19a94076ef0fc8d8409839e391d45de/250x250-000000-80-0-0.jpg",
+"date": "2019-05-17",
+"duration": 201,
+"full_title": "I Want It That Way (Reimagined)",
+"id": 675969442,
+"isrc": "QZES81971560",
+"rank": 367695,
+"title": "I Want It That Way (Reimagined)"
+},
 "67615719": {
 "album": "...Like Clockwork",
 "artist": "Queens Of The Stone Age",
@@ -58580,6 +62299,19 @@
 "rank": 573824,
 "title": "Do I Wanna Know?"
 },
+"69253061": {
+"album": "Hollaback Girl",
+"artist": "You Produce",
+"artist_id": 4866060,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f4921135d314ab1b75466ec7946e5b1a/250x250-000000-80-0-0.jpg",
+"date": "2013-01-01",
+"duration": 201,
+"full_title": "Hollaback Girl (Backing Track) (In the Style of Gwen Stefani)",
+"id": 69253061,
+"isrc": "FR6V81874469",
+"rank": 21022,
+"title": "Hollaback Girl (Backing Track)"
+},
 "693095692": {
 "album": "Пісня Сміливих Дівчат",
 "artist": "KAZKA",
@@ -58592,6 +62324,19 @@
 "isrc": "UAMM11900037",
 "rank": 261275,
 "title": "Пісня Сміливих Дівчат"
+},
+"69548572": {
+"album": "Pump It",
+"artist": "You Produce",
+"artist_id": 4866060,
+"cover": "https://cdn-images.dzcdn.net/images/cover/711fdf56dd41d017a39e6b27407af08b/250x250-000000-80-0-0.jpg",
+"date": "2013-01-01",
+"duration": 214,
+"full_title": "Pump It (Backing Track) (In the Style of Black Eyed Peas)",
+"id": 69548572,
+"isrc": "FR6V81895781",
+"rank": 33176,
+"title": "Pump It (Backing Track)"
 },
 "695859422": null,
 "695878562": {
@@ -58620,6 +62365,19 @@
 "isrc": "BEY910800020",
 "rank": 307567,
 "title": "Fields of Gold"
+},
+"698404292": {
+"album": "...baby one more time",
+"artist": "The Marías",
+"artist_id": 12607183,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4fc2bd7f85879758e5519c82dd72153a/250x250-000000-80-0-0.jpg",
+"date": "2019-05-28",
+"duration": 125,
+"full_title": "...baby one more time",
+"id": 698404292,
+"isrc": "SE5VF1905556",
+"rank": 462736,
+"title": "...baby one more time"
 },
 "698584922": {
 "album": "Back Then Right Now Mixtape",
@@ -58901,6 +62659,19 @@
 },
 "706345": null,
 "706719772": null,
+"70672222": {
+"album": "Mr Brightside",
+"artist": "You Produce",
+"artist_id": 4866060,
+"cover": "https://cdn-images.dzcdn.net/images/cover/105ba77c9da79fc9bfc124ae03e9452a/250x250-000000-80-0-0.jpg",
+"date": "2013-01-01",
+"duration": 224,
+"full_title": "Mr Brightside (Backing Track) (In the Style of the Killers)",
+"id": 70672222,
+"isrc": "FR4GL1014184",
+"rank": 26893,
+"title": "Mr Brightside (Backing Track)"
+},
 "707207482": null,
 "7087537": {
 "album": "Breakfast In America (Deluxe Edition)",
@@ -59055,6 +62826,19 @@
 "rank": 812890,
 "title": "It's All Coming Back to Me Now"
 },
+"714269202": {
+"album": "Falling into You",
+"artist": "Céline Dion",
+"artist_id": 198,
+"cover": "https://cdn-images.dzcdn.net/images/cover/348692abbdb9950a998c8d58cbba78b7/250x250-000000-80-0-0.jpg",
+"date": "1996-03-11",
+"duration": 273,
+"full_title": "Because You Loved Me (Theme from \"Up Close and Personal\")",
+"id": 714269202,
+"isrc": "CAC229600025",
+"rank": 454705,
+"title": "Because You Loved Me (Theme from \"Up Close and Personal\")"
+},
 "714269242": null,
 "71464114": null,
 "71645431": {
@@ -59089,6 +62873,19 @@
 "716493932": null,
 "716511352": null,
 "716511402": null,
+"717358": {
+"album": "Low (feat. T-Pain)",
+"artist": "Flo Rida",
+"artist_id": 64333,
+"cover": "https://cdn-images.dzcdn.net/images/cover/349a8664caf2437f1bc5f46880d43f5e/250x250-000000-80-0-0.jpg",
+"date": "2008-01-15",
+"duration": 231,
+"full_title": "Low (feat. T-Pain)",
+"id": 717358,
+"isrc": "USAT20705841",
+"rank": 828040,
+"title": "Low (feat. T-Pain)"
+},
 "717983": {
 "album": "How Far We've Come",
 "artist": "Matchbox Twenty",
@@ -59668,6 +63465,19 @@
 "title": "Paparazzi"
 },
 "734508812": null,
+"7346288": {
+"album": "No Dice (Remastered 2010 / Deluxe Edition)",
+"artist": "Badfinger",
+"artist_id": 8257,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a2c720f46b2ae7ec60cf0e60cf73c961/250x250-000000-80-0-0.jpg",
+"date": "2010-10-22",
+"duration": 202,
+"full_title": "Photograph (AKA Friends Are Hard To Find) (Bonus Track)",
+"id": 7346288,
+"isrc": "GBDCE1000091",
+"rank": 25256,
+"title": "Photograph (AKA Friends Are Hard To Find)"
+},
 "7353682": null,
 "735816272": null,
 "736245002": {
@@ -59697,6 +63507,19 @@
 "title": "Давай, не ссы"
 },
 "73724283": null,
+"737486232": {
+"album": "Cover Compilation 2016",
+"artist": "Dragon Stone",
+"artist_id": 67039142,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d8953129f4c9820bacc8772a0dcab088/250x250-000000-80-0-0.jpg",
+"date": "2019-08-22",
+"duration": 258,
+"full_title": "Photograph (Title Track)",
+"id": 737486232,
+"isrc": "QZGWW1951228",
+"rank": 39833,
+"title": "Photograph"
+},
 "7375556": {
 "album": "Monkey Business",
 "artist": "The Black Eyed Peas",
@@ -60123,6 +63946,19 @@
 "isrc": "US3DF1999819",
 "rank": 100000,
 "title": "Heartbreaker (Bonus Track)"
+},
+"750470482": {
+"album": "Waiting for Love",
+"artist": "Bossa Nova Covers",
+"artist_id": 59192102,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6b0794a91bbc99e611594e358a4a6122/250x250-000000-80-0-0.jpg",
+"date": "2019-09-20",
+"duration": 159,
+"full_title": "Waiting for Love",
+"id": 750470482,
+"isrc": "SEBGA1902696",
+"rank": 467650,
+"title": "Waiting for Love"
 },
 "75063691": null,
 "75135634": null,
@@ -60789,6 +64625,19 @@
 "rank": 51787,
 "title": "Za mechtoj"
 },
+"770485082": {
+"album": "Where Are You Now (Bonus Track)",
+"artist": "Rated Ace",
+"artist_id": 14810317,
+"cover": "https://cdn-images.dzcdn.net/images/cover/83cb9fdbf5b95bb5c1a2d328fdd8e3b5/250x250-000000-80-0-0.jpg",
+"date": "2019-01-04",
+"duration": 111,
+"full_title": "Where Are You Now (Bonus Track)",
+"id": 770485082,
+"isrc": "QZHN71917783",
+"rank": 26292,
+"title": "Where Are You Now (Bonus Track)"
+},
 "7705885": null,
 "7706008": null,
 "7706014": null,
@@ -60900,6 +64749,19 @@
 "title": "The Climb (TV Track)"
 },
 "772603752": null,
+"77285038": {
+"album": "Grand Theft Audio 2",
+"artist": "Future Idiots",
+"artist_id": 810364,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e226f4d617c63c73c15bcf33a11a83af/250x250-000000-80-0-0.jpg",
+"date": "2011-06-28",
+"duration": 230,
+"full_title": "Hey, Soul Sister",
+"id": 77285038,
+"isrc": "USHTA1100093",
+"rank": 475052,
+"title": "Hey, Soul Sister"
+},
 "77313995": {
 "album": "Ready",
 "artist": "A Omega",
@@ -61038,6 +64900,19 @@
 "rank": 223698,
 "title": "Ныряй без остатка"
 },
+"7753495": {
+"album": "(Rotten Apples) The Smashing Pumpkins Greatest Hits",
+"artist": "The Smashing Pumpkins",
+"artist_id": 193331,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a3ca7ccf760c1466f8e338c3ff5c952c/250x250-000000-80-0-0.jpg",
+"date": "2001-11-20",
+"duration": 256,
+"full_title": "Bullet With Butterfly Wings",
+"id": 7753495,
+"isrc": "USVI29500048",
+"rank": 403895,
+"title": "Bullet With Butterfly Wings"
+},
 "775447": null,
 "7754536": null,
 "775475": {
@@ -61054,6 +64929,19 @@
 "title": "Name"
 },
 "775639": null,
+"77648971": {
+"album": "Illumination",
+"artist": "Coen Wolters Band",
+"artist_id": 1015936,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e19e0d07b1bedbc24ce0ee3a70b9e700/250x250-000000-80-0-0.jpg",
+"date": "2014-01-20",
+"duration": 225,
+"full_title": "Complicated (Extended) [Bonus Track]",
+"id": 77648971,
+"isrc": "NLH291400011",
+"rank": 3086,
+"title": "Complicated (Extended) [Bonus Track]"
+},
 "77724940": null,
 "778343": null,
 "778346": null,
@@ -61099,6 +64987,19 @@
 "title": "Shallow (Bonus Track)"
 },
 "780043552": null,
+"78008290": {
+"album": "Playalong for Violin: New Chart Hits",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/46314ead4aeacf323d0aeae95b9d4529/250x250-000000-80-0-0.jpg",
+"date": "2014-08-21",
+"duration": 254,
+"full_title": "Complicated (Backing Track Only)",
+"id": 78008290,
+"isrc": "NLG620543223",
+"rank": 0,
+"title": "Complicated"
+},
 "780877682": {
 "album": "Glorified",
 "artist": "Dilatrik",
@@ -61399,6 +65300,19 @@
 "795239": null,
 "79589178": null,
 "79589184": null,
+"79641294": {
+"album": "Alice Kristiansen",
+"artist": "Alice Kristiansen",
+"artist_id": 5950002,
+"cover": "https://cdn-images.dzcdn.net/images/cover/683a52b03adf11522e193faedb007d99/250x250-000000-80-0-0.jpg",
+"date": "2015-02-27",
+"duration": 248,
+"full_title": "The One That Got Away",
+"id": 79641294,
+"isrc": "TCABX1474441",
+"rank": 326921,
+"title": "The One That Got Away"
+},
 "797341982": null,
 "797342032": {
 "album": "Laura Pausini: 25 Aniversario (Spanish Version)",
@@ -61544,6 +65458,19 @@
 "rank": 582097,
 "title": "Open Your Eyes"
 },
+"802958682": {
+"album": "Piano Covers",
+"artist": "David Schultz",
+"artist_id": 13624365,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6cf9943786f885d4de933216b452a338/250x250-000000-80-0-0.jpg",
+"date": "2019-11-22",
+"duration": 123,
+"full_title": "Take Me to Church",
+"id": 802958682,
+"isrc": "SEBGA1903155",
+"rank": 323567,
+"title": "Take Me to Church"
+},
 "802968082": null,
 "803010392": null,
 "803153402": null,
@@ -61563,6 +65490,19 @@
 "title": "Carry Out (Featuring Justin Timberlake)"
 },
 "80324444": null,
+"803898532": {
+"album": "So Far, So Good.",
+"artist": "Shirley Adamson",
+"artist_id": 4270336,
+"cover": "https://cdn-images.dzcdn.net/images/cover/260905063bd788432d047a302a62f10b/250x250-000000-80-0-0.jpg",
+"date": "2019-12-20",
+"duration": 246,
+"full_title": "Rolling in the Deep",
+"id": 803898532,
+"isrc": "ARF411701326",
+"rank": 377932,
+"title": "Rolling in the Deep"
+},
 "804834": null,
 "80593920": {
 "album": "Playalong for Alto Saxophone: Coldplay",
@@ -61602,6 +65542,19 @@
 "isrc": "NLG620543314",
 "rank": 26606,
 "title": "Yellow"
+},
+"80606826": {
+"album": "Playalong for Clarinet: New Chart Hits",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/46314ead4aeacf323d0aeae95b9d4529/250x250-000000-80-0-0.jpg",
+"date": "2014-07-31",
+"duration": 244,
+"full_title": "Complicated (Backing Track Only)",
+"id": 80606826,
+"isrc": "NLG620543202",
+"rank": 8999,
+"title": "Complicated"
 },
 "807072": {
 "album": "Music From The WB Television Series One Tree Hill (change in 1 track bundle status)",
@@ -61656,6 +65609,19 @@
 "isrc": "GBSMU7072509",
 "rank": 8029,
 "title": "Madness (Bonus Track)"
+},
+"810179": {
+"album": "Silver Side Up",
+"artist": "Nickelback",
+"artist_id": 338,
+"cover": "https://cdn-images.dzcdn.net/images/cover/61395db55522768a7a42e085c487d045/250x250-000000-80-0-0.jpg",
+"date": "2007-02-06",
+"duration": 223,
+"full_title": "How You Remind Me",
+"id": 810179,
+"isrc": "NLA320119533",
+"rank": 695993,
+"title": "How You Remind Me"
 },
 "810555282": null,
 "810788": null,
@@ -61938,6 +65904,19 @@
 "title": "Ніч новорічна"
 },
 "819489692": null,
+"819910562": {
+"album": "Dragostea Din Tei",
+"artist": "Dance Time Trio",
+"artist_id": 79573322,
+"cover": "https://cdn-images.dzcdn.net/images/cover/28cd158d27caaa1095e076d7feb355db/250x250-000000-80-0-0.jpg",
+"date": "2019-11-27",
+"duration": 215,
+"full_title": "Dragostea Din Tei",
+"id": 819910562,
+"isrc": "GBLFP1998119",
+"rank": 361245,
+"title": "Dragostea Din Tei"
+},
 "8206845": {
 "album": "Fluorescent (2002 Reissue)",
 "artist": "Steve Wynn",
@@ -62177,6 +66156,19 @@
 },
 "836862": null,
 "83729316": null,
+"83831150": {
+"album": "Backing Tracks for Sax, Vol. 3",
+"artist": "Zoom Entertainments Limited",
+"artist_id": 6448376,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6a907f3e5f7808741559d6a24462c333/250x250-000000-80-0-0.jpg",
+"date": "2014-08-21",
+"duration": 290,
+"full_title": "Wonderful Life (Backing Track for Sax) [In the Style of Black]",
+"id": 83831150,
+"isrc": "FR4GL1123521",
+"rank": 6991,
+"title": "Wonderful Life (Backing Track for Sax) [In the Style of Black]"
+},
 "83837258": null,
 "83837260": null,
 "838452522": {
@@ -62529,6 +66521,19 @@
 },
 "854914322": null,
 "855960392": null,
+"85658158": {
+"album": "Ringtone Tunes: In The Style of Rhianna",
+"artist": "Ringtone Track Masters",
+"artist_id": 6661808,
+"cover": "https://cdn-images.dzcdn.net/images/cover/41458d5e946dafd605bd46064e706c63/250x250-000000-80-0-0.jpg",
+"date": "2014-09-21",
+"duration": 239,
+"full_title": "Disturbia",
+"id": 85658158,
+"isrc": "CAM460802233",
+"rank": 49547,
+"title": "Disturbia"
+},
 "85658164": {
 "album": "Ringtone Tunes: In The Style of The Offspring",
 "artist": "Ringtone Track Masters",
@@ -62541,6 +66546,32 @@
 "isrc": "CAM460401425",
 "rank": 21966,
 "title": "Pretty Fly (For A White Guy)"
+},
+"85658188": {
+"album": "Ringtone Tunes: Girlpower Vol.1",
+"artist": "Ringtone Track Masters",
+"artist_id": 6661808,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9d66658603ccdf23d301736092ac4226/250x250-000000-80-0-0.jpg",
+"date": "2014-09-21",
+"duration": 211,
+"full_title": "Oops!...I Did It Again",
+"id": 85658188,
+"isrc": "CAM460400095",
+"rank": 17761,
+"title": "Oops!...I Did It Again"
+},
+"85658206": {
+"album": "Ringtone Tunes: Girlpower Vol.2",
+"artist": "Ringtone Track Masters",
+"artist_id": 6661808,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6a441e7019abca2b4c37dfc3f1037c9b/250x250-000000-80-0-0.jpg",
+"date": "2014-09-21",
+"duration": 229,
+"full_title": "Complicated",
+"id": 85658206,
+"isrc": "CAM460424319",
+"rank": 21500,
+"title": "Complicated"
 },
 "85664996": {
 "album": "Ringtone Tunes: Todays Hits Vol.2",
@@ -62802,6 +66833,19 @@
 "isrc": "QM4TW2065280",
 "rank": 277268,
 "title": "Сука війна!"
+},
+"86693833": {
+"album": "Backing Tracks For Guitarists, Vol. 33",
+"artist": "Zoom Entertainments Limited",
+"artist_id": 6448376,
+"cover": "https://cdn-images.dzcdn.net/images/cover/53d166d32b19af44a84616686e66238f/250x250-000000-80-0-0.jpg",
+"date": "2014-09-26",
+"duration": 221,
+"full_title": "Mr. Brightside (Backing Track with No Lead Guitar) [In the Style of the Killers]",
+"id": 86693833,
+"isrc": "GBG7W1473617",
+"rank": 2337,
+"title": "Mr. Brightside (Backing Track with No Lead Guitar) [In the Style of the Killers]"
 },
 "86693839": {
 "album": "Backing Tracks For Guitarists, Vol. 33",
@@ -63067,6 +67111,19 @@
 "rank": 857902,
 "title": "No Time To Die"
 },
+"87856903": {
+"album": "Chandelier (Tribute to Sia)",
+"artist": "Universale",
+"artist_id": 92836,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f27db3969c3a02015855be0606123bde/250x250-000000-80-0-0.jpg",
+"date": "2014-10-09",
+"duration": 235,
+"full_title": "Chandelier (Tribute to Sia) (Backing Track)",
+"id": 87856903,
+"isrc": "CH6540876353",
+"rank": 26196,
+"title": "Chandelier (Tribute to Sia)"
+},
 "878768672": {
 "album": "Закохані злодії",
 "artist": "Kozak System",
@@ -63174,6 +67231,19 @@
 "isrc": "USCGJ0638650",
 "rank": 10287,
 "title": "Push (bonus Track)"
+},
+"888764932": {
+"album": "Pleasure Harsh (Enhanced Edition)",
+"artist": "[Feedbacker]",
+"artist_id": 86553482,
+"cover": "https://cdn-images.dzcdn.net/images/cover/eabd227651ce8430d6ba2469abe051f4/250x250-000000-80-0-0.jpg",
+"date": "2020-02-20",
+"duration": 169,
+"full_title": "I Will Always Love You (Bonus Track)",
+"id": 888764932,
+"isrc": "QZFZ42060476",
+"rank": 100000,
+"title": "I Will Always Love You (Bonus Track)"
 },
 "88902735": {
 "album": "Reckless",
@@ -63696,6 +67766,19 @@
 "rank": 839013,
 "title": "Holding Out for a Hero"
 },
+"911317982": {
+"album": "The Very Best of Bonnie Tyler",
+"artist": "Bonnie Tyler",
+"artist_id": 220,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a57f32cd441c840604f9ed078be7577c/250x250-000000-80-0-0.jpg",
+"date": "2009-03-26",
+"duration": 256,
+"full_title": "Don't Turn Around",
+"id": 911317982,
+"isrc": "GBBBN8800015",
+"rank": 315494,
+"title": "Don't Turn Around"
+},
 "911462792": {
 "album": "Secret Dreams and Forbidden Fire",
 "artist": "Bonnie Tyler",
@@ -63738,6 +67821,19 @@
 },
 "911712382": null,
 "912352": null,
+"91327034": {
+"album": "Take Me to Church",
+"artist": "Sofia Karlberg",
+"artist_id": 5547189,
+"cover": "https://cdn-images.dzcdn.net/images/cover/10e6852a9eb0c19a34521c2f63a3e08f/250x250-000000-80-0-0.jpg",
+"date": "2014-12-04",
+"duration": 238,
+"full_title": "Take Me to Church",
+"id": 91327034,
+"isrc": "SEWDL6139210",
+"rank": 307416,
+"title": "Take Me to Church"
+},
 "91474226": {
 "album": "Prescription",
 "artist": "Dr. Alban",
@@ -63765,6 +67861,19 @@
 "title": "Have Yourself A Merry Little Christmas"
 },
 "91543088": null,
+"915673542": {
+"album": "Goes to the Movies (Expanded Edition)",
+"artist": "Bowling For Soup",
+"artist_id": 8693,
+"cover": "https://cdn-images.dzcdn.net/images/cover/317b01efe1c8171ce6530ff113afd135/250x250-000000-80-0-0.jpg",
+"date": "2005-11-15",
+"duration": 209,
+"full_title": "...Baby One More Time",
+"id": 915673542,
+"isrc": "USJI10500299",
+"rank": 410907,
+"title": "...Baby One More Time"
+},
 "91637086": {
 "album": "ХА-ХА-ХА",
 "artist": "DZIDZIO",
@@ -64491,6 +68600,19 @@
 "rank": 0,
 "title": "Rockstar (Bonus Track)"
 },
+"937954432": {
+"album": "Tomorrow's Visions (Deluxe)",
+"artist": "Bear With Me",
+"artist_id": 5169840,
+"cover": "https://cdn-images.dzcdn.net/images/cover/58f4f73db332325817cf8f04be82e721/250x250-000000-80-0-0.jpg",
+"date": "2015-04-28",
+"duration": 219,
+"full_title": "... Baby One More Time (Bonus Track)",
+"id": 937954432,
+"isrc": "USDY42046900",
+"rank": 100000,
+"title": "... Baby One More Time (Bonus Track)"
+},
 "93851020": {
 "album": "The Sign",
 "artist": "Ace of Base",
@@ -64557,6 +68679,19 @@
 "isrc": "USCGH1525611",
 "rank": 12,
 "title": "Closer (Backing Track)"
+},
+"94175088": {
+"album": "Take Me to Church",
+"artist": "Jasmine Thompson",
+"artist_id": 5021724,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d42b1e6e4a627805b478f28c802bedb3/250x250-000000-80-0-0.jpg",
+"date": "2015-01-27",
+"duration": 247,
+"full_title": "Take Me to Church",
+"id": 94175088,
+"isrc": "USAT21500253",
+"rank": 458213,
+"title": "Take Me to Church"
 },
 "94613610": {
 "album": "Significant Other",
@@ -64867,6 +69002,19 @@
 "rank": 287916,
 "title": "The Logical Song"
 },
+"974999082": {
+"album": "Work From Home",
+"artist": "Marlon Craft",
+"artist_id": 11697079,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f9466eb63f46e8bb3a48d91c6c69c199/250x250-000000-80-0-0.jpg",
+"date": "2020-06-16",
+"duration": 185,
+"full_title": "Lonely (Bonus Track)",
+"id": 974999082,
+"isrc": "USQX92000647",
+"rank": 2420,
+"title": "Lonely (Bonus Track)"
+},
 "975366": {
 "album": "I Will Survive (Rerecorded)",
 "artist": "Gloria Gaynor",
@@ -65025,6 +69173,19 @@
 "isrc": "USIR29400443",
 "rank": 810592,
 "title": "Zombie"
+},
+"980118": {
+"album": "Gold",
+"artist": "The Cranberries",
+"artist_id": 196,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4435d836a439cada70b6e968ca498320/250x250-000000-80-0-0.jpg",
+"date": "2008-03-11",
+"duration": 271,
+"full_title": "Ode To My Family",
+"id": 980118,
+"isrc": "USIR29400440",
+"rank": 439668,
+"title": "Ode To My Family"
 },
 "980565462": {
 "album": "Пусти Мене",
@@ -65394,6 +69555,19 @@
 "rank": 25940,
 "title": "Who Am I (ASOT 968)"
 },
+"988947042": {
+"album": "Take Me to Church",
+"artist": "Nenei",
+"artist_id": 61513262,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a7730cf9ed089d4a2acc405a6bd5540f/250x250-000000-80-0-0.jpg",
+"date": "2020-07-03",
+"duration": 256,
+"full_title": "Take Me to Church",
+"id": 988947042,
+"isrc": "ARF412000110",
+"rank": 319560,
+"title": "Take Me to Church"
+},
 "989250992": {
 "album": "Create Your Stem Files Collection, Vol. 22 (Instrumental Versions And Tracks With Separate Sounds)",
 "artist": "Express Groove",
@@ -65460,6 +69634,19 @@
 "rank": 263429,
 "title": "Wishing I Was There"
 },
+"99242046": {
+"album": "Emoji Antique",
+"artist": "Postmodern Jukebox",
+"artist_id": 5319149,
+"cover": "https://cdn-images.dzcdn.net/images/cover/5858c3fee41cf81ededd657613a886fc/250x250-000000-80-0-0.jpg",
+"date": "2015-04-23",
+"duration": 261,
+"full_title": "Take Me To Church",
+"id": 99242046,
+"isrc": "GBDMT1500003",
+"rank": 266024,
+"title": "Take Me To Church"
+},
 "992581232": {
 "album": "Five Faces",
 "artist": "Man From Michael",
@@ -65473,7 +69660,33 @@
 "rank": 100000,
 "title": "Get Lucky (Bonus Track)"
 },
+"993566222": {
+"album": "Laser On!",
+"artist": "I Was A Teenage Alien",
+"artist_id": 97994712,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c108a460f0b5387deead997e2a41d6f2/250x250-000000-80-0-0.jpg",
+"date": "2020-06-19",
+"duration": 170,
+"full_title": "It Wasn't Me (Bonus Track)",
+"id": 993566222,
+"isrc": "CH6542072053",
+"rank": 21501,
+"title": "It Wasn't Me"
+},
 "993665": null,
+"994188252": {
+"album": "By Prescription Only",
+"artist": "Captain Asshole",
+"artist_id": 5221512,
+"cover": "https://cdn-images.dzcdn.net/images/cover/309d1bd378abc7b227a837809508a781/250x250-000000-80-0-0.jpg",
+"date": "2005-03-28",
+"duration": 156,
+"full_title": "Alone (Bonus Track)",
+"id": 994188252,
+"isrc": "USHM22083189",
+"rank": 26744,
+"title": "Alone (Bonus Track)"
+},
 "994557": {
 "album": "Ready To Go",
 "artist": "Republica",
@@ -66707,6 +70920,7 @@
 "4664965": "UCBpEbT3xs7Xk3zf9V8UuvaQ",
 "468920": "UCMzs_CTCx55_Qd0nPzhDEvA",
 "474": "UCansLl8T6imFHqOhfXoAHmg",
+"4752641": "UCFfykNbrcCNWQrmA3ryR_8Q",
 "4768753": "UCLtYG5ZBeWG2-ijTuvJSSeg",
 "479": "UCyd8nl1opqfEVwJer32vURA",
 "4814224": "UCBIBju6-BI2DJ3x6zaBsDcg",
@@ -85889,6 +90103,30 @@
 "beaucamp school chase": "PCzDPqGQCL8",
 "the jumper tick": "jZdXewJJX98",
 "the mini": "oI7iVb8f0JE"
+},
+"UCFfykNbrcCNWQrmA3ryR_8Q": {
+"cheb amine matlo hichem smati nkharaj galbi retrete live au studio 2015 by sofnet 8qfesxnwqly": "sDV5a6ITkfg",
+"rkykt21": "BNtuYcWVWPc",
+"безумная любовь": "M6K5TJ9XtsE",
+"грусть музыка печаль стихи адажио": "3SnfEgZfyTU",
+"лучшая музыка печали": "PN9IXjbgHN0",
+"най ценное очень грустно заставят тебя плакать слепой музыкант не видит": "Zj9iFZgLDTI",
+"олег винник вовчиця волчица official video": "3U1k3Uogdoc",
+"олег винник вовчиця волчица official video wmv v9": "7DzBe79E5Ik",
+"олег винник вовчиця волчица official video wmv v9#13": "DxRq9xJa6Y8",
+"самая красивая романтическая невеста": "fJ7_iyb_nVg",
+"самый красивый араб песни": "cLRz4UdEn-0",
+"смотреть страшная стихия воды онлайн видео unkle ever rest": "9TY4AunsfTs",
+"اجمل اغنية في العالم 2015": "_e3wMEVRYQQ",
+"اجمل اغينية رومانسية فى العالم 2015": "Bij3vJbYO-c",
+"اجمل الاغانى رومنسي": "nrRvt2i7vlg",
+"اجمل صور حب صور رومانسية صور عشاق": "kpBqLhyAD6g",
+"اجمل فيديو فى العالم 2016": "y4J8aQnKhJA",
+"تربية العقاب ملك الطيور": "l76SVZlQ6aU",
+"شاب مامى جديد 2015": "J2No7Hl0hfY",
+"كشك": "_3o3b8tj5Vw",
+"كشك#15": "xjN3E6-COXI",
+"موسيقى ميماتي الحزين": "yWQ4GT_5T6g"
 },
 "UCFvGmble7Jmbr32DyflUWeA": {
 "playboi carti x whole lotta red adrian remix": "NlWVv0yeMpU"
