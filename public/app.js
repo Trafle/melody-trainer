@@ -250,6 +250,8 @@ function clipList(s) {
   const win = cap ? Math.max(cap, CLIP_GOOD) : 0;
   const end = Math.max(0.5, introLen(s));
   const intros = [], mids = [];
+  // No studio video of the original found: only the backing-track chorus has the right timing.
+  if (s.noOrig) opt.intro = false, opt.mids = [];
   if (opt.intro) {
     intros.push({ kind: "intro", key: "i-end", start: win ? Math.max(0, end - win) : 0, end });
     if (win && end > win + 3) intros.push({ kind: "intro", key: "i-start", start: 0, end: win });
