@@ -113,8 +113,10 @@ def latin_key(s):
 
 
 def similar_name(a, b):
+    cyr = lambda x: bool(re.search(r"[а-яіїєґ]", x.lower()))
+    fuzzy = cyr(a) != cyr(b)  # transliteration differences only; two Latin names must match exactly (Melovin vs Melvins)
     a, b = latin_key(a), latin_key(b)
-    return bool(a) and (a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.8)
+    return bool(a) and (a == b or fuzzy and difflib.SequenceMatcher(None, a, b).ratio() >= 0.8)
 
 
 ARTIST_ALIASES = {"ВВ": "Воплі Відоплясова", "Кузьма Скрябін": "Скрябін"}
