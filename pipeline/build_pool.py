@@ -801,7 +801,7 @@ def apply_vocal_check(out, missing):
     for x in out:
         if str(x["id"]) in excluded:
             continue
-        if bad_video(x.get("yt"), x["title"]):
+        if not x.get("noOrig") and not x.get("noVideo") and bad_video(x.get("yt"), x["title"]):
             missing["live_video"] = missing.get("live_video", 0) + 1
             continue  # live/festival/session upload: wait for a studio video
         o = orig.get(str(x["id"]))
@@ -833,13 +833,20 @@ def apply_vocal_check(out, missing):
 
 
 def split_short(out, missing):
-    """Songs with no instrumental gap need a backing track; set the rest aside for the instrumental search."""
+    """Songs with no instrumental gap, or with no studio video of the original, are playable only through a
+    backing track (the chorus of a karaoke/minus version); set the rest aside for the instrumental search."""
     kept, wanted = [], []
     for x in out:
-        if x.pop("short", False) and not x.get("inst"):
-            missing["too_short"] = missing.get("too_short", 0) + 1
+        if x.get("noOrig") and not x.get("inst"):
+            x.pop("noOrig"); x["yt"], x["noVideo"] = None, True  # its backing track is gone
+        short, novid = x.get("short"), x.get("noVideo")
+        if (short or novid) and not x.get("inst"):
+            missing["no_youtube" if novid else "too_short"] = missing.get("no_youtube" if novid else "too_short", 0) + 1
             wanted.append(x)
             continue
+        x.pop("short", None)
+        if x.pop("noVideo", None):
+            x["yt"], x["noOrig"] = x["inst"]["yt"], True
         kept.append(x)
     return kept, wanted
 
@@ -877,11 +884,7 @@ def main():
         if vms is None:
             missing["no_lyrics_timing"] += 1
             continue
-        known = cache["songlink"].get(str(s["id"])) or str(s["id"]) in cache.get("yt", {})
-        vid = youtube_id(s)
-        if not vid:
-            missing["no_youtube" if known or str(s["id"]) in cache.get("yt", {}) else "pending"] += 1
-            continue
+        vid = youtube_id(s)  # None: no studio video of the same length; kept only if a backing track exists
         brs = vocal_breaks(s) or []
         short = vms - 250 < 5000 and not any(e - b >= 5000 for b, e in brs)
         # Chorus-from-instrumental format: a short intro is fine if a backing track is found (checked after vocal check).
@@ -899,6 +902,7 @@ def main():
             "flag": s["flag"],
             "region": "world" if s["artist_id"] in WORLD_ARTISTS else "ua",
             **({"short": True} if short else {}),
+            **({} if vid else {"noVideo": True}),
         })
         if len(out) >= TARGET:
             break
