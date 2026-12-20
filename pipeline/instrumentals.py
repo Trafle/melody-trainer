@@ -140,11 +140,20 @@ dump(index, INDEX)
 
 
 # ---------- 3. match ----------
+def fold(text):
+    """Words in one loose Latin spelling: "Кораблi" (Latin i) = "Кораблі", "Okean Elzy" = "Океан Ельзи"."""
+    words = re.split(r"[^\w']+", (text or "").lower().replace("’", "'"))
+    return " " + " ".join(k for k in (bp.latin_key(w) for w in words) if k) + " "
+
+
 def title_match(vtitle, s):
     nv = bp.norm(re.sub(r"[|]", " ", vtitle))
     full = " " + re.sub(r"[^\w']+", " ", vtitle.lower()) + " "
-    return bp.norm(s["title"]) and (" " + bp.norm(s["title"]) + " ") in (" " + nv + " " + full) and \
-        bp.norm(s["artist"]).split(" ")[0] in full
+    if bp.norm(s["title"]) and (" " + bp.norm(s["title"]) + " ") in (" " + nv + " " + full) and \
+            bp.norm(s["artist"]).split(" ")[0] in full:
+        return True
+    ft, fv, fa = fold(bp.norm(s["title"])), fold(vtitle), fold(bp.norm(s["artist"]))
+    return ft.strip() != "" and ft in fv and fa.split()[0:1] != [] and (" " + fa.split()[0] + " ") in fv
 
 
 durations = {}
@@ -173,6 +182,9 @@ for x in sorted(songs, key=lambda x: (x.get("region") != "ua", -x.get("rank", 0)
             if title_match(title, x) and INST_WORDS.search(title) and not NOT_INST.search(title):
                 cands.append(v)
     did_search = inst.get(k, {}).get("searched", False)
+    if did_search and any(title_match(t0, x) and INST_WORDS.search(t0) and not NOT_INST.search(t0)
+                          for t0 in inst.get(k, {}).get("seen", [])):
+        did_search = False  # an earlier search showed a match the old title check missed (e.g. Latin "i"): search again
     if not cands and bp.YT_KEY and not quota_hit and searches < SEARCHES and not did_search:
         try:
             searches += 1
