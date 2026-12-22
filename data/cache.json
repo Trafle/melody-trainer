@@ -5522,6 +5522,7 @@
 "116682522": 2012,
 "116682548": 0,
 "116682550": 0,
+"117243740": 2016,
 "117750380": 2016,
 "1181666152": 0,
 "1187052242": 0,
@@ -5649,6 +5650,7 @@
 "1434749162": 2000,
 "1434749172": 2007,
 "1434749192": 0,
+"1434749202": 2007,
 "1434749222": 2005,
 "1434749232": 2010,
 "1434749242": 2001,
@@ -5667,6 +5669,7 @@
 "1469282502": 2021,
 "1484237702": 0,
 "1489753022": 2016,
+"1489753062": 2015,
 "1489753122": 2016,
 "1491784022": 0,
 "1492483942": 2021,
@@ -5912,6 +5915,7 @@
 "2395734105": 0,
 "2410544005": 2023,
 "2416027665": 0,
+"2416132085": 0,
 "2424934635": 2023,
 "2430081475": 0,
 "2444309935": 2011,
@@ -6080,6 +6084,7 @@
 "3068848401": 2024,
 "3073833331": 0,
 "3081584921": 0,
+"3081687381": 0,
 "3090073861": 0,
 "3106645421": 0,
 "3125876421": 0,
@@ -6342,6 +6347,7 @@
 "4331907042": 0,
 "4337056292": 0,
 "4337056322": 0,
+"4337056382": 0,
 "4343951052": 0,
 "4347328652": 0,
 "4347666772": 2026,
@@ -6384,6 +6390,7 @@
 "4470214612": 2025,
 "452432312": 0,
 "458502342": 0,
+"465418232": 2017,
 "470667532": 2018,
 "471085922": 0,
 "476199512": 2017,
@@ -6414,6 +6421,7 @@
 "560489842": 2017,
 "560489922": 2017,
 "572213712": 2018,
+"572213732": 2018,
 "572213792": 2018,
 "591972332": 2018,
 "595074062": 2018,
@@ -6482,6 +6490,7 @@
 "78453201": 0,
 "78453202": 0,
 "78453203": 0,
+"78453205": 0,
 "78453206": 0,
 "78453208": 0,
 "78453209": 0,
@@ -17861,6 +17870,19 @@
 "rank": 700542,
 "title": "Ironic"
 },
+"1100827042": {
+"album": "Freak Out: All Time Dance Classics",
+"artist": "Kylie Minogue",
+"artist_id": 479,
+"cover": "https://cdn-images.dzcdn.net/images/cover/db970a1c1003425a11a907e313a35b5a/250x250-000000-80-0-0.jpg",
+"date": "2020-10-16",
+"duration": 231,
+"full_title": "Can't Get You Out of My Head",
+"id": 1100827042,
+"isrc": "GBAYE0100913",
+"rank": 358793,
+"title": "Can't Get You Out of My Head"
+},
 "110148092": {
 "album": "Christmas",
 "artist": "Frank Sinatra",
@@ -18148,6 +18170,19 @@
 "isrc": "QZGWW2134408",
 "rank": 61337,
 "title": "Toxicity"
+},
+"1113315142": {
+"album": "You Make It Feel Like Christmas (Deluxe Edition - 2020)",
+"artist": "Gwen Stefani",
+"artist_id": 16,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4b5aa79099beb64614f043fcc35a2cea/250x250-000000-80-0-0.jpg",
+"date": "2020-10-23",
+"duration": 156,
+"full_title": "You Make It Feel Like Christmas",
+"id": 1113315142,
+"isrc": "USUM71708114",
+"rank": 473918,
+"title": "You Make It Feel Like Christmas"
 },
 "1113315242": null,
 "111482314": null,
@@ -18839,6 +18874,19 @@
 "title": "Sweet Dreams (Are Made Of This)"
 },
 "1148426902": null,
+"114845318": {
+"album": "Chopp-A-Holics II (Deluxe Version)",
+"artist": "Louis Boi",
+"artist_id": 8220542,
+"cover": "https://cdn-images.dzcdn.net/images/cover/0c56ded265b0162e859d597d6e3ee558/250x250-000000-80-0-0.jpg",
+"date": "2015-12-04",
+"duration": 251,
+"full_title": "Shots (Bonus Track)",
+"id": 114845318,
+"isrc": "USHM81548235",
+"rank": 1,
+"title": "Shots (Bonus Track)"
+},
 "1149023292": null,
 "1149023302": null,
 "114924344": {
@@ -22588,6 +22636,19 @@
 "title": "Feel So Close"
 },
 "130688208": null,
+"1310427072": {
+"album": "Harder, Better, Faster, Stronger",
+"artist": "Scary Pockets",
+"artist_id": 12551950,
+"cover": "https://cdn-images.dzcdn.net/images/cover/17151015807bd12880edd41eb7d77283/250x250-000000-80-0-0.jpg",
+"date": "2021-05-20",
+"duration": 161,
+"full_title": "Harder, Better, Faster, Stronger",
+"id": 1310427072,
+"isrc": "QZGWX2167182",
+"rank": 574304,
+"title": "Harder, Better, Faster, Stronger"
+},
 "131071210": {
 "album": "U & I",
 "artist": "Hyleen Gil",
@@ -26818,6 +26879,19 @@
 "rank": 351753,
 "title": "We Found Love"
 },
+"14598352": {
+"album": "Musique, Vol. 1",
+"artist": "Daft Punk",
+"artist_id": 27,
+"cover": "https://cdn-images.dzcdn.net/images/cover/39e2281a0e9f564e73b4f49dfa06f4ab/250x250-000000-80-0-0.jpg",
+"date": "2006-03-31",
+"duration": 226,
+"full_title": "Harder, Better, Faster, Stronger",
+"id": 14598352,
+"isrc": "GBDUW0000059",
+"rank": 355227,
+"title": "Harder, Better, Faster, Stronger"
+},
 "14598354": null,
 "14601529": {
 "album": "Lost Songs",
@@ -27209,6 +27283,19 @@
 "isrc": "RUA012100817",
 "rank": 240828,
 "title": "Taksi"
+},
+"1483215222": {
+"album": "Can't Get You out Of My Head",
+"artist": "Glimmer of Blooms",
+"artist_id": 6174244,
+"cover": "https://cdn-images.dzcdn.net/images/cover/91283ecc485d15d7c4afd272c58678b9/250x250-000000-80-0-0.jpg",
+"date": "2014-03-03",
+"duration": 200,
+"full_title": "Can't Get You out Of My Head",
+"id": 1483215222,
+"isrc": "ATU351101760",
+"rank": 460603,
+"title": "Can't Get You out Of My Head"
 },
 "1483775502": {
 "album": "GuapBoy",
@@ -28174,6 +28261,19 @@
 "isrc": "USSM10112826",
 "rank": 520545,
 "title": "El Ultimo Adiós"
+},
+"15275775": {
+"album": "Agents Of Fortune",
+"artist": "Blue Öyster Cult",
+"artist_id": 692,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7f4758409187030488a0aabbaa4cb9c0/250x250-000000-80-0-0.jpg",
+"date": "1986-06-01",
+"duration": 308,
+"full_title": "(Don't Fear) The Reaper",
+"id": 15275775,
+"isrc": "USSM17600477",
+"rank": 415757,
+"title": "(Don't Fear) The Reaper"
 },
 "1528428432": null,
 "1529509452": null,
@@ -33788,6 +33888,19 @@
 "title": "As It Was"
 },
 "1910408597": null,
+"1913312967": {
+"album": "Harder, Better, Faster, Stronger",
+"artist": "Ilkay Sencan",
+"artist_id": 5940092,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c895d6d70a149ef1d8279552dbcd28cb/250x250-000000-80-0-0.jpg",
+"date": "2022-09-30",
+"duration": 173,
+"full_title": "Harder, Better, Faster, Stronger",
+"id": 1913312967,
+"isrc": "DEE862201434",
+"rank": 314666,
+"title": "Harder, Better, Faster, Stronger"
+},
 "1913421727": null,
 "1914390957": null,
 "1915713197": {
@@ -34959,6 +35072,32 @@
 "isrc": "CH7812236427",
 "rank": 334658,
 "title": "BOULEVARD OF BROKEN DREAMS"
+},
+"2018773827": {
+"album": "CAN'T GET YOU OUT OF MY HEAD (TECHNO)",
+"artist": "BassTon",
+"artist_id": 11106372,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6b2227cd8207de9bbadf975087c512f6/250x250-000000-80-0-0.jpg",
+"date": "2022-11-18",
+"duration": 204,
+"full_title": "CAN'T GET YOU OUT OF MY HEAD (TECHNO)",
+"id": 2018773827,
+"isrc": "GX8KD2292265",
+"rank": 479145,
+"title": "CAN'T GET YOU OUT OF MY HEAD (TECHNO)"
+},
+"2020228397": {
+"album": "#OffDaPhoneEp",
+"artist": "Rae Ms",
+"artist_id": 190070507,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3ab79c92a20ec786cba0f29c8e358765/250x250-000000-80-0-0.jpg",
+"date": "2025-01-17",
+"duration": 151,
+"full_title": "Bounty (Bonus Track)",
+"id": 2020228397,
+"isrc": "QZTAY2248058",
+"rank": 100000,
+"title": "Bounty (Bonus Track)"
 },
 "2022842337": {
 "album": "Хай нам брате пощастить",
@@ -37774,6 +37913,19 @@
 "rank": 47979,
 "title": "ÇALBAŞ BORA"
 },
+"2258548877": {
+"album": "eclipse",
+"artist": "K-Si Yang",
+"artist_id": 12897075,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1fe8aed3ce1e88f8724eaafd5c81307a/250x250-000000-80-0-0.jpg",
+"date": "2022-01-21",
+"duration": 194,
+"full_title": "set me free (bonus track)",
+"id": 2258548877,
+"isrc": "QZKDK2232866",
+"rank": 9944,
+"title": "set me free"
+},
 "2262781797": null,
 "2267825": null,
 "2270704717": {
@@ -38770,6 +38922,19 @@
 "2368902695": null,
 "2369977": null,
 "2373727765": null,
+"2374790265": {
+"album": "Boca Raton/Look Alive 2pk",
+"artist": "HTB TY",
+"artist_id": 214703325,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f7a86a39946c13e0b2731920e522435e/250x250-000000-80-0-0.jpg",
+"date": "2023-07-26",
+"duration": 123,
+"full_title": "On Me (Bonus Track)",
+"id": 2374790265,
+"isrc": "QZNWV2315258",
+"rank": 100000,
+"title": "On Me (Bonus Track)"
+},
 "2376716285": {
 "album": "Star Trek Strange New Worlds Season 2 - Subspace Rhapsody (Original Series Soundtrack)",
 "artist": "Anson Mount",
@@ -39495,6 +39660,19 @@
 "isrc": "DEHK92108460",
 "rank": 357131,
 "title": "The Kids Aren't Alright"
+},
+"2441613145": {
+"album": "SATISFACTION",
+"artist": "Cadzow",
+"artist_id": 191566767,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1e2d937b6d04052408662bb2da1e4c82/250x250-000000-80-0-0.jpg",
+"date": "2023-09-08",
+"duration": 288,
+"full_title": "HARDER, BETTER, FASTER, STRONGER",
+"id": 2441613145,
+"isrc": "QZMHN2398148",
+"rank": 351936,
+"title": "HARDER, BETTER, FASTER, STRONGER"
 },
 "2441995835": {
 "album": "Question Mark",
@@ -41423,6 +41601,19 @@
 "title": "Nothing Else Matters (Piano Arrangement)"
 },
 "2531104141": null,
+"2531104161": {
+"album": "One More Love",
+"artist": "David Guetta",
+"artist_id": 542,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7c374acf98dc3a46ad38e8212350a05a/250x250-000000-80-0-0.jpg",
+"date": "2010-11-22",
+"duration": 195,
+"full_title": "Sexy Bitch (feat. Akon)",
+"id": 2531104161,
+"isrc": "FRZID0900500",
+"rank": 343151,
+"title": "Sexy Bitch (feat. Akon)"
+},
 "2531104171": {
 "album": "One More Love",
 "artist": "David Guetta",
@@ -41716,6 +41907,19 @@
 "isrc": "GBARL2301238",
 "rank": 276001,
 "title": "My Favourite Game (feat. The Cardigans)"
+},
+"2556681102": {
+"album": "not so xmas xmas",
+"artist": "Kiri T",
+"artist_id": 11728103,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9b59ec4142daf107e0d604e315247768/250x250-000000-80-0-0.jpg",
+"date": "2023-12-05",
+"duration": 150,
+"full_title": "You Make It Feel Like Christmas",
+"id": 2556681102,
+"isrc": "HKI492363213",
+"rank": 381744,
+"title": "You Make It Feel Like Christmas"
 },
 "2557252172": {
 "album": "Знайди мене",
@@ -42514,6 +42718,19 @@
 "rank": 417387,
 "title": "i wanna be your slave"
 },
+"2640496052": {
+"album": "Harder, Better, Faster, Stronger",
+"artist": "Far Out",
+"artist_id": 6922697,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4e44d21057c6e2d4b3509dfea068a15f/250x250-000000-80-0-0.jpg",
+"date": "2024-02-02",
+"duration": 229,
+"full_title": "Harder, Better, Faster, Stronger",
+"id": 2640496052,
+"isrc": "CA5KR2426908",
+"rank": 369122,
+"title": "Harder, Better, Faster, Stronger"
+},
 "2641894682": {
 "album": "Забий",
 "artist": "Wellboy",
@@ -42539,6 +42756,19 @@
 "isrc": "TCAHW2472782",
 "rank": 416208,
 "title": "As Long as You Love Me"
+},
+"2643694312": {
+"album": "Karaoke Country, Vol. 14",
+"artist": "Perley Curtis",
+"artist_id": 536247,
+"cover": "https://cdn-images.dzcdn.net/images/cover/0ad7d168e2ad62235227454c09176fce/250x250-000000-80-0-0.jpg",
+"date": "2024-01-31",
+"duration": 226,
+"full_title": "Just Say Yes (Accompaniment Track)",
+"id": 2643694312,
+"isrc": "QM4TW2461305",
+"rank": 100000,
+"title": "Just Say Yes"
 },
 "2645821532": {
 "album": "Somebody (2024)",
@@ -43347,6 +43577,19 @@
 "title": "I'm Not Okay (I Promise)"
 },
 "2726165731": null,
+"2727976491": {
+"album": "bounty (hb diss track)",
+"artist": "Deadringer",
+"artist_id": 1373870,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6408e1111994578d34abf4f31d41d9f0/250x250-000000-80-0-0.jpg",
+"date": "2024-03-29",
+"duration": 207,
+"full_title": "bounty (hb diss track)",
+"id": 2727976491,
+"isrc": "QZHN92486501",
+"rank": 1645,
+"title": "bounty (hb diss track)"
+},
 "2733093461": {
 "album": "Без тебе",
 "artist": "Тік",
@@ -44250,6 +44493,19 @@
 "rank": 425705,
 "title": "Give Me Everything"
 },
+"2834718062": {
+"album": "Can't Get You out of My Head",
+"artist": "TrackGonEat",
+"artist_id": 14838745,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ac98ec2e6f933c344c2ad7583e02990a/250x250-000000-80-0-0.jpg",
+"date": "2023-01-27",
+"duration": 194,
+"full_title": "Can't Get You out of My Head",
+"id": 2834718062,
+"isrc": "QZK6Q2219758",
+"rank": 27574,
+"title": "Can't Get You out of My Head"
+},
 "2836479072": {
 "album": "Don't Look Back In Anger",
 "artist": "Franck Thomason",
@@ -44656,6 +44912,19 @@
 "rank": 11445,
 "title": "get busy (feat. big up menace x)"
 },
+"2877787672": {
+"album": "Can't Get You out of My Head (InVersions 2000s - Deezer Originals)",
+"artist": "Emma Peters",
+"artist_id": 7733482,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d5a429b195044fa7488cc374c8f16d15/250x250-000000-80-0-0.jpg",
+"date": "2024-07-18",
+"duration": 226,
+"full_title": "Can't Get You out of My Head (InVersions 2000s - Deezer Originals)",
+"id": 2877787672,
+"isrc": "FR79W2400580",
+"rank": 502678,
+"title": "Can't Get You out of My Head"
+},
 "2878041392": {
 "album": "Фата",
 "artist": "Vivienne Mort",
@@ -44825,6 +45094,19 @@
 "isrc": "TCAEB1908949",
 "rank": 100000,
 "title": "Darkside"
+},
+"2895024851": {
+"album": "Beatmatic Vol 1",
+"artist": "Leroy Brown Beatz On Da Track",
+"artist_id": 100353552,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8fdfbf0541bf8c257712d956417b6866/250x250-000000-80-0-0.jpg",
+"date": "2024-11-21",
+"duration": 181,
+"full_title": "Bounty",
+"id": 2895024851,
+"isrc": "QZ8WX2088222",
+"rank": 100000,
+"title": "Bounty"
 },
 "2895632291": {
 "album": "Come On Baddie, Let's Go Party",
@@ -45246,6 +45528,19 @@
 "title": "This Is What You Came For"
 },
 "2929354381": null,
+"2931978491": {
+"album": "Bosque Vacío",
+"artist": "SuSu",
+"artist_id": 2817351,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a7ff5403fedd95cd500aa3d133799ba0/250x250-000000-80-0-0.jpg",
+"date": "2012-05-22",
+"duration": 213,
+"full_title": "Can`t Get You Out Of My Head (Bonus Track)",
+"id": 2931978491,
+"isrc": "ES31E2101978",
+"rank": 10056,
+"title": "Can`t Get You Out Of My Head"
+},
 "2933005571": {
 "album": "BIRDS OF A FEATHER",
 "artist": "George White Group",
@@ -47174,6 +47469,19 @@
 "title": "Feel"
 },
 "3098276": null,
+"3098277": {
+"album": "Fever",
+"artist": "Kylie Minogue",
+"artist_id": 479,
+"cover": "https://cdn-images.dzcdn.net/images/cover/834a7fd1964efa083b6e5bf82b49f406/250x250-000000-80-0-0.jpg",
+"date": "2002-11-19",
+"duration": 230,
+"full_title": "Can't Get You out of My Head",
+"id": 3098277,
+"isrc": "GBAYE0100913",
+"rank": 494003,
+"title": "Can't Get You out of My Head"
+},
 "3098281": null,
 "3098282": null,
 "3098301": {
@@ -48004,6 +48312,19 @@
 "isrc": "GBAYE9700233",
 "rank": 876476,
 "title": "Angels"
+},
+"3138878": {
+"album": "Harder, Better, Faster, Stronger",
+"artist": "Daft Punk",
+"artist_id": 27,
+"cover": "https://cdn-images.dzcdn.net/images/cover/91bc52f353e45a3844ddbebfb7d86412/250x250-000000-80-0-0.jpg",
+"date": "2001-10-19",
+"duration": 226,
+"full_title": "Harder, Better, Faster, Stronger",
+"id": 3138878,
+"isrc": "GBDUW0000059",
+"rank": 409818,
+"title": "Harder, Better, Faster, Stronger"
 },
 "3139537531": {
 "album": "2020's Pop Lullabies for Babies",
@@ -51356,6 +51677,19 @@
 "rank": 312843,
 "title": "I Have Nothing"
 },
+"3415712841": {
+"album": "HARDER BETTER FASTER STRONGER",
+"artist": "NMO",
+"artist_id": 5857771,
+"cover": "https://cdn-images.dzcdn.net/images/cover/54c341a859233db9003dec9bedfee694/250x250-000000-80-0-0.jpg",
+"date": "2025-06-27",
+"duration": 262,
+"full_title": "HARDER BETTER FASTER STRONGER",
+"id": 3415712841,
+"isrc": "QZTB52531135",
+"rank": 377404,
+"title": "HARDER BETTER FASTER STRONGER"
+},
 "3417169731": {
 "album": "Rub-A-Dub Market (Bonus Track Version)",
 "artist": "Luciano",
@@ -51657,6 +51991,19 @@
 "rank": 121457,
 "title": "Тільки там"
 },
+"3430758411": {
+"album": "Surgery Sessions (20th Anniversary Edition)",
+"artist": "The Teardrops",
+"artist_id": 316639,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c80c7f196e7917243b8ea26acff1c05b/250x250-000000-80-0-0.jpg",
+"date": "2005-06-24",
+"duration": 209,
+"full_title": "Set Me Free (Bonus Track)",
+"id": 3430758411,
+"isrc": "USDHM2503359",
+"rank": 100000,
+"title": "Set Me Free (Bonus Track)"
+},
 "3433241571": {
 "album": "Вітер",
 "artist": "KALUSH",
@@ -51948,6 +52295,32 @@
 "rank": 766540,
 "title": "YUKON"
 },
+"3455186721": {
+"album": "Victoria (Bonus Track Moldova)",
+"artist": "Diego Demontis",
+"artist_id": 334763491,
+"cover": "https://cdn-images.dzcdn.net/images/cover/5049e02ceb4e06b672412521ab1911fe/250x250-000000-80-0-0.jpg",
+"date": "2025-07-11",
+"duration": 239,
+"full_title": "Victoria (Bonus Track Moldova)",
+"id": 3455186721,
+"isrc": "QZWFF2506525",
+"rank": 100000,
+"title": "Victoria (Bonus Track Moldova)"
+},
+"3456020581": {
+"album": "Can't Get You out of My Head",
+"artist": "Sunset Chasers",
+"artist_id": 5314027,
+"cover": "https://cdn-images.dzcdn.net/images/cover/dddff80d1061857493591a20a5b3df03/250x250-000000-80-0-0.jpg",
+"date": "2025-08-01",
+"duration": 182,
+"full_title": "Can't Get You out of My Head",
+"id": 3456020581,
+"isrc": "NLYK92500383",
+"rank": 584705,
+"title": "Can't Get You out of My Head"
+},
 "3456312471": {
 "album": "Track",
 "artist": "Marco Ivy",
@@ -51975,6 +52348,19 @@
 "title": "Марш норманів"
 },
 "345988741": null,
+"346021521": {
+"album": "Therapy",
+"artist": "Evante",
+"artist_id": 6009986,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7e189556d42afe1c07cb42d8c9ea6da1/250x250-000000-80-0-0.jpg",
+"date": "2017-04-14",
+"duration": 184,
+"full_title": "On Me (Bonus Track)",
+"id": 346021521,
+"isrc": "QM6XS1703789",
+"rank": 21436,
+"title": "On Me"
+},
 "3463318281": {
 "album": "YABADABADU",
 "artist": "Artem Pivovarov",
@@ -52629,6 +53015,19 @@
 "rank": 835870,
 "title": "How Deep Is Your Love"
 },
+"3501250531": {
+"album": "Set Me Free",
+"artist": "Veroverius",
+"artist_id": 333269401,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d4b18257de36698ab587288f4f42d2f7/250x250-000000-80-0-0.jpg",
+"date": "2025-08-16",
+"duration": 197,
+"full_title": "Set Me Free (Title Track)",
+"id": 3501250531,
+"isrc": "QZWFV2550376",
+"rank": 100000,
+"title": "Set Me Free (Title Track)"
+},
 "3502053411": null,
 "3502455981": {
 "album": "Бульбашки",
@@ -52864,6 +53263,19 @@
 "isrc": "USUM71603531",
 "rank": 843532,
 "title": "Mercy"
+},
+"3516070401": {
+"album": "Ascaris Spaghetti",
+"artist": "Calloffboobjans",
+"artist_id": 341891731,
+"cover": "https://cdn-images.dzcdn.net/images/cover/82de9b8e3461e2ff78bba4f4b66daad1/250x250-000000-80-0-0.jpg",
+"date": "2025-08-01",
+"duration": 191,
+"full_title": "Підманула (Bonus Track)",
+"id": 3516070401,
+"isrc": "USL4Q2550866",
+"rank": 6418,
+"title": "Підманула (Bonus Track)"
 },
 "3518926651": {
 "album": "Мертві Бджоли-Метелики",
@@ -53655,6 +54067,32 @@
 "rank": 119776,
 "title": "The Fate of Ophelia"
 },
+"3595996282": {
+"album": "The Life of a Showgirl (Track by Track Version)",
+"artist": "Taylor Swift",
+"artist_id": 12246,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1cd086f149431b11158bd3516ca4ab91/250x250-000000-80-0-0.jpg",
+"date": "2025-10-07",
+"duration": 44,
+"full_title": "Opalite (Track by Track)",
+"id": 3595996282,
+"isrc": "USUG12508939",
+"rank": 92248,
+"title": "Opalite"
+},
+"3595996292": {
+"album": "The Life of a Showgirl (Track by Track Version)",
+"artist": "Taylor Swift",
+"artist_id": 12246,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1cd086f149431b11158bd3516ca4ab91/250x250-000000-80-0-0.jpg",
+"date": "2025-10-07",
+"duration": 235,
+"full_title": "Opalite",
+"id": 3595996292,
+"isrc": "USUG12506438",
+"rank": 155911,
+"title": "Opalite"
+},
 "3597500252": {
 "album": "The Man I Used to Be (Deluxe Edition)",
 "artist": "Jon Terra",
@@ -53761,6 +54199,19 @@
 "rank": 491700,
 "title": "Say It Right"
 },
+"3602694362": {
+"album": "Can't Get You out of My Head",
+"artist": "Mondello'G",
+"artist_id": 68917422,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b60db3e52d6e31374e57ae92a540a10e/250x250-000000-80-0-0.jpg",
+"date": "2023-09-01",
+"duration": 148,
+"full_title": "Can't Get You out of My Head",
+"id": 3602694362,
+"isrc": "QMDA62376680",
+"rank": 491990,
+"title": "Can't Get You out of My Head"
+},
 "3602700702": null,
 "3602771042": {
 "album": "The Life of a Showgirl (Track by Track Version)",
@@ -53774,6 +54225,32 @@
 "isrc": "USUG12508942",
 "rank": 36971,
 "title": "The Fate of Ophelia"
+},
+"3602771082": {
+"album": "The Life of a Showgirl (Track by Track Version)",
+"artist": "Taylor Swift",
+"artist_id": 12246,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1cd086f149431b11158bd3516ca4ab91/250x250-000000-80-0-0.jpg",
+"date": "2025-10-07",
+"duration": 44,
+"full_title": "Opalite (Track by Track)",
+"id": 3602771082,
+"isrc": "USUG12508939",
+"rank": 30262,
+"title": "Opalite"
+},
+"3602771092": {
+"album": "The Life of a Showgirl (Track by Track Version)",
+"artist": "Taylor Swift",
+"artist_id": 12246,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1cd086f149431b11158bd3516ca4ab91/250x250-000000-80-0-0.jpg",
+"date": "2025-10-07",
+"duration": 235,
+"full_title": "Opalite",
+"id": 3602771092,
+"isrc": "USUG12506438",
+"rank": 39497,
+"title": "Opalite"
 },
 "360301951": {
 "album": "Harry Styles",
@@ -56423,6 +56900,19 @@
 "rank": 100000,
 "title": "Out of Control (Bonus Conservatives Track)"
 },
+"3814502202": {
+"album": "Harder, Better, Faster, Stronger",
+"artist": "Charles B",
+"artist_id": 804340,
+"cover": "https://cdn-images.dzcdn.net/images/cover/30bdad64fead67d55808f9dc58d939b9/250x250-000000-80-0-0.jpg",
+"date": "2026-02-06",
+"duration": 161,
+"full_title": "Harder, Better, Faster, Stronger",
+"id": 3814502202,
+"isrc": "CA5KR2614156",
+"rank": 422144,
+"title": "Harder, Better, Faster, Stronger"
+},
 "381490431": {
 "album": "Menashe (Original Motion Picture Soundtrack)",
 "artist": "Aaron Martin",
@@ -56448,6 +56938,19 @@
 "isrc": "RUA1H1770186",
 "rank": 21127,
 "title": "Вавилон (Bonus Track)"
+},
+"3818320361": {
+"album": "Victoria (Track 5) (feat. Lokuraz, Ryu Btz, Charly Bless & St Bwoy)",
+"artist": "Grace Family Crew Internacional",
+"artist_id": 295671131,
+"cover": "https://cdn-images.dzcdn.net/images/cover/2fc4132b638a4b40e1570d19ceba5fd0/250x250-000000-80-0-0.jpg",
+"date": "2026-01-30",
+"duration": 262,
+"full_title": "Victoria (Track 5) (feat. Lokuraz, Ryu Btz, Charly Bless & St Bwoy)",
+"id": 3818320361,
+"isrc": "QZHN92620839",
+"rank": 100000,
+"title": "Victoria (Track 5) (feat. Lokuraz, Ryu Btz, Charly Bless & St Bwoy)"
 },
 "3818370711": {
 "album": "Dance with the Devil",
@@ -56505,6 +57008,19 @@
 "3824710": null,
 "3824997371": null,
 "3824997381": null,
+"3826772501": {
+"album": "FYH482 - Find Your Harmony Radio Episode #482",
+"artist": "SOLOUR",
+"artist_id": 281658091,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d588c8b2a6a379d1feb3ee370aea2e20/250x250-000000-80-0-0.jpg",
+"date": "2026-02-06",
+"duration": 195,
+"full_title": "Set Me Free (FYH482) [LIGHT SIDE TRACK OF THE WEEK]",
+"id": 3826772501,
+"isrc": "GBKQU2613219",
+"rank": 21832,
+"title": "Set Me Free (FYH482) [LIGHT SIDE TRACK OF THE WEEK]"
+},
 "3827019151": {
 "album": "На беззвучний (OST «Мавка.Справжній Міф»)",
 "artist": "YAKTAK",
@@ -56748,6 +57264,19 @@
 "title": "Адвокат"
 },
 "3849270011": null,
+"3849716471": {
+"album": "В бесконечной глубине",
+"artist": "YOUR KING",
+"artist_id": 374029231,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1e84abd41ee283f9542ed65a95c51f3c/250x250-000000-80-0-0.jpg",
+"date": "2026-02-20",
+"duration": 221,
+"full_title": "Ведьма (bonus track)",
+"id": 3849716471,
+"isrc": "RUB522600114",
+"rank": 100000,
+"title": "Ведьма"
+},
 "385154021": {
 "album": "Моя любовь",
 "artist": "MAX BARSKIH",
@@ -57866,6 +58395,19 @@
 "rank": 100000,
 "title": "ENEMY (bonus track)"
 },
+"3939297011": {
+"album": "Check This Up! (Remastered 2025)",
+"artist": "Red Rooster",
+"artist_id": 497665,
+"cover": "https://cdn-images.dzcdn.net/images/cover/2d81671515c55cffc78199b239afbd9f/250x250-000000-80-0-0.jpg",
+"date": "1995-12-27",
+"duration": 302,
+"full_title": "Set Me Free (Bonus Track)",
+"id": 3939297011,
+"isrc": "PL7M32600014",
+"rank": 7830,
+"title": "Set Me Free"
+},
 "3945788321": {
 "album": "Відлік",
 "artist": "YARMAK",
@@ -58130,6 +58672,45 @@
 "title": "Someone Like You (Bonus Track) [Versión en estilo bossa nova]"
 },
 "3961514991": null,
+"396317022": {
+"album": "Create Your Stem Files Collection Vol 7 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To Lady Gaga",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8922372acc5ca125edd2fd44bcc2fc0f/250x250-000000-80-0-0.jpg",
+"date": "2017-08-06",
+"duration": 250,
+"full_title": "The Cure (Special Extended Bass Track)",
+"id": 396317022,
+"isrc": "ITQ791710471",
+"rank": 21307,
+"title": "The Cure (Special Extended Bass Track)"
+},
+"396317032": {
+"album": "Create Your Stem Files Collection Vol 7 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To Lady Gaga",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8922372acc5ca125edd2fd44bcc2fc0f/250x250-000000-80-0-0.jpg",
+"date": "2017-08-06",
+"duration": 250,
+"full_title": "The Cure (Special Extended Synths Track)",
+"id": 396317032,
+"isrc": "ITQ791710472",
+"rank": 26544,
+"title": "The Cure (Special Extended Synths Track)"
+},
+"396317042": {
+"album": "Create Your Stem Files Collection Vol 7 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To Lady Gaga",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8922372acc5ca125edd2fd44bcc2fc0f/250x250-000000-80-0-0.jpg",
+"date": "2017-08-06",
+"duration": 250,
+"full_title": "The Cure (Special Extended All Sound Track)",
+"id": 396317042,
+"isrc": "ITQ791710473",
+"rank": 21511,
+"title": "The Cure (Special Extended All Sound Track)"
+},
 "396317322": {
 "album": "Create Your Stem Files Collection Vol 7 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To Lady Gaga",
 "artist": "Express Groove",
@@ -58418,6 +58999,45 @@
 "isrc": "QZWFP2669177",
 "rank": 2760,
 "title": "JOYRIDE (BONUS TRACK)"
+},
+"3984403271": {
+"album": "Arcane League of Legends: Season 2 (Soundtrack from the Animated Series)",
+"artist": "Stromae",
+"artist_id": 310260,
+"cover": "https://cdn-images.dzcdn.net/images/cover/758ccd25e7a5d725bcaf6294a566ddf2/250x250-000000-80-0-0.jpg",
+"date": "2026-04-27",
+"duration": 147,
+"full_title": "Ma Meilleure Ennemie (from the series Arcane League of Legends)",
+"id": 3984403271,
+"isrc": "USA2P2459602",
+"rank": 622989,
+"title": "Ma Meilleure Ennemie (from the series Arcane League of Legends)"
+},
+"3984403381": {
+"album": "Arcane League of Legends: Season 2 Original Soundtrack (Extended Edition)",
+"artist": "Stromae",
+"artist_id": 310260,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7848f386b4b919bed2ea4daf49af163c/250x250-000000-80-0-0.jpg",
+"date": "2026-04-27",
+"duration": 201,
+"full_title": "Ma Meilleure Ennemie ft. Coldplay (from the series Arcane League of Legends)",
+"id": 3984403381,
+"isrc": "USA2P2513335",
+"rank": 324550,
+"title": "Ma Meilleure Ennemie ft. Coldplay (from the series Arcane League of Legends)"
+},
+"3984403801": {
+"album": "Arcane League of Legends: Season 2 Original Soundtrack (Extended Edition)",
+"artist": "Stromae",
+"artist_id": 310260,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7848f386b4b919bed2ea4daf49af163c/250x250-000000-80-0-0.jpg",
+"date": "2026-04-27",
+"duration": 147,
+"full_title": "Ma Meilleure Ennemie (from the series Arcane League of Legends)",
+"id": 3984403801,
+"isrc": "USA2P2459602",
+"rank": 354918,
+"title": "Ma Meilleure Ennemie (from the series Arcane League of Legends)"
 },
 "3984403821": null,
 "398568192": {
@@ -59741,6 +60361,19 @@
 "rank": 100000,
 "title": "Numb (Bonus Track)"
 },
+"4115957711": {
+"album": "Bosque Vacío",
+"artist": "SuSu",
+"artist_id": 2817351,
+"cover": "https://cdn-images.dzcdn.net/images/cover/0ac91abe8c9d980a00f606db8ea36af0/250x250-000000-80-0-0.jpg",
+"date": "2012-05-22",
+"duration": 213,
+"full_title": "Can`t Get You Out Of My Head (Bonus Track)",
+"id": 4115957711,
+"isrc": "ES31E2101978",
+"rank": 100000,
+"title": "Can`t Get You Out Of My Head"
+},
 "411686642": {
 "album": "Deep Concentration 101 - Track to Achieve Awareness, Mindfulness Music Zone",
 "artist": "Concentration Lacour",
@@ -59753,6 +60386,19 @@
 "isrc": "ITO101760853",
 "rank": 0,
 "title": "Self Esteem"
+},
+"4118049971": {
+"album": "AFTERLYFE",
+"artist": "ccolt",
+"artist_id": 263565691,
+"cover": "https://cdn-images.dzcdn.net/images/cover/32e2aa520e249f8827af0209848c5527/250x250-000000-80-0-0.jpg",
+"date": "2025-04-24",
+"duration": 170,
+"full_title": "SET ME FREE (Bonus Track)",
+"id": 4118049971,
+"isrc": "QT6ED2679250",
+"rank": 100000,
+"title": "SET ME FREE (Bonus Track)"
 },
 "4118244421": {
 "album": "Nimrods Original Soundtrack",
@@ -60021,6 +60667,19 @@
 "rank": 100000,
 "title": "Город"
 },
+"4137186741": {
+"album": "Drums Of The Big Hits 2026, Vol. 3 (Special Drum Versions)",
+"artist": "Kar Vogue",
+"artist_id": 7122177,
+"cover": "https://cdn-images.dzcdn.net/images/cover/dc5bd88abd69a9caec12c45eb4cae848/250x250-000000-80-0-0.jpg",
+"date": "2026-07-06",
+"duration": 264,
+"full_title": "Opalite (Extended Drum Track)",
+"id": 4137186741,
+"isrc": "ITQ792610261",
+"rank": 100000,
+"title": "Opalite"
+},
 "4137186761": {
 "album": "Drums Of The Big Hits 2026, Vol. 3 (Special Drum Versions)",
 "artist": "Kar Vogue",
@@ -60216,6 +60875,45 @@
 "isrc": "AEA2L2692093",
 "rank": 100000,
 "title": "ROCKSTAR (Bonus Track)"
+},
+"4149122132": {
+"album": "Create Your Stem Files Collection, Vol. 73 (Instrumental Versions And Tracks With Separate Sounds)",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ade926497ec860bbaede053075a7b2a6/250x250-000000-80-0-0.jpg",
+"date": "2026-07-08",
+"duration": 264,
+"full_title": "Opalite (Extended Drum Track)",
+"id": 4149122132,
+"isrc": "ITQ792610261",
+"rank": 100000,
+"title": "Opalite"
+},
+"4149122142": {
+"album": "Create Your Stem Files Collection, Vol. 73 (Instrumental Versions And Tracks With Separate Sounds)",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ade926497ec860bbaede053075a7b2a6/250x250-000000-80-0-0.jpg",
+"date": "2026-07-08",
+"duration": 249,
+"full_title": "Opalite (Extended Bass Track)",
+"id": 4149122142,
+"isrc": "ITQ792610273",
+"rank": 100000,
+"title": "Opalite"
+},
+"4149122152": {
+"album": "Create Your Stem Files Collection, Vol. 73 (Instrumental Versions And Tracks With Separate Sounds)",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ade926497ec860bbaede053075a7b2a6/250x250-000000-80-0-0.jpg",
+"date": "2026-07-08",
+"duration": 249,
+"full_title": "Opalite (Extended Synths Track)",
+"id": 4149122152,
+"isrc": "ITQ792610274",
+"rank": 100000,
+"title": "Opalite"
 },
 "4149122182": {
 "album": "Create Your Stem Files Collection, Vol. 73 (Instrumental Versions And Tracks With Separate Sounds)",
@@ -61208,6 +61906,19 @@
 "rank": 285784,
 "title": "Люди для людей"
 },
+"4259200001": {
+"album": "Des lols et des quoi",
+"artist": "Mylène Farmer",
+"artist_id": 358,
+"cover": "https://cdn-images.dzcdn.net/images/cover/166f951fa75fd2a19fff48709c9969dc/250x250-000000-80-0-0.jpg",
+"date": "2026-09-11",
+"duration": 219,
+"full_title": "Des lols et des quoi",
+"id": 4259200001,
+"isrc": "FR02R2600100",
+"rank": 788202,
+"title": "Des lols et des quoi"
+},
 "4259537121": null,
 "4260530081": {
 "album": "Fire,Water, & Baking Soda",
@@ -61776,6 +62487,19 @@
 "4309243012": null,
 "4309243052": null,
 "4309243142": null,
+"4310076152": {
+"album": "We All Make Amends In The End (Deluxe Edition)",
+"artist": "Scars On 45",
+"artist_id": 869422,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4558ffc3d465bcf18c5c8b3baef59cac/250x250-000000-80-0-0.jpg",
+"date": "2026-09-26",
+"duration": 301,
+"full_title": "Mr Know It All (Bonus Track)",
+"id": 4310076152,
+"isrc": "QTA2Q2674473",
+"rank": 26779,
+"title": "Mr Know It All (Bonus Track)"
+},
 "431038422": {
 "album": "Вихідний",
 "artist": "DZIDZIO",
@@ -61859,6 +62583,45 @@
 "4311601": null,
 "4311602": null,
 "4311603": null,
+"431389052": {
+"album": "Create Your Stem Files Collection Vol 8 (Special Instrumental Versions And tracks with separate sounds Tribute To One Direction-Dua Lipa-U2-",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ed0773b89eafefa52528c388c61a6663/250x250-000000-80-0-0.jpg",
+"date": "2017-10-01",
+"duration": 243,
+"full_title": "New Rules (Special Extended Drum Track)",
+"id": 431389052,
+"isrc": "ITQ791710810",
+"rank": 1996,
+"title": "New Rules"
+},
+"431389072": {
+"album": "Create Your Stem Files Collection Vol 8 (Special Instrumental Versions And tracks with separate sounds Tribute To One Direction-Dua Lipa-U2-",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ed0773b89eafefa52528c388c61a6663/250x250-000000-80-0-0.jpg",
+"date": "2017-10-01",
+"duration": 243,
+"full_title": "New Rules (Special Extended Synths Track)",
+"id": 431389072,
+"isrc": "ITQ791710812",
+"rank": 26611,
+"title": "New Rules"
+},
+"431389082": {
+"album": "Create Your Stem Files Collection Vol 8 (Special Instrumental Versions And tracks with separate sounds Tribute To One Direction-Dua Lipa-U2-",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ed0773b89eafefa52528c388c61a6663/250x250-000000-80-0-0.jpg",
+"date": "2017-10-01",
+"duration": 243,
+"full_title": "New Rules (Special Extended All Sound Track)",
+"id": 431389082,
+"isrc": "ITQ791710813",
+"rank": 18619,
+"title": "New Rules"
+},
 "431389452": {
 "album": "Create Your Stem Files Collection Vol 8 (Special Instrumental Versions And tracks with separate sounds Tribute To One Direction-Dua Lipa-U2-",
 "artist": "Express Groove",
@@ -62698,6 +63461,19 @@
 "isrc": "QZ7682600011",
 "rank": 100000,
 "title": "Chances (Bonus Track)"
+},
+"4360886861": {
+"album": "UGLY",
+"artist": "Teddy Swims",
+"artist_id": 64927672,
+"cover": null,
+"date": "2027-01-22",
+"duration": 198,
+"full_title": "Mr. Know It All",
+"id": 4360886861,
+"isrc": "USWB12601324",
+"rank": 476318,
+"title": "Mr. Know It All"
 },
 "4361643781": {
 "album": "Червоні прапорці",
@@ -63789,6 +64565,19 @@
 "rank": 428525,
 "title": "Die For You"
 },
+"4429730541": {
+"album": "Mr. Know It All (From Preservation Hall)",
+"artist": "Teddy Swims",
+"artist_id": 64927672,
+"cover": "https://cdn-images.dzcdn.net/images/cover/aad152b80f5df98c51609bdbc951f275/250x250-000000-80-0-0.jpg",
+"date": "2026-12-04",
+"duration": 312,
+"full_title": "Mr. Know It All (From Preservation Hall)",
+"id": 4429730541,
+"isrc": "USWB12605471",
+"rank": 631456,
+"title": "Mr. Know It All"
+},
 "4430427591": {
 "album": "Create Your Stem Files Collection, Vol. 75 (Instrumental Versions And Tracks With Separate Sounds)",
 "artist": "Express Groove",
@@ -64023,6 +64812,19 @@
 "isrc": "FR02R2600120",
 "rank": 474724,
 "title": "Combien pour la nuit"
+},
+"4447919301": {
+"album": "Des lols et des quoi (Remixes)",
+"artist": "Mylène Farmer",
+"artist_id": 358,
+"cover": "https://cdn-images.dzcdn.net/images/cover/86ade093b9d8db329416317a123e6576/250x250-000000-80-0-0.jpg",
+"date": "2026-12-10",
+"duration": 218,
+"full_title": "Des lols et des quoi",
+"id": 4447919301,
+"isrc": "FR02R2600100",
+"rank": 429784,
+"title": "Des lols et des quoi"
 },
 "4448977761": null,
 "4449483211": {
@@ -67025,6 +67827,19 @@
 },
 "578072482": null,
 "578072512": null,
+"578729742": {
+"album": "With Julia",
+"artist": "Kid Francescoli",
+"artist_id": 56333,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4c8bf7f82f8f64a98c2988e4507cd5cc/250x250-000000-80-0-0.jpg",
+"date": "2014-04-21",
+"duration": 202,
+"full_title": "Mr. Know It All",
+"id": 578729742,
+"isrc": "FRU451400226",
+"rank": 315826,
+"title": "Mr. Know It All"
+},
 "579892872": {
 "album": "Origins (Deluxe)",
 "artist": "Imagine Dragons",
@@ -67850,6 +68665,19 @@
 "rank": 782245,
 "title": "Bla Bla Bla"
 },
+"61102359": {
+"album": "The Abbey Road Sessions",
+"artist": "Kylie Minogue",
+"artist_id": 479,
+"cover": "https://cdn-images.dzcdn.net/images/cover/162ecb3b9de9a991211c52c46f551245/250x250-000000-80-0-0.jpg",
+"date": "2012-10-26",
+"duration": 214,
+"full_title": "Can't Get You out of My Head",
+"id": 61102359,
+"isrc": "GBAYE1201998",
+"rank": 303698,
+"title": "Can't Get You out of My Head"
+},
 "611102852": {
 "album": "Ghetto Baby",
 "artist": "Big Osama",
@@ -67983,6 +68811,19 @@
 "isrc": "FR6V81372631",
 "rank": 0,
 "title": "Maneater (Professional Backing Track)"
+},
+"61394560": {
+"album": "00s Chart Hits - Professional Backing Tracks, Vol.1 (Hits of the Decade)",
+"artist": "You Entertain",
+"artist_id": 4047156,
+"cover": "https://cdn-images.dzcdn.net/images/cover/70592aa7d7817d2f7a1932ff19e1f086/250x250-000000-80-0-0.jpg",
+"date": "2012-01-01",
+"duration": 246,
+"full_title": "Can't Get You Out of My Head (Professional Backing Track) (In the Style of Kylie Minogue)",
+"id": 61394560,
+"isrc": "FR6V81372640",
+"rank": 43,
+"title": "Can't Get You Out of My Head (Professional Backing Track)"
 },
 "61394562": {
 "album": "00s Chart Hits - Professional Backing Tracks, Vol.1 (Hits of the Decade)",
@@ -69255,6 +70096,19 @@
 "title": "Till I Collapse"
 },
 "63985692": null,
+"640166622": {
+"album": "Hunza (Original Motion Picture Soundtrack)",
+"artist": "Tristan Bres",
+"artist_id": 13720185,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ec07de632e17abd03359a9cfa92ad429/250x250-000000-80-0-0.jpg",
+"date": "2019-03-05",
+"duration": 131,
+"full_title": "Arktika",
+"id": 640166622,
+"isrc": "CH6541920279",
+"rank": 22213,
+"title": "Arktika"
+},
 "6410052": null,
 "641413792": {
 "album": "A State Of Trance Top 20 - March 2019 (Selected by Armin van Buuren) (Miami Edition)",
@@ -69714,6 +70568,19 @@
 "isrc": "FR6V81646985",
 "rank": 15698,
 "title": "Where Is the Love? (Professional Backing Track)"
+},
+"65512134": {
+"album": "00's No.1s - Professional Backing Tracks, Vol.1",
+"artist": "You Entertain",
+"artist_id": 4047156,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c8e420dbf526e07985a5297253587377/250x250-000000-80-0-0.jpg",
+"date": "2013-01-01",
+"duration": 246,
+"full_title": "Can't Get You Out of My Head (Professional Backing Track) (In the Style of Kylie Minogue)",
+"id": 65512134,
+"isrc": "FR6V81647003",
+"rank": 21455,
+"title": "Can't Get You Out of My Head (Professional Backing Track)"
 },
 "65512137": {
 "album": "00's No.1s - Professional Backing Tracks, Vol.1",
@@ -72855,6 +73722,19 @@
 "737967312": null,
 "737967412": null,
 "737967452": null,
+"73821761": {
+"album": "What to Expect",
+"artist": "Ryan Started the Fire",
+"artist_id": 5436876,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7a3fb7d3605ac731ac01db82f736aa7d/250x250-000000-80-0-0.jpg",
+"date": "2012-11-03",
+"duration": 323,
+"full_title": "Silence (Hidden Track)",
+"id": 73821761,
+"isrc": "QMKXY1200011",
+"rank": 0,
+"title": "Silence (Hidden Track)"
+},
 "73916140": null,
 "73916142": {
 "album": "For Emma, Forever Ago",
@@ -73300,6 +74180,19 @@
 "rank": 146420,
 "title": "Pszczółka Maja"
 },
+"748659952": {
+"album": "Of the Essence",
+"artist": "Paisha Love",
+"artist_id": 13012191,
+"cover": "https://cdn-images.dzcdn.net/images/cover/dbd76dee7759bf81af375f739a80ef46/250x250-000000-80-0-0.jpg",
+"date": "2019-09-28",
+"duration": 238,
+"full_title": "Shots (Bonus Track)",
+"id": 748659952,
+"isrc": "TCAEK1947211",
+"rank": 15543,
+"title": "Shots (Bonus Track)"
+},
 "749693602": {
 "album": "Noir",
 "artist": "Nomad & Lola",
@@ -73328,6 +74221,19 @@
 },
 "75063691": null,
 "75135634": null,
+"75513236": {
+"album": "Ex Umbra In Solem",
+"artist": "The Taste of Tragedy",
+"artist_id": 5567845,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f9a0e40c9d72dd6808846b5ca79d929f/250x250-000000-80-0-0.jpg",
+"date": "2014-09-07",
+"duration": 214,
+"full_title": "Set Me Free (feat. Mike Drums) [Bonus Track]",
+"id": 75513236,
+"isrc": "GBMJG1408623",
+"rank": 0,
+"title": "Set Me Free (feat. Mike Drums) [Bonus Track]"
+},
 "75526535": {
 "album": "Settle (Special Edition)",
 "artist": "Disclosure",
@@ -73730,6 +74636,19 @@
 "title": "Wonderwall (Bonus Track)"
 },
 "76734687": null,
+"767397142": {
+"album": "Cult Classic (Remastered)",
+"artist": "Blue Öyster Cult",
+"artist_id": 692,
+"cover": "https://cdn-images.dzcdn.net/images/cover/143c55a3fdb5d3055d56969c7519ba71/250x250-000000-80-0-0.jpg",
+"date": "2020-01-24",
+"duration": 307,
+"full_title": "(Don't Fear) The Reaper (Remastered)",
+"id": 767397142,
+"isrc": "ITG272000174",
+"rank": 481701,
+"title": "(Don't Fear) The Reaper"
+},
 "7674864": {
 "album": "How To Save A Life",
 "artist": "The Fray",
@@ -73965,6 +74884,19 @@
 "rank": 7152,
 "title": "Bedshaped"
 },
+"770066102": {
+"album": "Огонь",
+"artist": "Агидель",
+"artist_id": 75274022,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c8c193cee0953276b63f9beb96210fbb/250x250-000000-80-0-0.jpg",
+"date": "2017-07-17",
+"duration": 207,
+"full_title": "Ведьма (Bonus Track)",
+"id": 770066102,
+"isrc": "AEA0Q1981857",
+"rank": 21606,
+"title": "Ведьма (Bonus Track)"
+},
 "770085062": {
 "album": "Za mechtoj",
 "artist": "Ані Лорак",
@@ -74152,6 +75084,19 @@
 "title": "!"
 },
 "770943002": null,
+"77094610": {
+"album": "She's No Angel",
+"artist": "Hollestate",
+"artist_id": 5741286,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1b5550ffe963a9ff4fa16e75f0a592fe/250x250-000000-80-0-0.jpg",
+"date": "2010-05-25",
+"duration": 170,
+"full_title": "Set Me Free (Bonus Track)",
+"id": 77094610,
+"isrc": "USCGJ1094847",
+"rank": 1638,
+"title": "Set Me Free (Bonus Track)"
+},
 "7718385": null,
 "77212016": {
 "album": "The Music4Hope Foundation",
@@ -75743,6 +76688,19 @@
 "isrc": "USA5W0800542",
 "rank": 822,
 "title": "Have Yourself A Merry Little Christmas (Low w/o background vocals)"
+},
+"82692320": {
+"album": "The Essential Blue Öyster Cult",
+"artist": "Blue Öyster Cult",
+"artist_id": 692,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d3f4cbd1d3ac37617d00e01a1367f22c/250x250-000000-80-0-0.jpg",
+"date": "2012-04-17",
+"duration": 308,
+"full_title": "(Don't Fear) The Reaper",
+"id": 82692320,
+"isrc": "USSM17600477",
+"rank": 706666,
+"title": "(Don't Fear) The Reaper"
 },
 "827001762": {
 "album": "1+1",
@@ -78577,6 +79535,19 @@
 "title": "Time Is Running Out"
 },
 "934244552": null,
+"935484892": {
+"album": "Best of 2019",
+"artist": "Pomplamoose",
+"artist_id": 1017735,
+"cover": "https://cdn-images.dzcdn.net/images/cover/acb719d96ee08a5d60615d42d449b5f8/250x250-000000-80-0-0.jpg",
+"date": "2020-05-05",
+"duration": 248,
+"full_title": "Harder, Better, Faster, Stronger",
+"id": 935484892,
+"isrc": "QZGWW1980916",
+"rank": 482795,
+"title": "Harder, Better, Faster, Stronger"
+},
 "9357532": {
 "album": "Dangerous Liaisons (Reissue)",
 "artist": "Johnny Dangerous",
@@ -80016,6 +80987,7 @@
 "117750380": "V-EP7nGA3fQ",
 "118190312": "QMP-o8WXSPM",
 "118978520": "pdIclU_9Zvk",
+"118978524": "MV-c2d2_3jA",
 "118978532": "g0uwguXEHTA",
 "118978546": "lUdbxJXBuig",
 "118978566": "10p6sjMyk0k",
@@ -80038,6 +81010,7 @@
 "1240277242": "IH7CSrH0aeQ",
 "1250070132": "CnuGTvyBPvc",
 "1260315162": "KudOqAX02AA",
+"12660658": "LtIeJ0gNEM8",
 "12660660": "u4WX41WRv7k",
 "126884459": "actRHG9uQy0",
 "1272650962": "asQBSuGfD_k",
@@ -80047,8 +81020,8 @@
 "129314012": "vJP83RYIRSg",
 "129314018": "avxRSynfDCQ",
 "1297447612": "edg3MJmRR9k",
-"1297456542": "9F2JHLAa7-4",
-"1297474922": "BQxeAq3bxjE",
+"1297456542": "0H0PLKrVoiA",
+"1297474922": "Esg-zJ29ReU",
 "1297474952": "Thv988w-iTA",
 "1297474972": "TJ3Ci4yeQpA",
 "1297475112": "bVDMZDqOJFA",
@@ -80106,8 +81079,11 @@
 "141186335": null,
 "141186337": "FTRPOXap65s",
 "141186343": "5VlUTiilsmg",
+"141186345": "hcNo7qq_NaA",
 "141186425": "LIuWYS-fFyE",
+"141186427": "xTtEYelAZws",
 "141186429": "yYWqf4FMH8c",
+"141186441": "VM_ZtmTRXrI",
 "141189625": "nNjDeaytupc",
 "141189627": "PEIX3D9fmAE",
 "141189631": "W23J3lQCf_M",
@@ -80126,6 +81102,7 @@
 "142986206": "cNGjD0VG4R8",
 "14299463": "O5Kw41JAfG4",
 "14309715": "k8IlIC7lasU",
+"1432499182": "-LLZgdaaQaM",
 "1432930542": "wdSfFVe_L3s",
 "14343282": "VGkFuXOxz_g",
 "1434749162": "8BHM5D0h3UU",
@@ -80151,6 +81128,8 @@
 "14932102": "chSaLtz8lks",
 "1495144862": "iBN7IHWlvds",
 "1508186152": "szad9NmyYd4",
+"1511422912": "78D9JXBfuwA",
+"1511422932": "McOcSCXgpvo",
 "1511894562": "_-TtKrh5lls",
 "1516379772": "hcEkPLNNSJo",
 "15176710": "MKdndMXIVXw",
@@ -80208,6 +81187,7 @@
 "16667911": "UlANZSYZ2Js",
 "1678506517": "P5f84fYaAO4",
 "1682794377": "5gOia6qznyQ",
+"1686201037": "ofspgP0cKbE",
 "1687895517": "PcaCISyT-X0",
 "1689242257": "Fkm3mtcpspE",
 "1696485547": "9yAcZTy2BJ0",
@@ -80215,21 +81195,24 @@
 "1703487577": "ImtNN8n_xko",
 "1704901017": "BhuWhgS_HlA",
 "1707251617": "lM7wuO18xBI",
+"1707251647": "ZrmmqcvSfW8",
 "1707251657": "rqujnOh0I3I",
-"1707251697": "o5NH2yKhl1M",
+"1707251697": "uEb_fjSzT9c",
 "1707251727": "d04u9eEXqus",
 "1707251737": "GQ1xm-aEVLI",
 "1707251767": "oAFsYJEsd2M",
 "1707251797": "bGYKrvUijHg",
 "1707585217": "9AycR-yK1WU",
+"1707585277": "U05NbqtVQjs",
 "1707586767": "isL6ZWEoLUA",
 "17135110": "F57P9C4SAW4",
 "17135114": "ePQe5E69INg",
 "1714723637": "jTaoS2lO76A",
 "1714723647": "FaAbwyNlroA",
 "1714723747": "dzGzAcQGjU4",
-"1718366527": "98DDOVaE0Ss",
+"1718366527": "S1eyl-EbmeI",
 "1718366557": "jHc4sUiyoK0",
+"1718409947": "XDcRhx5HxEI",
 "1719064047": "eZslMJsyKdw",
 "1727217717": "_oRitKJ9HuQ",
 "1734581397": "KPW4_JxOIuk",
@@ -80249,8 +81232,10 @@
 "1808911977": "FXNo8U8x4V8",
 "1814754057": "Efn4lCY2u-E",
 "1826633587": "hbchClmyL5g",
+"1854940307": "hakcUw5Q1ZE",
 "1855585897": "TujpjWrw-ys",
 "1857477947": "HHUGB9R021M",
+"1857696727": "7M7SbbvzhbI",
 "1857696777": "SC6-TiN19uE",
 "1865037217": "6oaWFrsXv9M",
 "1865037227": "p13GxoKvs_0",
@@ -80270,7 +81255,7 @@
 "1895560297": "4YR_Mft7yIM",
 "1896602817": "9LPJg-Uelw0",
 "1905751117": "_fbq8RaKlxI",
-"1906462497": "7u4g9ByyBX8",
+"1906462497": "xVd6Ts3kcXs",
 "1910408597": "lH7wGCV7x2c",
 "1915730667": "StxxDbTxvgI",
 "1949383447": "Oesxo48RG3A",
@@ -80292,6 +81277,7 @@
 "1981264237": "S15d1jxBinU",
 "1982855677": "fPUR9TFt7_M",
 "1993531697": "bVDMZDqOJFA",
+"2004909277": "CaXHMkj7bm8",
 "2022842337": "4KmQNAAEfSI",
 "2040606227": "BJLc7aNigAA",
 "2055020317": "LXnIIfZlCAQ",
@@ -80307,12 +81293,14 @@
 "2104555137": "GGLUZKeh-YU",
 "2104555147": "B19R1kVZUTw",
 "2105158337": "G7KNmW9a75Y",
+"2105419407": "qVeQFrUrHYM",
 "2105875607": "ucJKWn5-wiI",
 "2111636417": "D0ipF47PuUI",
 "2121681987": "rIGuxlIFKLU",
 "2125516957": "HnrRa0BSXjQ",
 "2127240237": "Exm6g16jfNI",
 "2131011537": "zziNhc6ECZA",
+"2133375787": "3mZxH7lDaXM",
 "2137813737": "n1G5WiMoRjw",
 "2144299807": "n9loCK--fGA",
 "2166131137": "P047OT4o5vU",
@@ -80320,8 +81308,10 @@
 "2168791207": "8i1FTCxf7Bk",
 "2176852": "KUmZp8pR1uc",
 "2176856": "4Q4Gy2Z7xZ0",
+"2184115687": "Y16-hbY1JsA",
 "2184115777": "QkBTd8l8xD0",
 "2185519987": "T9msWgkqqXo",
+"2186597287": "lDHL2ljgX8E",
 "2199683717": "8S7EKNYAcsg",
 "2202059647": "B5njUYTXUjk",
 "2202059667": "BwzJsIJKosU",
@@ -80333,10 +81323,13 @@
 "2215207097": "Id0AjmcVTXk",
 "2220486917": "zQmk8obxl7E",
 "2226751557": "YV453FCajAw",
+"2232794867": "AZ2oXH1YMhg",
 "2236983927": "ueHLpVMfBMY",
 "2241635": "3XdeEtLXUNI",
 "2242123437": "epBSKFdWyG4",
+"2254470427": "3KHNGons59A",
 "2256673387": "KPRRxC4ZkEU",
+"2276651237": "Lq9ry6GnBD8",
 "2277698": "c-1HbeKzpo8",
 "2281570": "Dip1Nt2L0Ws",
 "2290042145": "D7CXeOCm-pk",
@@ -80345,6 +81338,7 @@
 "2309797795": "Sx8oZQMfniE",
 "2319265555": "9gWIIIr2Asw",
 "2325360305": "Btkzh12xN14",
+"2326442425": "dC2XFv4IpP4",
 "2333797815": "W6ItTroyMBk",
 "2338026965": "h6JLDA50TQo",
 "2362301695": "PL6vVQF6h6E",
@@ -80384,12 +81378,14 @@
 "2523988511": "EaQEnpYoA2U",
 "2525867": "NEoDwBvwt-E",
 "2526407891": "t3zqFusFXis",
-"2527769901": "O5l-OQMnmT4",
+"2527769901": "PHlC4RaJnRU",
 "2538019231": "3dm_5qWWDV8",
 "2551684": "MQKqLGcoZmE",
 "2551685": "gUxH1zN0yOc",
 "2552135": "0-3h5fGyT5o",
 "2554920412": "N9zc1Npy9iE",
+"2564832242": "qZznhWdu0Lo",
+"2564967302": "zSR_MbHZ7rE",
 "2581824602": "PzvIgU3_sc4",
 "2583541482": "-Ve5i7NzALY",
 "2595233982": "MEJLsPW2LZg",
@@ -80397,7 +81393,7 @@
 "2606176": "iMTbmmbn05w",
 "2609821432": null,
 "2618787302": "HNEnVMpwt8E",
-"2641894682": "o_rWKD-t-tA",
+"2641894682": "cKgxLAPZgjw",
 "2645821532": "bkGAYQpR2Kg",
 "2649469112": "Nmuv5dYb2P8",
 "2649469152": "dZcAFW2DHcQ",
@@ -80437,10 +81433,14 @@
 "2892634492": "EGM8_r3q0xI",
 "2908523061": "O4RIAvb2Apw",
 "2908523081": "kzVv-7uGJHg",
+"2908528541": "ift05mKIl_E",
+"2914970451": "PfGtuGUJwp8",
 "2924841": "it-xrhxHcoQ",
 "2940713741": "wFqYhV6MTog",
 "2947516331": "PfH7jq_uSCM",
+"2969764491": "DMRLtyigHgs",
 "2970847841": "re-lypasLdc",
+"2975925861": "7p5hbZi3OKI",
 "2976134821": "_fD2YDPsb8A",
 "2979855451": "p5wp3UBBt10",
 "2991821141": "2ZjAnh2BYHY",
@@ -80508,6 +81508,7 @@
 "3278604621": "23tiOZhTFb4",
 "3282495411": "8JxGh4If7hc",
 "3282495521": "cQb6W1_ppOQ",
+"3283964191": "OhKEUfSuRws",
 "3283964601": "LU4nwFuNg0c",
 "3289333861": "1F3OGIFnW1k",
 "3298238031": "eYVgR6hrj3I",
@@ -80521,7 +81522,7 @@
 "3335391001": "Q8slDmLe3v8",
 "3348770961": "TxpOS6jFORc",
 "3377867941": "vyWeSLE10WQ",
-"3398048391": "g5fLJmOfYZk",
+"3398048391": "ZRLmEoCLNok",
 "3400077541": "GTLdJ-CM7TQ",
 "3424697281": "cZVbBfyG6Gc",
 "3427080551": "Bj3zHxFuxRM",
@@ -80538,6 +81539,7 @@
 "3518926651": "tOMpafVw80I",
 "3529873491": "ZIrJN3XyZns",
 "3532231051": "SWKUpO2YfTw",
+"3537014921": "cTD3OmftKsU",
 "3551463531": "Rd8sHUzLew4",
 "3564586171": "eBJ2292RX4M",
 "357426771": "DM2inf9pGLk",
@@ -80572,6 +81574,7 @@
 "376215041": "vzhxWmsHxYY",
 "3763842212": "mrV8kK5t0V8",
 "3765205952": "lExpRPwxX_E",
+"3769038882": "qQK-Hn1Khdk",
 "378129111": "12kcpP-8jfM",
 "378294811": "WVqT0eruNzg",
 "378299591": "GHUql3OC_uU",
@@ -80579,6 +81582,7 @@
 "3785295542": "1V4AscLidWg",
 "3788156152": "C0Hv7woB1ik",
 "3788327552": "XAKtWaPK0_M",
+"3795015012": "8ER0NLEau5A",
 "3808284612": "brXH1cBcTtU",
 "3824591": "5rf1Sj6EIFE",
 "3829140": "sLaCYEEhTLs",
@@ -80615,8 +81619,10 @@
 "4123275": "Ju2svXCdKx8",
 "412545452": "DkXD5949qqQ",
 "4127307011": "qfzbijsKveQ",
+"41594361": "C7H5WSe0Gyw",
 "4162078": "0styaOLKHbQ",
 "4179615652": "KbWqhtIbw5M",
+"4179837532": "ldfU33TLmqo",
 "4195713": "d0KWiDGi_ek",
 "4238345412": "J31TlhvfD3A",
 "4242905": "3RwODFwgmxQ",
@@ -80746,6 +81752,7 @@
 "6435662": "PiihIwhjIvQ",
 "6435665": "cjEkBiMql0I",
 "64607942": "mqKTgUliviE",
+"648737922": "37Azj-eHw_M",
 "6489970": "e80g1I8LQco",
 "64927200": "xdN4NFdIoqM",
 "6558033": "-NFyvdJn10o",
@@ -80818,7 +81825,7 @@
 "73982869": "N0oTDhw8lNU",
 "74427067": "LmUZbrNzpYY",
 "74427068": "WzgHuMxsh8k",
-"746082892": "cXVuNpQhIEY",
+"746082892": "Ji7wbC4iJE4",
 "746082912": "TCUvv0LFAA0",
 "747399352": "1Lj1eEJ44q4",
 "747399482": "qVdpZJtBwGs",
@@ -80861,6 +81868,7 @@
 "81630608": "uoDK7eekBx4",
 "81630612": "DAaLa3vF8sU",
 "81630618": "7abfYUUtF6A",
+"81630628": "AfNMeVGXmFc",
 "82199334": "RcsUoC6DO-Y",
 "82715364": "q-gLRp5bSpw",
 "829185532": "f1auh7D0NF4",
@@ -80874,7 +81882,7 @@
 "850597732": "xAPf954XNwk",
 "853786902": "oIOq7BdSMKU",
 "859260762": "tTdZD5uFjLs",
-"86285113": "ZJAYHQty9Gk",
+"86285113": "41AYyn-amH0",
 "86285143": "3s-ww31AUtc",
 "86833875": "ag_szgUZPyU",
 "87171601": "e_pGbpyiFHE",
