@@ -27,7 +27,7 @@ jobs:
         env:
           TARGET: ${{ github.event.inputs.target || '4000' }}
           TIME_BUDGET_MIN: "130"
-          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          FREEZE_POOL: "1"  # no new songs for now (Ihor 2026-12-22); YouTube quota goes to backing tracks
         run: python -u pipeline/build_pool.py
       - name: Vocal check (new candidates)
         if: always()
@@ -47,7 +47,7 @@ jobs:
         timeout-minutes: 30
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-          INST_SEARCHES: "40"
+          INST_SEARCHES: "90"
         run: python -u pipeline/instrumentals.py && python -u pipeline/apply_checks.py
       - name: Commit results
         if: always()
