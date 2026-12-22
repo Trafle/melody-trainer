@@ -171,7 +171,9 @@ searches = 0
 last_seen = {}
 chans = load(INST + ".chans")  # channels where a search found an instrumental: indexed next run
 # Ukrainian songs first: the karaoke channels above are mostly English-language.
-for x in sorted(songs, key=lambda x: (x.get("region") != "ua", -x.get("rank", 0))):
+_published = {x["id"] for x in json.load(open(bp.OUT_PATH, encoding="utf-8"))}
+# Songs already in the game first (they play without a backing track now), Ukrainian first.
+for x in sorted(songs, key=lambda x: (x["id"] not in _published, x.get("region") != "ua", -x.get("rank", 0))):
     k = str(x["id"])
     if inst.get(k, {}).get("vid") or not chorus.get(k):
         continue

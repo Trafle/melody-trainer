@@ -212,8 +212,11 @@ function startSession(modeOverride) {
 
 function pickSong() {
   const now = Date.now();
-  const fresh = session.pool.filter((s) => !session.played.has(s.id));
+  let fresh = session.pool.filter((s) => !session.played.has(s.id));
   if (!fresh.length) return null;
+  // Mix (Ihor): two Ukrainian songs for every foreign one.
+  const ua = fresh.filter((s) => (s.region || "ua") === "ua"), world = fresh.filter((s) => s.region === "world");
+  if (ua.length && world.length) fresh = Math.random() < 2 / 3 ? ua : world;
   // ~30% of the time revisit a weak song (Leitner box 1-2) if any.
   const km = knowledgeMap();
   const weak = fresh.filter((s) => { const k = km.get(s.id); const r = data.songs[s.id]; return (k && k.score < 0.45) || (r && r.miss > 0 && r.box <= 2); });

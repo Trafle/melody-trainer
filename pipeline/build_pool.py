@@ -856,6 +856,13 @@ def main():
     cands, flags = collect_candidates()
     print("candidates:", len(cands))
     pool = pick_pool(cands, flags)
+    if os.environ.get("FREEZE_POOL"):
+        # Ihor (2026-12-22): no new songs for now; spend YouTube quota on backing tracks for the current ones.
+        keep = {x["id"] for x in json.load(open(OUT_PATH, encoding="utf-8"))}
+        wp = os.path.join(DATA, "inst_wanted.json")
+        if os.path.exists(wp):
+            keep |= {x["id"] for x in json.load(open(wp, encoding="utf-8"))}
+        pool = [x for x in pool if x["id"] in keep]
     print("after filtering:", len(pool))
     guess_channels(pool)
     build_channel_index()
