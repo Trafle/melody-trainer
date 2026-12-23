@@ -153,7 +153,11 @@ def title_match(vtitle, s):
             bp.norm(s["artist"]).split(" ")[0] in full:
         return True
     ft, fv, fa = fold(bp.norm(s["title"])), fold(vtitle), fold(bp.norm(s["artist"]))
-    return ft.strip() != "" and ft in fv and fa.split()[0:1] != [] and (" " + fa.split()[0] + " ") in fv
+    if ft.strip() != "" and ft in fv and fa.split()[0:1] != [] and (" " + fa.split()[0] + " ") in fv:
+        return True
+    # Long, distinctive titles match without the artist name (e.g. "Мінус НЕ СПИ МОЯ РІДНА ЗЕМЛЯ");
+    # the length check against the album track still guards against other songs.
+    return len(ft.split()) >= 3 and ft in fv
 
 
 durations = {}
@@ -184,6 +188,9 @@ for x in sorted(songs, key=lambda x: (x["id"] not in _published, x.get("region")
             if title_match(title, x) and INST_WORDS.search(title) and not NOT_INST.search(title):
                 cands.append(v)
     did_search = inst.get(k, {}).get("searched", False)
+    resq = inst.get(k, {}).get("resq", 0)
+    if did_search and not inst.get(k, {}).get("seen") and not resq and x["id"] in _published:
+        did_search, resq = False, 1  # searched before titles were logged and matching was fixed: try once more
     if did_search and any(title_match(t0, x) and INST_WORDS.search(t0) and not NOT_INST.search(t0)
                           for t0 in inst.get(k, {}).get("seen", [])):
         did_search = False  # an earlier search showed a match the old title check missed (e.g. Latin "i"): search again
@@ -204,7 +211,8 @@ for x in sorted(songs, key=lambda x: (x["id"] not in _published, x.get("region")
         except urllib.error.HTTPError as e:
             quota_hit = e.code == 403
     if not cands:
-        inst[k] = {"vid": None, "searched": did_search, "seen": last_seen.get(k, inst.get(k, {}).get("seen", []))}
+        inst[k] = {"vid": None, "searched": did_search, "seen": last_seen.get(k, inst.get(k, {}).get("seen", [])),
+                   **({"resq": 1} if resq and did_search else {})}
         continue
     try:
         durs(cands[:10])
