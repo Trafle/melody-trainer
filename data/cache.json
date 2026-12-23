@@ -16672,6 +16672,19 @@
 "title": "Otra Como Tu"
 },
 "1046717": null,
+"1047650602": {
+"album": "Solitary Man",
+"artist": "Matt Forbes",
+"artist_id": 12462830,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e0f62aa7a3592538537a188b5d328db5/250x250-000000-80-0-0.jpg",
+"date": "2017-10-20",
+"duration": 218,
+"full_title": "On Melancholy Hill (Bonus Track)",
+"id": 1047650602,
+"isrc": "QMEU31715644",
+"rank": 99264,
+"title": "On Melancholy Hill (Bonus Track)"
+},
 "104909406": {
 "album": "Swipe Right For Vintage",
 "artist": "Postmodern Jukebox",
@@ -17574,6 +17587,19 @@
 "rank": 126630,
 "title": "Машина"
 },
+"108563308": {
+"album": "Border of Reality (Bonus Tracks Version)",
+"artist": "Angel Dust",
+"artist_id": 142778,
+"cover": "https://cdn-images.dzcdn.net/images/cover/36ca7038cfa0ea73fcbe68cdde8937f7/250x250-000000-80-0-0.jpg",
+"date": "2001-06-12",
+"duration": 319,
+"full_title": "Centuries",
+"id": 108563308,
+"isrc": "US4E40603904",
+"rank": 125466,
+"title": "Centuries"
+},
 "108645374": {
 "album": "Frozen (Remastered Re-issue + Bonus 2007)",
 "artist": "Sentenced",
@@ -17651,6 +17677,19 @@
 "isrc": "USWB19901521",
 "rank": 475118,
 "title": "Losing My Religion"
+},
+"1091041622": {
+"album": "Greatest Hits",
+"artist": "Guns N' Roses",
+"artist_id": 663,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e4598a2fe01c6f65b0a2520aec20656e/250x250-000000-80-0-0.jpg",
+"date": "2020-09-25",
+"duration": 307,
+"full_title": "Ain't It Fun",
+"id": 1091041622,
+"isrc": "USIR10312448",
+"rank": 494377,
+"title": "Ain't It Fun"
 },
 "109133210": {
 "album": "Relaxing Christmas Piano Instrumentals",
@@ -17773,6 +17812,19 @@
 "rank": 399518,
 "title": "This is the Last Time"
 },
+"1095643": {
+"album": "The Mass",
+"artist": "ERA",
+"artist_id": 114,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9b8d11d688a0455176b8fdf95b1720be/250x250-000000-80-0-0.jpg",
+"date": "2003-03-03",
+"duration": 244,
+"full_title": "Looking For Something",
+"id": 1095643,
+"isrc": "NLB780280070",
+"rank": 369654,
+"title": "Looking For Something"
+},
 "109595226": {
 "album": "Souling (Bonus Track Edition)",
 "artist": "Allison Crowe",
@@ -17869,6 +17921,19 @@
 "isrc": "USMV21500010",
 "rank": 700542,
 "title": "Ironic"
+},
+"109903410": {
+"album": "Vamoosh String Book 1 Backing Tracks",
+"artist": "Thomas Gregory",
+"artist_id": 9083848,
+"cover": "https://cdn-images.dzcdn.net/images/cover/704a24f65fe8722e289ac37d05bc4586/250x250-000000-80-0-0.jpg",
+"date": "2015-09-28",
+"duration": 108,
+"full_title": "Dark Horse (Backing Track)",
+"id": 109903410,
+"isrc": "UKB4E1500118",
+"rank": 1939,
+"title": "Dark Horse (Backing Track)"
 },
 "1100827042": {
 "album": "Freak Out: All Time Dance Classics",
@@ -18031,6 +18096,32 @@
 "rank": 153001,
 "title": "А липи цвітуть"
 },
+"110892928": {
+"album": "Hot Hits for Flute",
+"artist": "Guest Spot",
+"artist_id": 8975516,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7756bd8d7267a2b778951834c5f52085/250x250-000000-80-0-0.jpg",
+"date": "2015-08-19",
+"duration": 225,
+"full_title": "Roar (Demonstration Track)",
+"id": 110892928,
+"isrc": "NLG620575694",
+"rank": 36977,
+"title": "Roar"
+},
+"110892948": {
+"album": "Hot Hits for Flute",
+"artist": "Guest Spot",
+"artist_id": 8975516,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7756bd8d7267a2b778951834c5f52085/250x250-000000-80-0-0.jpg",
+"date": "2015-08-19",
+"duration": 225,
+"full_title": "Roar (Backing Track Only)",
+"id": 110892948,
+"isrc": "NLG620575704",
+"rank": 1457,
+"title": "Roar"
+},
 "110957912": {
 "album": "AMY (Original Motion Picture Soundtrack)",
 "artist": "Amy Winehouse",
@@ -18100,6 +18191,32 @@
 "isrc": "PLUM72000643",
 "rank": 115499,
 "title": "Rayon"
+},
+"111049900": {
+"album": "Christmas",
+"artist": "Little Voices",
+"artist_id": 6146346,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3fe6c18fddb40f549bfb7778e596cc7f/250x250-000000-80-0-0.jpg",
+"date": "2015-08-19",
+"duration": 174,
+"full_title": "All I Want for Christmas Is You (Demonstration Track)",
+"id": 111049900,
+"isrc": "NLG620575577",
+"rank": 6861,
+"title": "All I Want for Christmas Is You"
+},
+"111049910": {
+"album": "Christmas",
+"artist": "Little Voices",
+"artist_id": 6146346,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3fe6c18fddb40f549bfb7778e596cc7f/250x250-000000-80-0-0.jpg",
+"date": "2015-08-19",
+"duration": 175,
+"full_title": "All I Want for Christmas Is You (Performance Track)",
+"id": 111049910,
+"isrc": "NLG620575582",
+"rank": 26913,
+"title": "All I Want for Christmas Is You"
 },
 "1110643262": null,
 "1110767312": null,
@@ -18454,6 +18571,19 @@
 "1126565342": null,
 "1126565352": null,
 "1126565392": null,
+"1126565412": {
+"album": "These are Special Times",
+"artist": "Céline Dion",
+"artist_id": 198,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a9be60a70f3e7ed1d6f209786505edee/250x250-000000-80-0-0.jpg",
+"date": "1998-10-30",
+"duration": 252,
+"full_title": "Happy Xmas (War Is Over)",
+"id": 1126565412,
+"isrc": "CAC229800219",
+"rank": 838192,
+"title": "Happy Xmas (War Is Over)"
+},
 "112662364": null,
 "112662368": null,
 "112667890": {
@@ -18484,6 +18614,19 @@
 "isrc": "QZNWQ2033872",
 "rank": 100000,
 "title": "Wake UP! (Bonus Track)"
+},
+"1129177012": {
+"album": "Home",
+"artist": "Alexis Ffrench",
+"artist_id": 3975191,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3d06300289e087602f8f6036fac998af/250x250-000000-80-0-0.jpg",
+"date": "2020-11-20",
+"duration": 189,
+"full_title": "Happy Xmas (War is Over)",
+"id": 1129177012,
+"isrc": "USQX92004465",
+"rank": 525304,
+"title": "Happy Xmas (War is Over)"
 },
 "1130397542": null,
 "1130566872": null,
@@ -18555,6 +18698,19 @@
 "title": "Genie in a Bottle"
 },
 "1133983732": null,
+"1133983742": {
+"album": "The Christmas Present (Deluxe)",
+"artist": "Robbie Williams",
+"artist_id": 212,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9e50beb9da450a00d720b5582795af31/250x250-000000-80-0-0.jpg",
+"date": "2020-11-20",
+"duration": 214,
+"full_title": "Merry Xmas Everybody (feat. Jamie Cullum)",
+"id": 1133983742,
+"isrc": "GBPS61900002",
+"rank": 547375,
+"title": "Merry Xmas Everybody (feat. Jamie Cullum)"
+},
 "1133983752": null,
 "1133983762": null,
 "1133983792": null,
@@ -18752,6 +18908,19 @@
 "rank": 223012,
 "title": "Поруч"
 },
+"114388194": {
+"album": "Classic Rock Christmas",
+"artist": "John Lennon",
+"artist_id": 226,
+"cover": "https://cdn-images.dzcdn.net/images/cover/636530214e508149a6c150ccaafd5307/250x250-000000-80-0-0.jpg",
+"date": "2015-12-04",
+"duration": 215,
+"full_title": "Happy Xmas (War Is Over)",
+"id": 114388194,
+"isrc": "USCA29800675",
+"rank": 656098,
+"title": "Happy Xmas (War Is Over)"
+},
 "1144863": {
 "album": "Honky Chateau",
 "artist": "Elton John",
@@ -18830,6 +18999,19 @@
 "rank": 459381,
 "title": "The Logical Song"
 },
+"1146403462": {
+"album": "What I've Done",
+"artist": "Besomorph",
+"artist_id": 7743172,
+"cover": "https://cdn-images.dzcdn.net/images/cover/bc84b7d898f5798f302a4b71d74bcd58/250x250-000000-80-0-0.jpg",
+"date": "2020-12-16",
+"duration": 142,
+"full_title": "What I've Done",
+"id": 1146403462,
+"isrc": "DEUM72006583",
+"rank": 308928,
+"title": "What I've Done"
+},
 "1146437": {
 "album": "Infinity On High",
 "artist": "Fall Out Boy",
@@ -18842,6 +19024,19 @@
 "isrc": "USUM70619006",
 "rank": 336920,
 "title": "This Ain't A Scene, It's An Arms Race"
+},
+"1146441": {
+"album": "Infinity On High",
+"artist": "Fall Out Boy",
+"artist_id": 404,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6a3664a6d5a6e536bbfa57190912c791/250x250-000000-80-0-0.jpg",
+"date": "2007-02-06",
+"duration": 203,
+"full_title": "Thnks fr th Mmrs",
+"id": 1146441,
+"isrc": "USUM70700326",
+"rank": 297758,
+"title": "Thnks fr th Mmrs"
 },
 "1146464802": null,
 "1146984012": {
@@ -18902,6 +19097,19 @@
 "rank": 433015,
 "title": "Losing My Religion"
 },
+"1149249722": {
+"album": "Christmas (Baby, Please Come Home)",
+"artist": "Darlene Love",
+"artist_id": 2340,
+"cover": "https://cdn-images.dzcdn.net/images/cover/51b7d672fbf042a1a06069450dc9d467/250x250-000000-80-0-0.jpg",
+"date": "2020-12-04",
+"duration": 166,
+"full_title": "Christmas (Baby Please Come Home)",
+"id": 1149249722,
+"isrc": "USSM10905172",
+"rank": 949365,
+"title": "Christmas (Baby Please Come Home)"
+},
 "1149465752": {
 "album": "Пожовкла весна",
 "artist": "Діма Варварук",
@@ -18955,6 +19163,19 @@
 "isrc": "UAAO11900640",
 "rank": 142359,
 "title": "Все було так"
+},
+"1152740562": {
+"album": "Christmas (Baby Please Come Home)",
+"artist": "Dropkick Murphys",
+"artist_id": 4611,
+"cover": "https://cdn-images.dzcdn.net/images/cover/efabd0fe5387c33d91e85a2f27ede9a0/250x250-000000-80-0-0.jpg",
+"date": "2020-11-27",
+"duration": 190,
+"full_title": "Christmas (Baby Please Come Home)",
+"id": 1152740562,
+"isrc": "USK251300144",
+"rank": 369655,
+"title": "Christmas (Baby Please Come Home)"
 },
 "1153182282": {
 "album": "The White Stripes Greatest Hits",
@@ -19198,6 +19419,19 @@
 "isrc": "USUM72023748",
 "rank": 816391,
 "title": "The Christmas Song"
+},
+"11690479": {
+"album": "Tha Cum Up",
+"artist": "Sylk-E Fyne",
+"artist_id": 1305020,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ac927be7ecd3ee0504f130e5b902701d/250x250-000000-80-0-0.jpg",
+"date": "2007-08-01",
+"duration": 290,
+"full_title": "Demons (Bonus Track)",
+"id": 11690479,
+"isrc": "USK6M7416482",
+"rank": 7810,
+"title": "Demons"
 },
 "1169476752": {
 "album": "Blue (Da Ba Dee)",
@@ -19543,6 +19777,19 @@
 "rank": 213323,
 "title": "Люди як кораблі"
 },
+"1179886482": {
+"album": "The Way I Are",
+"artist": "LIM3",
+"artist_id": 117005772,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c1dc349cbf02e20d7f9a47c203e25a35/250x250-000000-80-0-0.jpg",
+"date": "2021-01-29",
+"duration": 130,
+"full_title": "The Way I Are",
+"id": 1179886482,
+"isrc": "NLT2H2100032",
+"rank": 405994,
+"title": "The Way I Are"
+},
 "118140864": {
 "album": "Violin Covers Pt. III",
 "artist": "Daniel Jang",
@@ -19851,6 +20098,19 @@
 "isrc": "USY282007012",
 "rank": 100000,
 "title": "Thank You (Bonus Track)"
+},
+"119519244": {
+"album": "The Spaghetti Incident?",
+"artist": "Guns N' Roses",
+"artist_id": 663,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7d2814d6c110b68afb3efd5573624666/250x250-000000-80-0-0.jpg",
+"date": "2014-08-19",
+"duration": 305,
+"full_title": "Ain't It Fun",
+"id": 119519244,
+"isrc": "USGF19361706",
+"rank": 340889,
+"title": "Ain't It Fun"
 },
 "119615552": {
 "album": "Making Mirrors",
@@ -21433,6 +21693,19 @@
 "rank": 170296,
 "title": "Бандерштатівські коломийки"
 },
+"1271959572": {
+"album": "Angry Badgers (2020 Reissue)",
+"artist": "Sick Shift",
+"artist_id": 97579322,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3e9aa79cf910fc67bf4ff458a4c4f4e0/250x250-000000-80-0-0.jpg",
+"date": "2020-02-07",
+"duration": 199,
+"full_title": "Scars (Bonus Track)",
+"id": 1271959572,
+"isrc": "CAIRL2071114",
+"rank": 23928,
+"title": "Scars (Bonus Track)"
+},
 "12720533": {
 "album": "Play Piano with Adele",
 "artist": "The Backing Tracks ",
@@ -22636,6 +22909,19 @@
 "title": "Feel So Close"
 },
 "130688208": null,
+"13073002": {
+"album": "A Christmas Gift For You From Phil Spector",
+"artist": "Darlene Love",
+"artist_id": 2340,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9de4837c00726dfb2eb6dc893de285a3/250x250-000000-80-0-0.jpg",
+"date": "2009-10-26",
+"duration": 166,
+"full_title": "Christmas (Baby Please Come Home)",
+"id": 13073002,
+"isrc": "USSM10905172",
+"rank": 964011,
+"title": "Christmas (Baby Please Come Home)"
+},
 "1310427072": {
 "album": "Harder, Better, Faster, Stronger",
 "artist": "Scary Pockets",
@@ -22956,6 +23242,19 @@
 "title": "Take a Look Around (in the style of Limp Bizkit)"
 },
 "132265704": null,
+"1324027582": {
+"album": "Falling Short, Losing Track",
+"artist": "Revenge Plot",
+"artist_id": 351564772,
+"cover": "https://cdn-images.dzcdn.net/images/cover/0a232bc75c801be0ae4eaa2cb8b622ca/250x250-000000-80-0-0.jpg",
+"date": "2021-04-30",
+"duration": 185,
+"full_title": "Blinding Lights",
+"id": 1324027582,
+"isrc": "QZES72186392",
+"rank": 24879,
+"title": "Blinding Lights"
+},
 "1324559202": null,
 "13250389": {
 "album": "Vol. 4",
@@ -24578,6 +24877,19 @@
 "rank": 18161,
 "title": "Ма"
 },
+"138118361": {
+"album": "Menu Album",
+"artist": "Jesse Green",
+"artist_id": 112550,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1e16668be825213fad9494b8f5e99f13/250x250-000000-80-0-0.jpg",
+"date": "2016-12-03",
+"duration": 217,
+"full_title": "Cupid (Bonus Track)",
+"id": 138118361,
+"isrc": "TCACU1602286",
+"rank": 8867,
+"title": "Cupid (Bonus Track)"
+},
 "138126771": {
 "album": "Circle",
 "artist": "Scala & Kolacny Brothers",
@@ -25891,6 +26203,32 @@
 "isrc": "FR6V80471882",
 "rank": 37438,
 "title": "ВІнницька полька"
+},
+"14172480": {
+"album": "Christmas",
+"artist": "Michael Bublé",
+"artist_id": 1478,
+"cover": "https://cdn-images.dzcdn.net/images/cover/78bc763b5a5518d7044b4c5c12fd3792/250x250-000000-80-0-0.jpg",
+"date": "2011-10-24",
+"duration": 171,
+"full_title": "All I Want for Christmas Is You",
+"id": 14172480,
+"isrc": "USRE11100704",
+"rank": 336670,
+"title": "All I Want for Christmas Is You"
+},
+"14172484": {
+"album": "Christmas",
+"artist": "Michael Bublé",
+"artist_id": 1478,
+"cover": "https://cdn-images.dzcdn.net/images/cover/78bc763b5a5518d7044b4c5c12fd3792/250x250-000000-80-0-0.jpg",
+"date": "2011-10-24",
+"duration": 187,
+"full_title": "Christmas (Baby Please Come Home)",
+"id": 14172484,
+"isrc": "USRE11100708",
+"rank": 338174,
+"title": "Christmas (Baby Please Come Home)"
 },
 "1417260032": {
 "album": "blau",
@@ -27734,7 +28072,33 @@
 "rank": 735838,
 "title": "Hasta la Vista"
 },
+"1503373842": {
+"album": "Home For Christmas (Deluxe Version)",
+"artist": "*NSYNC",
+"artist_id": 520,
+"cover": "https://cdn-images.dzcdn.net/images/cover/3ab2d846f1bb7d4b15cebb05cdd74acd/250x250-000000-80-0-0.jpg",
+"date": "1998-11-10",
+"duration": 252,
+"full_title": "Merry Christmas, Happy Holidays",
+"id": 1503373842,
+"isrc": "DEA819800761",
+"rank": 312776,
+"title": "Merry Christmas, Happy Holidays"
+},
 "1503373852": null,
+"1503464212": {
+"album": "No Time To Die (Original Motion Picture Soundtrack)",
+"artist": "Billie Eilish",
+"artist_id": 9635624,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9868e2fa902a00441cb44ba54daeab3a/250x250-000000-80-0-0.jpg",
+"date": "2021-10-01",
+"duration": 242,
+"full_title": "No Time To Die",
+"id": 1503464212,
+"isrc": "USUM72002771",
+"rank": 459425,
+"title": "No Time To Die"
+},
 "1504002352": null,
 "15043431": null,
 "15050732": {
@@ -28121,6 +28485,19 @@
 "rank": 244356,
 "title": "Вишнi"
 },
+"1518220882": {
+"album": "L.A., Vol. 1 (Remastered Deluxe Version)",
+"artist": "Jackson Williams",
+"artist_id": 7380274,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d5c38616bbd19277b27a78463ebfdcf8/250x250-000000-80-0-0.jpg",
+"date": "2015-11-03",
+"duration": 302,
+"full_title": "Ain't It Fun (Bonus Track)",
+"id": 1518220882,
+"isrc": "GBSMU0035409",
+"rank": 100000,
+"title": "Ain't It Fun"
+},
 "1518789412": {
 "album": "Трибьют t.A.T.u. \"200 по встречной\"",
 "artist": "DOROFEEVA",
@@ -28147,6 +28524,19 @@
 "isrc": "USAT22104760",
 "rank": 947721,
 "title": "Santa, Can’t You Hear Me"
+},
+"1519413872": {
+"album": "When Christmas Comes Around...",
+"artist": "Kelly Clarkson",
+"artist_id": 68,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a2fb9540f4b29a9e270019f8de531ee2/250x250-000000-80-0-0.jpg",
+"date": "2021-10-15",
+"duration": 226,
+"full_title": "All I Want for Christmas Is You (Bonus Track)",
+"id": 1519413872,
+"isrc": "USAT22104831",
+"rank": 361305,
+"title": "All I Want for Christmas Is You"
 },
 "15196521": null,
 "15197224": null,
@@ -28277,6 +28667,19 @@
 },
 "1528428432": null,
 "1529509452": null,
+"1530378602": {
+"album": "Серьёзно о несерьёзном (prod. by ellija)",
+"artist": "Vesna",
+"artist_id": 63370,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b271713d458a25858124ed6c97a15632/250x250-000000-80-0-0.jpg",
+"date": "2021-10-22",
+"duration": 215,
+"full_title": "Тише (Bonus Track)",
+"id": 1530378602,
+"isrc": "RUA1D2152829",
+"rank": 25201,
+"title": "Тише (Bonus Track)"
+},
 "1532227792": {
 "album": "Ben L'Oncle Soul",
 "artist": "Ben L'Oncle Soul",
@@ -29020,6 +29423,19 @@
 "rank": 717064,
 "title": "As Long as You Love Me"
 },
+"15615293": {
+"album": "Home For Christmas",
+"artist": "*NSYNC",
+"artist_id": 520,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1fb201dff98f04761428aa7e23393f24/250x250-000000-80-0-0.jpg",
+"date": "1998-10-27",
+"duration": 252,
+"full_title": "Merry Christmas, Happy Holidays",
+"id": 15615293,
+"isrc": "DEA819800761",
+"rank": 573412,
+"title": "Merry Christmas, Happy Holidays"
+},
 "15615346": {
 "album": "Torn/Wishing I Was There",
 "artist": "Natalie Imbruglia",
@@ -29215,6 +29631,19 @@
 "1574802": null,
 "1574806": null,
 "1574830132": null,
+"1574892672": {
+"album": "I Believe In Father Christmas EP",
+"artist": "U2",
+"artist_id": 163,
+"cover": "https://cdn-images.dzcdn.net/images/cover/636d5107a4a939a3103c495ffc695456/250x250-000000-80-0-0.jpg",
+"date": "2021-12-10",
+"duration": 139,
+"full_title": "Christmas (Baby Please Come Home)",
+"id": 1574892672,
+"isrc": "USUG10400527",
+"rank": 452517,
+"title": "Christmas (Baby Please Come Home)"
+},
 "1574932842": {
 "album": "Hoobastank (20th Anniversary Edition)",
 "artist": "Hoobastank",
@@ -29476,6 +29905,19 @@
 "isrc": "KRA031102326",
 "rank": 11439,
 "title": "Lonely Day"
+},
+"1586498532": {
+"album": "City Hunter In Seoul Original Sound Track",
+"artist": "Girl's Day",
+"artist_id": 1455609,
+"cover": "https://cdn-images.dzcdn.net/images/cover/854359b7987f71a33b02678762287d96/250x250-000000-80-0-0.jpg",
+"date": "2012-04-11",
+"duration": 218,
+"full_title": "Cupid",
+"id": 1586498532,
+"isrc": "KRA031102313",
+"rank": 20155,
+"title": "Cupid"
 },
 "1591851931": {
 "album": "Добрим людям на здоров’я",
@@ -30242,6 +30684,19 @@
 "rank": 317924,
 "title": "I Wanna Be Your Slave (feat. ExtraGirl)"
 },
+"1639225082": {
+"album": "Retroperspective",
+"artist": "Samuel Bester",
+"artist_id": 1097750,
+"cover": "https://cdn-images.dzcdn.net/images/cover/230f931487a45102e66f127a173285fd/250x250-000000-80-0-0.jpg",
+"date": "2018-11-23",
+"duration": 223,
+"full_title": "Cupid (Reworked) [Bonus Track]",
+"id": 1639225082,
+"isrc": "USL4Q1863177",
+"rank": 100000,
+"title": "Cupid (Reworked) [Bonus Track]"
+},
 "16412319": null,
 "16412320": {
 "album": "Karma",
@@ -30603,6 +31058,19 @@
 "title": "Enjoy the Silence"
 },
 "1674114577": null,
+"1674164527": {
+"album": "Walk Through Hell",
+"artist": "Circle Of Silence",
+"artist_id": 1207715,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a70a36379cdb96d702c5d56041481599/250x250-000000-80-0-0.jpg",
+"date": "2022-05-27",
+"duration": 243,
+"full_title": "This Is War (Bonus Track)",
+"id": 1674164527,
+"isrc": "DER372227212",
+"rank": 30752,
+"title": "This Is War"
+},
 "1678506517": {
 "album": "Буде весна",
 "artist": "MAX BARSKIH",
@@ -31912,6 +32380,19 @@
 "rank": 100000,
 "title": "Photograph (Bonus Track)"
 },
+"1732921087": {
+"album": "Eurobeat for Dj, Vol. 2",
+"artist": "Suzy Lazy",
+"artist_id": 1247135,
+"cover": "https://cdn-images.dzcdn.net/images/cover/2c75855735b55568aad6663b264a5ed7/250x250-000000-80-0-0.jpg",
+"date": "2022-05-02",
+"duration": 237,
+"full_title": "Happy Xmas (War Is Over) (Bonus Track)",
+"id": 1732921087,
+"isrc": "ITM682100714",
+"rank": 17730,
+"title": "Happy Xmas (War Is Over) (Bonus Track)"
+},
 "1732921907": {
 "album": "Eurobeat for Dj, Vol. 1",
 "artist": "Mako",
@@ -32134,6 +32615,19 @@
 "rank": 32754,
 "title": "Vitamin D"
 },
+"1746135427": {
+"album": "Putting an End to Tyranny",
+"artist": "Sad Tire",
+"artist_id": 146818272,
+"cover": "https://cdn-images.dzcdn.net/images/cover/1452342920bba1b2b70ed374dd5ba906/250x250-000000-80-0-0.jpg",
+"date": "2022-06-03",
+"duration": 106,
+"full_title": "Sorry? (Bonus Track)",
+"id": 1746135427,
+"isrc": "QZHN92257288",
+"rank": 100000,
+"title": "Sorry? (Bonus Track)"
+},
 "1746315037": {
 "album": "ДИКЕ ПОЛЕ",
 "artist": "YARMAK",
@@ -32146,6 +32640,19 @@
 "isrc": "FR96X2255048",
 "rank": 292666,
 "title": "ДИКЕ ПОЛЕ"
+},
+"1747445277": {
+"album": "Minutes to Midnight (Deluxe Edition)",
+"artist": "Linkin Park",
+"artist_id": 92,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d26b505d243d63ee2549eb90eb968a49/250x250-000000-80-0-0.jpg",
+"date": "2007-05-14",
+"duration": 205,
+"full_title": "What I've Done",
+"id": 1747445277,
+"isrc": "USWB11201141",
+"rank": 438700,
+"title": "What I've Done"
 },
 "1748828657": {
 "album": "SUPERMODEL",
@@ -32369,6 +32876,19 @@
 },
 "1761472047": null,
 "1761667887": null,
+"17622163": {
+"album": "On the Right Track",
+"artist": "Tony Pabon y La Protesta",
+"artist_id": 1686405,
+"cover": "https://cdn-images.dzcdn.net/images/cover/6d9cca8d95a45c55a36b4c26319d0e01/250x250-000000-80-0-0.jpg",
+"date": "2015-01-19",
+"duration": 190,
+"full_title": "Cupid",
+"id": 17622163,
+"isrc": "USMRE0877104",
+"rank": 25412,
+"title": "Cupid"
+},
 "1762878657": null,
 "1762878667": null,
 "1762906517": {
@@ -32840,6 +33360,32 @@
 "rank": 357547,
 "title": "Thinking out Loud"
 },
+"1817067067": {
+"album": "Pawns & Kings",
+"artist": "Alter Bridge",
+"artist_id": 2092,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e6128123d8c3550c7e169564b62f4588/250x250-000000-80-0-0.jpg",
+"date": "2022-10-14",
+"duration": 243,
+"full_title": "This is War",
+"id": 1817067067,
+"isrc": "ATN262206001",
+"rank": 435270,
+"title": "This is War"
+},
+"1817477247": {
+"album": "The Diesal Experience",
+"artist": "Diesal On Tha Track",
+"artist_id": 175868127,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d794f8b1e96d8e37712fe0ffbfab919c/250x250-000000-80-0-0.jpg",
+"date": "2022-07-15",
+"duration": 197,
+"full_title": "Looking For Something",
+"id": 1817477247,
+"isrc": "QZK6G2215017",
+"rank": 7781,
+"title": "Looking For Something"
+},
 "1817599637": null,
 "18205216": null,
 "1820595587": null,
@@ -32934,6 +33480,19 @@
 "isrc": "USC4R2220685",
 "rank": 423886,
 "title": "Losing My Religion"
+},
+"1825279497": {
+"album": "Half Life",
+"artist": "CASTLEBEAT",
+"artist_id": 9067120,
+"cover": "https://cdn-images.dzcdn.net/images/cover/860d9bf791ecf9675e9b68ad5981addf/250x250-000000-80-0-0.jpg",
+"date": "2022-07-27",
+"duration": 190,
+"full_title": "Looking For Something",
+"id": 1825279497,
+"isrc": "GX4R52274848",
+"rank": 355769,
+"title": "Looking For Something"
 },
 "1826633587": {
 "album": "Чути гімн",
@@ -34793,6 +35352,19 @@
 "rank": 161797,
 "title": "пора домой"
 },
+"1979209187": {
+"album": "Lemonade",
+"artist": "1v on the Track",
+"artist_id": 64075882,
+"cover": "https://cdn-images.dzcdn.net/images/cover/12b50dd76ed339ca43319cfd98ebd610/250x250-000000-80-0-0.jpg",
+"date": "2022-11-11",
+"duration": 179,
+"full_title": "Lemonade",
+"id": 1979209187,
+"isrc": "QZAKB2203084",
+"rank": 25238,
+"title": "Lemonade"
+},
 "1981264237": {
 "album": "Силуети",
 "artist": "SadSvit",
@@ -35005,6 +35577,19 @@
 "title": "where is the love?"
 },
 "1999266147": null,
+"2004276897": {
+"album": "Heat of the Moment",
+"artist": "Dune Avenue",
+"artist_id": 8764932,
+"cover": "https://cdn-images.dzcdn.net/images/cover/81523f162d8aa6833f017dff19cede01/250x250-000000-80-0-0.jpg",
+"date": "2022-11-07",
+"duration": 162,
+"full_title": "Scars (Bonus Track)",
+"id": 2004276897,
+"isrc": "QZTAS2206212",
+"rank": 100000,
+"title": "Scars (Bonus Track)"
+},
 "2004909277": {
 "album": "The Best (UA)",
 "artist": "DOROFEEVA",
@@ -35610,6 +36195,19 @@
 "rank": 692401,
 "title": "Prayer in C (Robin Schulz Radio Edit)"
 },
+"2080882347": {
+"album": "Die Ambivalenz der Weiblichkeit (Deluxe Version)",
+"artist": "Isabel Nolte",
+"artist_id": 7487562,
+"cover": "https://cdn-images.dzcdn.net/images/cover/bd1c1ddd94fc04ac017cef383bf275a6/250x250-000000-80-0-0.jpg",
+"date": "2022-07-08",
+"duration": 156,
+"full_title": "Ruby (Bonus Track)",
+"id": 2080882347,
+"isrc": "DEVH42200010",
+"rank": 1316,
+"title": "Ruby"
+},
 "2081377297": {
 "album": "Земля",
 "artist": "Ziferblat",
@@ -36041,6 +36639,19 @@
 "rank": 239733,
 "title": "Злива"
 },
+"2106353857": {
+"album": "Lemonade",
+"artist": "Track Chemist Beats",
+"artist_id": 105938272,
+"cover": "https://cdn-images.dzcdn.net/images/cover/29e382c070992435cffc2e7f2b3ed050/250x250-000000-80-0-0.jpg",
+"date": "2023-01-11",
+"duration": 188,
+"full_title": "Lemonade",
+"id": 2106353857,
+"isrc": "QZFYZ2387241",
+"rank": 100000,
+"title": "Lemonade"
+},
 "2107002047": {
 "album": "Вона була така (Acoustic Version)",
 "artist": "SHUMEI",
@@ -36067,6 +36678,19 @@
 "isrc": "NLF712300399",
 "rank": 20863,
 "title": "Torn (FYH338) [Light Side Track Of The Week]"
+},
+"2111004277": {
+"album": "Going North, Looking South",
+"artist": "Sundog",
+"artist_id": 826928,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d9514bc296c734f908e7f07900c017ad/250x250-000000-80-0-0.jpg",
+"date": "2023-01-01",
+"duration": 204,
+"full_title": "Dark Horse (Bonus Track)",
+"id": 2111004277,
+"isrc": "DEZ432242611",
+"rank": 26285,
+"title": "Dark Horse"
 },
 "2111636407": null,
 "2111636417": {
@@ -36809,6 +37433,19 @@
 "isrc": "UABM12300130",
 "rank": 269718,
 "title": "Heart of Steel"
+},
+"2176598207": {
+"album": "THE FINAL FEATURE",
+"artist": "Jaded Thoughts",
+"artist_id": 61229802,
+"cover": "https://cdn-images.dzcdn.net/images/cover/728311c948d947eb8a28ecd5cc738454/250x250-000000-80-0-0.jpg",
+"date": "2023-03-17",
+"duration": 200,
+"full_title": "Demons (Bonus Track) (feat. C-Word)",
+"id": 2176598207,
+"isrc": "QZHN32236891",
+"rank": 100000,
+"title": "Demons (Bonus Track) (feat. C-Word)"
 },
 "2176762347": {
 "album": "Jazz Bgm for Adults to Lose Track of Time",
@@ -37783,6 +38420,19 @@
 "rank": 100000,
 "title": "Enemy (bonus track)"
 },
+"2253031867": {
+"album": "Limbo",
+"artist": "Lac",
+"artist_id": 4324290,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c98c0f54c4438980b252cc5c1e4d1d6b/250x250-000000-80-0-0.jpg",
+"date": "2023-05-02",
+"duration": 199,
+"full_title": "Helena (Bonus Track)",
+"id": 2253031867,
+"isrc": "QZPJ32256455",
+"rank": 18664,
+"title": "Helena"
+},
 "2254470427": {
 "album": "Правда",
 "artist": "Бумбокс",
@@ -38006,6 +38656,19 @@
 "isrc": "CAC222200134",
 "rank": 352614,
 "title": "It's All Coming Back to Me Now"
+},
+"2276427387": {
+"album": "Journey",
+"artist": "Lil yD",
+"artist_id": 15167263,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b946910eb26a3ae7fa919c1acb0921b6/250x250-000000-80-0-0.jpg",
+"date": "2019-07-15",
+"duration": 222,
+"full_title": "Demons (Bonus Track)",
+"id": 2276427387,
+"isrc": "SE6A91987196",
+"rank": 100000,
+"title": "Demons"
 },
 "2276651237": {
 "album": "Стіни",
@@ -38905,6 +39568,19 @@
 "rank": 302732,
 "title": "Take me out"
 },
+"2367798715": {
+"album": "The Way I Are",
+"artist": "Yosuf",
+"artist_id": 92702692,
+"cover": "https://cdn-images.dzcdn.net/images/cover/aff17dd2706f32e368d21cc67002258a/250x250-000000-80-0-0.jpg",
+"date": "2023-07-21",
+"duration": 152,
+"full_title": "The Way I Are",
+"id": 2367798715,
+"isrc": "UKRVV1900310",
+"rank": 270801,
+"title": "The Way I Are"
+},
 "2368023885": {
 "album": "Tattoo (Topic Remix)",
 "artist": "Loreen",
@@ -39213,6 +39889,19 @@
 "rank": 100000,
 "title": "Out of Control (Bonus Track)"
 },
+"2415554415": {
+"album": "The Way I Are",
+"artist": "Prodbyocx",
+"artist_id": 117451012,
+"cover": "https://cdn-images.dzcdn.net/images/cover/68982343182bd1a856bd732579bdcddf/250x250-000000-80-0-0.jpg",
+"date": "2023-09-01",
+"duration": 169,
+"full_title": "The Way I Are",
+"id": 2415554415,
+"isrc": "QMDA62369080",
+"rank": 363014,
+"title": "The Way I Are"
+},
 "2416027595": {
 "album": "Зорепад",
 "artist": "MAX BARSKIH",
@@ -39330,6 +40019,19 @@
 "isrc": "PL2DY2301886",
 "rank": 215216,
 "title": "BRACIA"
+},
+"2419847745": {
+"album": "Trax For The Track 028",
+"artist": "Dimas Mixon",
+"artist_id": 112336732,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a72bf510b1e820b77578f088cfb7cdbb/250x250-000000-80-0-0.jpg",
+"date": "2023-09-20",
+"duration": 530,
+"full_title": "Lemonade",
+"id": 2419847745,
+"isrc": "GBKQU2335246",
+"rank": 100000,
+"title": "Lemonade"
 },
 "2420774985": {
 "album": "Scumsters",
@@ -40043,6 +40745,19 @@
 "rank": 188260,
 "title": "Думи"
 },
+"2465996705": {
+"album": "We Can't Stop",
+"artist": "AFROJACK",
+"artist_id": 169361,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a24fd8a55fc00be4fac17b927c7fad7f/250x250-000000-80-0-0.jpg",
+"date": "2024-02-09",
+"duration": 121,
+"full_title": "We Can't Stop",
+"id": 2465996705,
+"isrc": "BE5KW2300364",
+"rank": 428471,
+"title": "We Can't Stop"
+},
 "2467360215": {
 "album": "Имя 505",
 "artist": "Время И Стекло",
@@ -40055,6 +40770,19 @@
 "isrc": "FR10S1558532",
 "rank": 356184,
 "title": "Имя 505"
+},
+"2470078095": {
+"album": "Christmas Piano with Alexis",
+"artist": "Alexis Ffrench",
+"artist_id": 3975191,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9ba1e03d73173eca8acd2e0e2ce270cd/250x250-000000-80-0-0.jpg",
+"date": "2023-10-13",
+"duration": 189,
+"full_title": "Happy Xmas (War is Over)",
+"id": 2470078095,
+"isrc": "USQX92004465",
+"rank": 403541,
+"title": "Happy Xmas (War is Over)"
 },
 "2470902971": null,
 "2471060541": {
@@ -40831,6 +41559,19 @@
 "rank": 8135,
 "title": "Колискова (Місяць ясненький)"
 },
+"2492538591": {
+"album": "This Is War",
+"artist": "Gawne",
+"artist_id": 10172688,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d4d2048cd7beea9eba552d5085734345/250x250-000000-80-0-0.jpg",
+"date": "2021-11-04",
+"duration": 218,
+"full_title": "This Is War",
+"id": 2492538591,
+"isrc": "ZZOPM2110442",
+"rank": 469832,
+"title": "This Is War"
+},
 "2493868341": null,
 "249420": {
 "album": "Hasta la vista",
@@ -41017,6 +41758,19 @@
 "isrc": "USIR10000449",
 "rank": 437642,
 "title": "The Real Slim Shady"
+},
+"2521964": {
+"album": "The Very Best Of",
+"artist": "ERA",
+"artist_id": 114,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f18f640369d850c95f1df8ff16d3ebee/250x250-000000-80-0-0.jpg",
+"date": "2004-11-15",
+"duration": 244,
+"full_title": "Looking For Something",
+"id": 2521964,
+"isrc": "NLB780280070",
+"rank": 309829,
+"title": "Looking For Something"
 },
 "2522389641": null,
 "2522393121": {
@@ -42343,6 +43097,19 @@
 "rank": 329786,
 "title": "All The Small Things"
 },
+"2608700072": {
+"album": "Dva (Bonus Track Version)",
+"artist": "Emika",
+"artist_id": 329955,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8886b888f6565e5cbd476a8812a50df3/250x250-000000-80-0-0.jpg",
+"date": "2013-06-07",
+"duration": 210,
+"full_title": "Centuries",
+"id": 2608700072,
+"isrc": "GBCFB1300902",
+"rank": 20728,
+"title": "Centuries"
+},
 "2608836742": {
 "album": "LaLaLa",
 "artist": "YAKTAK",
@@ -43190,6 +43957,19 @@
 "rank": 841731,
 "title": "Right Now (Na Na Na)"
 },
+"2679075182": {
+"album": "Lua Lavina",
+"artist": "THREETHIRTEEN",
+"artist_id": 160113592,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b28ab87a758791bafc1a26e85d7925c4/250x250-000000-80-0-0.jpg",
+"date": "2024-02-27",
+"duration": 131,
+"full_title": "Demons (Bonus Track)",
+"id": 2679075182,
+"isrc": "RUA1D2423190",
+"rank": 100000,
+"title": "Demons (Bonus Track)"
+},
 "2680856": null,
 "2680857": {
 "album": "Greatest Hits Volume One - The Singles",
@@ -43576,6 +44356,19 @@
 "rank": 395845,
 "title": "I'm Not Okay (I Promise)"
 },
+"2725039151": {
+"album": "[Komada A Whisky Family] Original Sound Track",
+"artist": "Tatsuya Kato",
+"artist_id": 14695503,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ee10fc6e02be111adc1abb46d60bdab8/250x250-000000-80-0-0.jpg",
+"date": "2024-04-01",
+"duration": 124,
+"full_title": "Rome wasn't built in a day",
+"id": 2725039151,
+"isrc": "JPW742400004",
+"rank": 18242,
+"title": "Rome wasn't built in a day"
+},
 "2726165731": null,
 "2727976491": {
 "album": "bounty (hb diss track)",
@@ -43589,6 +44382,19 @@
 "isrc": "QZHN92486501",
 "rank": 1645,
 "title": "bounty (hb diss track)"
+},
+"2731877": {
+"album": "One Nation Underground [Special Edition]",
+"artist": "Ill Niño",
+"artist_id": 2183,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f2b7b5af8ca566f7f4f82c236fd913c4/250x250-000000-80-0-0.jpg",
+"date": "2005-09-19",
+"duration": 226,
+"full_title": "This Is War",
+"id": 2731877,
+"isrc": "NLA320581271",
+"rank": 307766,
+"title": "This Is War"
 },
 "2733093461": {
 "album": "Без тебе",
@@ -43747,6 +44553,19 @@
 "isrc": "ITQ792410175",
 "rank": 100000,
 "title": "Lose Control"
+},
+"2752872521": {
+"album": "Locked Out Of Heaven (Speed)",
+"artist": "Ren",
+"artist_id": 415268692,
+"cover": "https://cdn-images.dzcdn.net/images/cover/90ab4f348f5608a5044a35ce26cf2924/250x250-000000-80-0-0.jpg",
+"date": "2023-05-03",
+"duration": 191,
+"full_title": "Locked Out Of Heaven (Speed)",
+"id": 2752872521,
+"isrc": "FRDKW2309025",
+"rank": 372971,
+"title": "Locked Out Of Heaven"
 },
 "2754174821": {
 "album": "We Found Love",
@@ -44000,6 +44819,19 @@
 "isrc": "USWB11201329",
 "rank": 342916,
 "title": "Somewhere I Belong"
+},
+"2786925942": {
+"album": "Papercuts",
+"artist": "Linkin Park",
+"artist_id": 92,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c8a47dcf0d6442eabf2d4a5d34b4941e/250x250-000000-80-0-0.jpg",
+"date": "2024-04-12",
+"duration": 207,
+"full_title": "What I've Done",
+"id": 2786925942,
+"isrc": "USWB12401900",
+"rank": 324048,
+"title": "What I've Done"
 },
 "2787220572": {
 "album": "У долі своя весна \"Дім Звукозапису\"",
@@ -46851,6 +47683,19 @@
 "rank": 293420,
 "title": "Something Just Like This"
 },
+"3051979531": {
+"album": "When Christmas Comes Around… Again",
+"artist": "Kelly Clarkson",
+"artist_id": 68,
+"cover": "https://cdn-images.dzcdn.net/images/cover/38d87fd683abd311f12ab45e21425d42/250x250-000000-80-0-0.jpg",
+"date": "2024-11-01",
+"duration": 226,
+"full_title": "All I Want for Christmas Is You (Bonus Track)",
+"id": 3051979531,
+"isrc": "USAT22104831",
+"rank": 214303,
+"title": "All I Want for Christmas Is You"
+},
 "3052219921": null,
 "3052219971": null,
 "3053910131": {
@@ -48945,6 +49790,19 @@
 "rank": 25612,
 "title": "Зірочка"
 },
+"3172618921": {
+"album": "WHY SHE OFFICIAL Presented By EMG",
+"artist": "Nayiaa Official",
+"artist_id": 264151681,
+"cover": "https://cdn-images.dzcdn.net/images/cover/93ee4e2efa82e85cbcf6bf52f7deef43/250x250-000000-80-0-0.jpg",
+"date": "2025-01-06",
+"duration": 133,
+"full_title": "Scars (Bonus Track)",
+"id": 3172618921,
+"isrc": "QZFYZ2535866",
+"rank": 10127,
+"title": "Scars (Bonus Track)"
+},
 "3173967241": {
 "album": "АБИ ТИ СКИС (МАЛАНКА)",
 "artist": "NAZVA",
@@ -49088,6 +49946,19 @@
 "isrc": "QZFZ72547150",
 "rank": 402404,
 "title": "Die With A Smile"
+},
+"3201629161": {
+"album": "Plastic Beach (Deluxe)",
+"artist": "Gorillaz",
+"artist_id": 14,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4ad049b6e66253f6f9d46614c98bad05/250x250-000000-80-0-0.jpg",
+"date": "2010-03-03",
+"duration": 233,
+"full_title": "On Melancholy Hill",
+"id": 3201629161,
+"isrc": "GBAYE1000010",
+"rank": 318364,
+"title": "On Melancholy Hill"
 },
 "3202099341": {
 "album": "I Can't Stop (feat. B. Leigh Track)",
@@ -49300,6 +50171,19 @@
 "rank": 559542,
 "title": "Set Fire To The Rain (with YuB)"
 },
+"3222591871": {
+"album": "The Way I Are",
+"artist": "Don Diablo",
+"artist_id": 100810,
+"cover": "https://cdn-images.dzcdn.net/images/cover/29914c665dbaeb75c28390c44ebb2325/250x250-000000-80-0-0.jpg",
+"date": "2025-02-28",
+"duration": 186,
+"full_title": "The Way I Are",
+"id": 3222591871,
+"isrc": "NL1ZN2503546",
+"rank": 514314,
+"title": "The Way I Are"
+},
 "3227335951": {
 "album": "Creatures of Chaos",
 "artist": "The Rasmus",
@@ -49476,6 +50360,19 @@
 "title": "Say It Right"
 },
 "3245608751": null,
+"3246051851": {
+"album": "Thnks fr th Mmrs",
+"artist": "Nic Johnston",
+"artist_id": 13394161,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d564483a0bbc100350863164f94ac42f/250x250-000000-80-0-0.jpg",
+"date": "2025-04-11",
+"duration": 177,
+"full_title": "Thnks fr th Mmrs",
+"id": 3246051851,
+"isrc": "DEPI82504096",
+"rank": 316178,
+"title": "Thnks fr th Mmrs"
+},
 "3247646661": {
 "album": "Мила моя",
 "artist": "TVORCHI",
@@ -52032,6 +52929,19 @@
 "rank": 54155,
 "title": "I Can't Stop"
 },
+"3436987841": {
+"album": "MAKIMA",
+"artist": "YURYEONG",
+"artist_id": 246860482,
+"cover": "https://cdn-images.dzcdn.net/images/cover/77f2c46e54f72ae1e1249ba022ca5806/250x250-000000-80-0-0.jpg",
+"date": "2025-07-04",
+"duration": 156,
+"full_title": "SORRY (Bonus Track)",
+"id": 3436987841,
+"isrc": "KRG032503074",
+"rank": 21621,
+"title": "SORRY (Bonus Track)"
+},
 "3437697061": {
 "album": "Die With A Smile",
 "artist": "Bossa Nova Covers",
@@ -52983,6 +53893,32 @@
 },
 "3498057771": null,
 "3498057811": null,
+"3498124241": {
+"album": "Christmas (Deluxe 10th Anniversary Edition)",
+"artist": "Michael Bublé",
+"artist_id": 1478,
+"cover": "https://cdn-images.dzcdn.net/images/cover/bc3a2de2bf03a5d93ef0c7f3be3cc56a/250x250-000000-80-0-0.jpg",
+"date": "2024-12-05",
+"duration": 174,
+"full_title": "All I Want for Christmas Is You",
+"id": 3498124241,
+"isrc": "USRE11300227",
+"rank": 864189,
+"title": "All I Want for Christmas Is You"
+},
+"3498124281": {
+"album": "Christmas (Deluxe 10th Anniversary Edition)",
+"artist": "Michael Bublé",
+"artist_id": 1478,
+"cover": "https://cdn-images.dzcdn.net/images/cover/bc3a2de2bf03a5d93ef0c7f3be3cc56a/250x250-000000-80-0-0.jpg",
+"date": "2024-12-05",
+"duration": 189,
+"full_title": "Christmas (Baby Please Come Home)",
+"id": 3498124281,
+"isrc": "USRE11300231",
+"rank": 889591,
+"title": "Christmas (Baby Please Come Home)"
+},
 "3499306141": null,
 "3499306441": {
 "album": "Бар за баром",
@@ -53093,6 +54029,19 @@
 "isrc": "LTT752500001",
 "rank": 52406,
 "title": "MINE"
+},
+"350559541": {
+"album": "Denser Suns",
+"artist": "Patchwork Fools",
+"artist_id": 12313168,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7fcbcf0133f2e609894024e47970e9cf/250x250-000000-80-0-0.jpg",
+"date": "2017-05-30",
+"duration": 268,
+"full_title": "Scars (Bonus Track)",
+"id": 350559541,
+"isrc": "USCGJ1783834",
+"rank": 0,
+"title": "Scars (Bonus Track)"
 },
 "3505787151": {
 "album": "Since 2021",
@@ -53611,6 +54560,19 @@
 "title": "A Medio Vivir"
 },
 "3568858291": null,
+"356886101": {
+"album": "The Way I Are (Dance with Somebody) [feat. Lil Wayne]",
+"artist": "Bebe Rexha",
+"artist_id": 4492087,
+"cover": "https://cdn-images.dzcdn.net/images/cover/420fbf58eeabadb62884b63b62a5208d/250x250-000000-80-0-0.jpg",
+"date": "2017-05-19",
+"duration": 187,
+"full_title": "The Way I Are (Dance with Somebody) [feat. Lil Wayne]",
+"id": 356886101,
+"isrc": "USWB11700679",
+"rank": 445824,
+"title": "The Way I Are (Dance with Somebody) [feat. Lil Wayne]"
+},
 "3568985571": {
 "album": "November",
 "artist": "FitTrend | Track Your Progress",
@@ -53716,6 +54678,19 @@
 "isrc": "DEA621701136",
 "rank": 700584,
 "title": "OK (feat. James Blunt)"
+},
+"3579490431": {
+"album": "The Way I Are",
+"artist": "Max + Johann",
+"artist_id": 9420838,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b41c4274403ca31639b0de394948b4e7/250x250-000000-80-0-0.jpg",
+"date": "2025-10-10",
+"duration": 138,
+"full_title": "The Way I Are",
+"id": 3579490431,
+"isrc": "DEPU32402076",
+"rank": 377283,
+"title": "The Way I Are"
 },
 "3579685431": {
 "album": "The Life of a Showgirl",
@@ -54915,6 +55890,19 @@
 "rank": 37779,
 "title": "Коли настане мир"
 },
+"3660914642": {
+"album": "A very chilly christmas",
+"artist": "Chilly Gonzales",
+"artist_id": 455121,
+"cover": "https://cdn-images.dzcdn.net/images/cover/0d61129a4f2517a39dfc05535aff41da/250x250-000000-80-0-0.jpg",
+"date": "2020-11-13",
+"duration": 99,
+"full_title": "All I Want For Christmas Is You",
+"id": 3660914642,
+"isrc": "DEY382080655",
+"rank": 756317,
+"title": "All I Want For Christmas Is You"
+},
 "3660915762": {
 "album": "W Strefie Jarania I W Strefie Rymowania",
 "artist": "Dinal",
@@ -55103,6 +56091,19 @@
 "isrc": "QT6F32544844",
 "rank": 100000,
 "title": "Lose Control! (Bonus Track)"
+},
+"3673819532": {
+"album": "SCARS (Bonus Track Edition)",
+"artist": "Akatsuki Records",
+"artist_id": 141801592,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d1b449588db163ae0e6251d35cc20d6a/250x250-000000-80-0-0.jpg",
+"date": "2025-10-19",
+"duration": 171,
+"full_title": "SCARS",
+"id": 3673819532,
+"isrc": "QT66L2555766",
+"rank": 59477,
+"title": "SCARS"
 },
 "3674892862": {
 "album": "POR SIEMPRE",
@@ -55708,6 +56709,19 @@
 "isrc": "QZNN22526971",
 "rank": 42430,
 "title": "It's Not Over (Bonus Track)"
+},
+"3711394402": {
+"album": "Christmas: In Holiday Harmony",
+"artist": "UFTB TV",
+"artist_id": 318912431,
+"cover": "https://cdn-images.dzcdn.net/images/cover/db16b96242ac6c9516eb71a31314025e/250x250-000000-80-0-0.jpg",
+"date": "2025-12-10",
+"duration": 254,
+"full_title": "Shake Up Christmas (Bonus Track)",
+"id": 3711394402,
+"isrc": "QT6FL2556765",
+"rank": 100000,
+"title": "Shake Up Christmas (Bonus Track)"
 },
 "3713082962": {
 "album": "Переможе добро",
@@ -56659,6 +57673,19 @@
 "rank": 428635,
 "title": "The Fate Of Ophelia"
 },
+"3792311202": {
+"album": "Halloween Spooks Party",
+"artist": "GOLDI",
+"artist_id": 180465,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a676e9a56956a8ed5eacea590f5d0573/250x250-000000-80-0-0.jpg",
+"date": "2015-09-22",
+"duration": 271,
+"full_title": "Scars (Backing Track)",
+"id": 3792311202,
+"isrc": "UK8D41427514",
+"rank": 100000,
+"title": "Scars"
+},
 "3792497842": {
 "album": "CHANCE ENCOUNTER",
 "artist": "Perry Wilson",
@@ -57290,6 +58317,19 @@
 "rank": 208806,
 "title": "Моя любовь"
 },
+"3851915081": {
+"album": "What I've Done",
+"artist": "Ony",
+"artist_id": 415501142,
+"cover": "https://cdn-images.dzcdn.net/images/cover/83c0bac44fc2e9f13ae9e813432896c0/250x250-000000-80-0-0.jpg",
+"date": "2026-03-06",
+"duration": 149,
+"full_title": "What I've Done",
+"id": 3851915081,
+"isrc": "QM4TX2656071",
+"rank": 423840,
+"title": "What I've Done"
+},
 "3852206111": {
 "album": "Drag Path",
 "artist": "Twenty One Pilots",
@@ -57512,6 +58552,19 @@
 "isrc": "QZYFZ2633043",
 "rank": 100000,
 "title": "RISK IT ALL"
+},
+"3860767941": {
+"album": "One Track Mind",
+"artist": "Open Window",
+"artist_id": 1107834,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e6fda49fe13a3b6ca631f02d73568888/250x250-000000-80-0-0.jpg",
+"date": "2026-03-17",
+"duration": 208,
+"full_title": "Looking For Something",
+"id": 3860767941,
+"isrc": "QT53B2500005",
+"rank": 100000,
+"title": "Looking For Something"
 },
 "3860890121": {
 "album": "Взрослые девочки не плачут",
@@ -58512,6 +59565,45 @@
 "rank": 27045,
 "title": "Starboy (Special Extended All Sound Track)"
 },
+"394766472": {
+"album": "Create Your Stem Files Collection Vol 5 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To Ed Sheera",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/777d1d2aea848c69f7e4d17afad220b6/250x250-000000-80-0-0.jpg",
+"date": "2017-07-23",
+"duration": 269,
+"full_title": "Roar (Special Drum Track)",
+"id": 394766472,
+"isrc": "ITQ791710405",
+"rank": 25273,
+"title": "Roar (Special Drum Track)"
+},
+"394766482": {
+"album": "Create Your Stem Files Collection Vol 5 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To Ed Sheera",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/777d1d2aea848c69f7e4d17afad220b6/250x250-000000-80-0-0.jpg",
+"date": "2017-07-23",
+"duration": 269,
+"full_title": "Roar (Special Bass Track)",
+"id": 394766482,
+"isrc": "ITQ791710406",
+"rank": 21486,
+"title": "Roar (Special Bass Track)"
+},
+"394766502": {
+"album": "Create Your Stem Files Collection Vol 5 ( Special Instrumental tracks with separate sounds & Remix Versions) [Tribute To Ed Sheera",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/777d1d2aea848c69f7e4d17afad220b6/250x250-000000-80-0-0.jpg",
+"date": "2017-07-23",
+"duration": 269,
+"full_title": "Roar (Special All Sound Track)",
+"id": 394766502,
+"isrc": "ITQ791710408",
+"rank": 7800,
+"title": "Roar (Special All Sound Track)"
+},
 "3948447691": {
 "album": "CATHARTICUS (Greek Version)",
 "artist": "Jerry Heil",
@@ -58631,6 +59723,19 @@
 "isrc": "USAT20615165",
 "rank": 890617,
 "title": "(When You Gonna) Give It Up to Me"
+},
+"3957566461": {
+"album": "Looking For Something (feat. Arden Jones)",
+"artist": "NEIKED",
+"artist_id": 9146132,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a56adf6c6d594d536d0398e4bccadc33/250x250-000000-80-0-0.jpg",
+"date": "2026-04-24",
+"duration": 140,
+"full_title": "Looking For Something (feat. Arden Jones)",
+"id": 3957566461,
+"isrc": "DEE862600509",
+"rank": 328033,
+"title": "Looking For Something (feat. Arden Jones)"
 },
 "3958964541": {
 "album": "Стань Птицей",
@@ -59399,6 +60504,19 @@
 "rank": 363573,
 "title": "Dark Disco"
 },
+"4009778761": {
+"album": "The Way I Are",
+"artist": "Gaullin",
+"artist_id": 12019904,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a12b444aafe40868d9e8809b9f4dbac8/250x250-000000-80-0-0.jpg",
+"date": "2023-08-18",
+"duration": 165,
+"full_title": "The Way I Are",
+"id": 4009778761,
+"isrc": "QMDA62303581",
+"rank": 293487,
+"title": "The Way I Are"
+},
 "4010026861": {
 "album": "Say It Right",
 "artist": "Owen Norton",
@@ -59424,6 +60542,19 @@
 "isrc": "QM6N22119617",
 "rank": 388272,
 "title": "Relax, Take It Easy"
+},
+"4010043801": {
+"album": "Somebody Told Me",
+"artist": "Aivarask",
+"artist_id": 12754457,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b2b5f20ce3aa5563e429b721af00ad76/250x250-000000-80-0-0.jpg",
+"date": "2021-11-05",
+"duration": 171,
+"full_title": "Somebody Told Me",
+"id": 4010043801,
+"isrc": "QMDA62143371",
+"rank": 324130,
+"title": "Somebody Told Me"
 },
 "4011130871": {
 "album": "LIFE: REAL ME",
@@ -59959,6 +61090,19 @@
 "title": "Тому що…"
 },
 "4062981711": null,
+"4064083451": {
+"album": "HOME",
+"artist": "RCSE",
+"artist_id": 128917692,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9467f7b35c519f9d48094e1860a2ccfb/250x250-000000-80-0-0.jpg",
+"date": "2026-06-26",
+"duration": 217,
+"full_title": "Scars (Bonus Track)",
+"id": 4064083451,
+"isrc": "DEZC62682138",
+"rank": 100000,
+"title": "Scars (Bonus Track)"
+},
 "4068554121": {
 "album": "MARS",
 "artist": "Skillagrizz",
@@ -60130,6 +61274,19 @@
 "title": "Lollipop (Bonus Track)"
 },
 "4089915601": null,
+"4090691951": {
+"album": "Everlasting love (bonus track version)",
+"artist": "Malakai Hall",
+"artist_id": 358818032,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4890281959635b3f1729bfbafb2838c9/250x250-000000-80-0-0.jpg",
+"date": "2026-06-30",
+"duration": 139,
+"full_title": "Cupid",
+"id": 4090691951,
+"isrc": "QZZ7U2671975",
+"rank": 100000,
+"title": "Cupid"
+},
 "4090855221": {
 "album": "Dance With The Devil (Ocean Drive)",
 "artist": "L.B. One",
@@ -60464,6 +61621,19 @@
 "isrc": "USEP41726006",
 "rank": 732313,
 "title": "Need Your Love"
+},
+"4122168111": {
+"album": "On Melancholy Hill",
+"artist": "Vansire",
+"artist_id": 8871784,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9453a28f8e1b4127feace941c691d14e/250x250-000000-80-0-0.jpg",
+"date": "2026-07-24",
+"duration": 186,
+"full_title": "On Melancholy Hill",
+"id": 4122168111,
+"isrc": "GBWUL2695306",
+"rank": 265937,
+"title": "On Melancholy Hill"
 },
 "4123268": null,
 "4123271": null,
@@ -61177,6 +62347,19 @@
 "rank": 655571,
 "title": "Sign Of The Times"
 },
+"417195032": {
+"album": "All I Want for Christmas is You",
+"artist": "Bria Skonberg",
+"artist_id": 1323354,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8f6621688bd9ec6abc47ff7637912824/250x250-000000-80-0-0.jpg",
+"date": "2017-10-27",
+"duration": 223,
+"full_title": "All I Want for Christmas is You",
+"id": 417195032,
+"isrc": "USSM11701689",
+"rank": 755226,
+"title": "All I Want for Christmas is You"
+},
 "4172420832": {
 "album": "Стерти Чат",
 "artist": "MAX BARSKIH",
@@ -61254,6 +62437,19 @@
 "isrc": "UABM12600526",
 "rank": 62065,
 "title": "Вулиці, які не перейдеш"
+},
+"417766152": {
+"album": "A Pentatonix Christmas Deluxe",
+"artist": "Pentatonix",
+"artist_id": 1534419,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9708fe3fe0aef7ea652b78b74e5a34fa/250x250-000000-80-0-0.jpg",
+"date": "2017-10-20",
+"duration": 237,
+"full_title": "Merry Christmas, Happy Holidays",
+"id": 417766152,
+"isrc": "USRC11601826",
+"rank": 471160,
+"title": "Merry Christmas, Happy Holidays"
 },
 "4179615652": {
 "album": "747",
@@ -61416,6 +62612,19 @@
 "title": "Моё сердце занято"
 },
 "419913932": null,
+"4201091882": {
+"album": "From The Archives, Vol. 2",
+"artist": "Inlock Beatz",
+"artist_id": 291137131,
+"cover": "https://cdn-images.dzcdn.net/images/cover/02849368b6f10b51a8c2ef86c3bb19cf/250x250-000000-80-0-0.jpg",
+"date": "2024-08-27",
+"duration": 167,
+"full_title": "Helena (Bonus Track)",
+"id": 4201091882,
+"isrc": "QT6G22681763",
+"rank": 100000,
+"title": "Helena (Bonus Track)"
+},
 "4201758552": {
 "album": "Не Прекращай Мечтать",
 "artist": "Pianoboy",
@@ -61428,6 +62637,19 @@
 "isrc": "RUB731429850",
 "rank": 66500,
 "title": "Магия"
+},
+"420324582": {
+"album": "Noël (Deluxe Edition)",
+"artist": "Josh Groban",
+"artist_id": 2307,
+"cover": "https://cdn-images.dzcdn.net/images/cover/4173d1d45adea78df90d84ddbcfdefb6/250x250-000000-80-0-0.jpg",
+"date": "2017-11-03",
+"duration": 206,
+"full_title": "Happy Xmas (War Is Over)",
+"id": 420324582,
+"isrc": "USRE11700387",
+"rank": 911708,
+"title": "Happy Xmas (War Is Over)"
 },
 "420364332": null,
 "4205680572": {
@@ -61509,6 +62731,19 @@
 "rank": 549513,
 "title": "Relax, Take It Easy"
 },
+"4210367282": {
+"album": "GOTH MUSIK 555",
+"artist": "SLEEPYZEK",
+"artist_id": 144334022,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b6c150c76a83544269a9a55cb0a13e40/250x250-000000-80-0-0.jpg",
+"date": "2026-08-12",
+"duration": 127,
+"full_title": "DEMONS (Bonus Track)",
+"id": 4210367282,
+"isrc": "QZNMW2658335",
+"rank": 100000,
+"title": "DEMONS (Bonus Track)"
+},
 "421100932": null,
 "4213230532": {
 "album": "Blue Christmas Magic For You (The Luxe Edition)",
@@ -61568,6 +62803,19 @@
 },
 "42187651": null,
 "42187711": null,
+"4219923782": {
+"album": "Locked Out Of Heaven",
+"artist": "Kaai",
+"artist_id": 10210172,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b69a38fb5859410c70015e4d32649854/250x250-000000-80-0-0.jpg",
+"date": "2026-08-14",
+"duration": 223,
+"full_title": "Locked Out Of Heaven",
+"id": 4219923782,
+"isrc": "CA5KR2668545",
+"rank": 364926,
+"title": "Locked Out Of Heaven"
+},
 "4221456082": {
 "album": "Love Me Different",
 "artist": "Freda Cian",
@@ -61595,6 +62843,19 @@
 "rank": 528377,
 "title": "I Don't Want to Miss a Thing"
 },
+"422276872": {
+"album": "Christmas (Baby Please Come Home)",
+"artist": "Olivia Holt",
+"artist_id": 4019667,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d85876b193b8dd0e56eb4aa7a590820f/250x250-000000-80-0-0.jpg",
+"date": "2017-11-03",
+"duration": 150,
+"full_title": "Christmas (Baby Please Come Home)",
+"id": 422276872,
+"isrc": "USHR11738274",
+"rank": 647941,
+"title": "Christmas (Baby Please Come Home)"
+},
 "4222889072": null,
 "4224943162": {
 "album": "Sonora Sessions: Niina",
@@ -61608,6 +62869,19 @@
 "isrc": "BX9ZT2600486",
 "rank": 50059,
 "title": "Crazy (Bonus Track)"
+},
+"4225015662": {
+"album": "The Black Parade (20th Anniversary Deluxe Edition)",
+"artist": "My Chemical Romance",
+"artist_id": 599,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b413ca9a5eb17f117f07a2b88d3ef2c2/250x250-000000-80-0-0.jpg",
+"date": "2026-10-23",
+"duration": 311,
+"full_title": "Welcome to the Black Parade",
+"id": 4225015662,
+"isrc": "USRE11600405",
+"rank": 310858,
+"title": "Welcome to the Black Parade"
 },
 "4228132": {
 "album": "The Christmas Song",
@@ -61709,6 +62983,19 @@
 },
 "4236629122": null,
 "4236793362": null,
+"423793392": {
+"album": "Music for Plants",
+"artist": "Dzogchen Abhinavagupta",
+"artist_id": 10410494,
+"cover": "https://cdn-images.dzcdn.net/images/cover/299694660bc2a35a7ceabf60d8ad5146/250x250-000000-80-0-0.jpg",
+"date": "2017-10-31",
+"duration": 451,
+"full_title": "Spell (Original Track)",
+"id": 423793392,
+"isrc": "UKACT1718035",
+"rank": 25068,
+"title": "Spell"
+},
 "4238345412": {
 "album": "НуМо",
 "artist": "MONATIK",
@@ -61826,6 +63113,19 @@
 "isrc": "GBUM71703906",
 "rank": 516424,
 "title": "Christmas Song (Chestnuts Roasting)"
+},
+"4245987721": {
+"album": "On Track",
+"artist": "Adrian Normandin",
+"artist_id": 162029792,
+"cover": "https://cdn-images.dzcdn.net/images/cover/cc3d9b76bbe4c9007f9d58aed9a61b48/250x250-000000-80-0-0.jpg",
+"date": "2026-09-01",
+"duration": 243,
+"full_title": "On Melancholy Hill (feat. Jordan Aschenbrenner & Brent Normandin)",
+"id": 4245987721,
+"isrc": "QT6HT2674158",
+"rank": 100000,
+"title": "On Melancholy Hill (feat. Jordan Aschenbrenner & Brent Normandin)"
 },
 "4248714341": {
 "album": "Create Your Stem Files Collection, Vol. 74 (Instrumental Versions And Tracks With Separate Sounds)",
@@ -63436,6 +64736,32 @@
 "4356969502": null,
 "4356969512": null,
 "435904652": null,
+"4359711421": {
+"album": "Traveling In The U.S.A. (Expanded Edition / Remastered 2026)",
+"artist": "Bintangs",
+"artist_id": 1014754,
+"cover": "https://cdn-images.dzcdn.net/images/cover/22c188e7217fd4dde897341782154cc0/250x250-000000-80-0-0.jpg",
+"date": "2026-10-23",
+"duration": 213,
+"full_title": "Demons (Bonus Track / Remastered 2026)",
+"id": 4359711421,
+"isrc": "NLUM72600632",
+"rank": 100000,
+"title": "Demons"
+},
+"4359952301": {
+"album": "A Joyful Christmas",
+"artist": "Joy Denalane",
+"artist_id": 13156,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c08e416c67c17c3182beac953b622f86/250x250-000000-80-0-0.jpg",
+"date": "2026-11-20",
+"duration": 158,
+"full_title": "Christmas (Baby Please Come Home)",
+"id": 4359952301,
+"isrc": "DEA622601708",
+"rank": 767069,
+"title": "Christmas (Baby Please Come Home)"
+},
 "4360794721": {
 "album": "Present from the Past (Deluxe)",
 "artist": "Nuclear Valdez",
@@ -63985,6 +65311,19 @@
 "title": "Under The Bridge"
 },
 "4406259901": null,
+"4406338141": {
+"album": "REWIND",
+"artist": "FERDYN",
+"artist_id": 152765502,
+"cover": "https://cdn-images.dzcdn.net/images/cover/0b29c3569650b506f5efcc6fcf43d7b3/250x250-000000-80-0-0.jpg",
+"date": "2026-11-13",
+"duration": 150,
+"full_title": "LOCKED OUT OF HEAVEN",
+"id": 4406338141,
+"isrc": "QTAF32608656",
+"rank": 321101,
+"title": "LOCKED OUT OF HEAVEN"
+},
 "4406805741": {
 "album": "Doctor X : Mafia in White Special All Track (Original Soundtrack)",
 "artist": "Primary",
@@ -64787,6 +66126,19 @@
 "rank": 371487,
 "title": "Beauty and a beat"
 },
+"4446911171": {
+"album": "Mariah Carey: Christmas Favorites",
+"artist": "Mariah Carey",
+"artist_id": 65,
+"cover": "https://cdn-images.dzcdn.net/images/cover/dc2b26a916cb713bc88e1914c4f6bc80/250x250-000000-80-0-0.jpg",
+"date": "2026-12-04",
+"duration": 242,
+"full_title": "All I Want for Christmas Is You",
+"id": 4446911171,
+"isrc": "USSM19400325",
+"rank": 738584,
+"title": "All I Want for Christmas Is You"
+},
 "4446911221": {
 "album": "Mariah Carey: Christmas Favorites",
 "artist": "Mariah Carey",
@@ -65011,6 +66363,19 @@
 "rank": 412606,
 "title": "Enjoy the Silence"
 },
+"4466708992": {
+"album": "No Time to Die",
+"artist": "The Dark Side of the Moon",
+"artist_id": 90603662,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9ba301131ca7df22f8c93f372a970083/250x250-000000-80-0-0.jpg",
+"date": "2026-12-17",
+"duration": 264,
+"full_title": "No Time to Die",
+"id": 4466708992,
+"isrc": "ATN262637801",
+"rank": 438420,
+"title": "No Time to Die"
+},
 "4467006372": null,
 "4467006402": null,
 "4468328142": {
@@ -65130,6 +66495,32 @@
 "isrc": "QTAF72673181",
 "rank": 100000,
 "title": "Work Song (bonus track)"
+},
+"449707202": {
+"album": "Create Your Stem Files Collection, Vol. 9 (Special Instrumental Versions And tracks with separate sounds Tribute To Camila Cabello-Tom Walker-",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/2e021431da5d7a57cc5ab3994d2a03f4/250x250-000000-80-0-0.jpg",
+"date": "2018-01-07",
+"duration": 214,
+"full_title": "Snowman (Special Drum Track)",
+"id": 449707202,
+"isrc": "ITQ791810025",
+"rank": 18130,
+"title": "Snowman (Special Drum Track)"
+},
+"449707212": {
+"album": "Create Your Stem Files Collection, Vol. 9 (Special Instrumental Versions And tracks with separate sounds Tribute To Camila Cabello-Tom Walker-",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/2e021431da5d7a57cc5ab3994d2a03f4/250x250-000000-80-0-0.jpg",
+"date": "2018-01-07",
+"duration": 214,
+"full_title": "Snowman (Special Bass Track)",
+"id": 449707212,
+"isrc": "ITQ791810026",
+"rank": 0,
+"title": "Snowman (Special Bass Track)"
 },
 "451583842": {
 "album": "Chronicles",
@@ -65333,6 +66724,19 @@
 "isrc": "USIR20500201",
 "rank": 315442,
 "title": "Sugar, We're Goin Down"
+},
+"4668437": {
+"album": "Believers Never Die - Greatest Hits",
+"artist": "Fall Out Boy",
+"artist_id": 404,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9d9b9ccbafc745be4964d9bfcd64ad69/250x250-000000-80-0-0.jpg",
+"date": "2009-11-17",
+"duration": 203,
+"full_title": "Thnks fr th Mmrs",
+"id": 4668437,
+"isrc": "USUM70700326",
+"rank": 319662,
+"title": "Thnks fr th Mmrs"
 },
 "4668441": null,
 "4668446": null,
@@ -65617,6 +67021,19 @@
 "rank": 66010,
 "title": "Out of Control"
 },
+"478312482": {
+"album": "Revival",
+"artist": "General Soundbwoy",
+"artist_id": 4957187,
+"cover": "https://cdn-images.dzcdn.net/images/cover/52bbca1590dfdda99dead0b2e0332091/250x250-000000-80-0-0.jpg",
+"date": "2018-04-06",
+"duration": 243,
+"full_title": "Locked out of Heaven",
+"id": 478312482,
+"isrc": "ARF411401086",
+"rank": 328676,
+"title": "Locked out of Heaven"
+},
 "478541242": {
 "album": "Крепче меня держи",
 "artist": "Мачете",
@@ -65642,6 +67059,19 @@
 "isrc": "USDHM1804314",
 "rank": 6958,
 "title": "You're Beautiful (Accompaniment Track)"
+},
+"479573292": {
+"album": "Cover Sessions, Vol. 3",
+"artist": "Boyce Avenue",
+"artist_id": 372617,
+"cover": "https://cdn-images.dzcdn.net/images/cover/dbc0055f569d36f813f37e8d55583c0a/250x250-000000-80-0-0.jpg",
+"date": "2018-05-06",
+"duration": 222,
+"full_title": "We Can't Stop",
+"id": 479573292,
+"isrc": "USM951300017",
+"rank": 506329,
+"title": "We Can't Stop"
 },
 "479573562": {
 "album": "Cover Sessions, Vol. 3",
@@ -65936,6 +67366,19 @@
 "491446962": null,
 "491446972": null,
 "491447052": null,
+"492782302": {
+"album": "We Can't Stop",
+"artist": "Halloran & Kate",
+"artist_id": 9702970,
+"cover": "https://cdn-images.dzcdn.net/images/cover/446b8abd12b18d9e332fdba74fb28aa2/250x250-000000-80-0-0.jpg",
+"date": "2018-04-30",
+"duration": 178,
+"full_title": "We Can't Stop",
+"id": 492782302,
+"isrc": "SE5IB1702129",
+"rank": 356883,
+"title": "We Can't Stop"
+},
 "495635702": null,
 "495862242": {
 "album": "Ibiza Kepone",
@@ -65978,6 +67421,19 @@
 "title": "Solo (feat. Demi Lovato)"
 },
 "498130042": null,
+"498386982": {
+"album": "Voicenotes",
+"artist": "Charlie Puth",
+"artist_id": 1362735,
+"cover": "https://cdn-images.dzcdn.net/images/cover/e8a3333f8b5382b07190a415e16248b4/250x250-000000-80-0-0.jpg",
+"date": "2018-05-11",
+"duration": 216,
+"full_title": "Somebody Told Me",
+"id": 498386982,
+"isrc": "USAT21702287",
+"rank": 297806,
+"title": "Somebody Told Me"
+},
 "498652022": {
 "album": "La Suma & Las Partes",
 "artist": "Blindstar",
@@ -66161,6 +67617,19 @@
 "isrc": "QM4TX1834714",
 "rank": 233481,
 "title": "Мені так треба"
+},
+"509057332": {
+"album": "The Eye of the World (Track by Track)",
+"artist": "Ripe & Ruin",
+"artist_id": 14044415,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a00a6cf9f34d5adb676ce1ad547084bb/250x250-000000-80-0-0.jpg",
+"date": "2018-06-08",
+"duration": 22,
+"full_title": "Scars (Track by Track)",
+"id": 509057332,
+"isrc": "FR2X41883444",
+"rank": 0,
+"title": "Scars"
 },
 "5093796": {
 "album": "Seal",
@@ -67022,6 +68491,19 @@
 "rank": 785561,
 "title": "Girlfriend"
 },
+"550169392": {
+"album": "Christmas With PJ Morton",
+"artist": "PJ Morton",
+"artist_id": 393335,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f46fd267aed8b24369f822c5744d83b7/250x250-000000-80-0-0.jpg",
+"date": "2018-11-09",
+"duration": 262,
+"full_title": "All I Want For Christmas Is You",
+"id": 550169392,
+"isrc": "USUYG1215125",
+"rank": 537187,
+"title": "All I Want For Christmas Is You"
+},
 "550232732": null,
 "550270002": null,
 "551208082": {
@@ -67293,6 +68775,19 @@
 "rank": 11545,
 "title": "Au-delà"
 },
+"5611713": {
+"album": "Fragments of Freedom",
+"artist": "Morcheeba",
+"artist_id": 901,
+"cover": "https://cdn-images.dzcdn.net/images/cover/a0797f960c316780408c51cd74730927/250x250-000000-80-0-0.jpg",
+"date": "2000-07-10",
+"duration": 214,
+"full_title": "Rome Wasn't Built in a Day",
+"id": 5611713,
+"isrc": "GBAHS0004193",
+"rank": 337063,
+"title": "Rome Wasn't Built in a Day"
+},
 "561753": null,
 "5617701": {
 "album": "Pirates",
@@ -67373,6 +68868,32 @@
 "isrc": "USSM10904113",
 "rank": 864767,
 "title": "Hey, Soul Sister"
+},
+"563683952": {
+"album": "Save Me, San Francisco (Golden Gate Edition)",
+"artist": "Train",
+"artist_id": 685,
+"cover": "https://cdn-images.dzcdn.net/images/cover/90989ab8998af9d5957b43bae748788d/250x250-000000-80-0-0.jpg",
+"date": "2010-12-01",
+"duration": 232,
+"full_title": "Shake Up Christmas",
+"id": 563683952,
+"isrc": "USSM11003859",
+"rank": 704677,
+"title": "Shake Up Christmas"
+},
+"564955992": {
+"album": "A Very Special Christmas - Essential",
+"artist": "John Lennon",
+"artist_id": 226,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f6a29b3e8b10596f7ef6a6b7d29ecce7/250x250-000000-80-0-0.jpg",
+"date": "2018-10-12",
+"duration": 216,
+"full_title": "Happy Xmas (War Is Over)",
+"id": 564955992,
+"isrc": "GBAYE1000862",
+"rank": 897036,
+"title": "Happy Xmas (War Is Over)"
 },
 "564956042": {
 "album": "A Very Special Christmas - Essential",
@@ -67485,6 +69006,19 @@
 "title": "I saw three ships (Arr. Philip Ledger)"
 },
 "570117062": null,
+"571386602": {
+"album": "Christmas Hits",
+"artist": "Mariah Carey",
+"artist_id": 65,
+"cover": "https://cdn-images.dzcdn.net/images/cover/606f180b6b239c79978e024775825c6e/250x250-000000-80-0-0.jpg",
+"date": "2019-12-13",
+"duration": 239,
+"full_title": "All I Want for Christmas Is You",
+"id": 571386602,
+"isrc": "USSM19400325",
+"rank": 734547,
+"title": "All I Want for Christmas Is You"
+},
 "571386652": {
 "album": "Christmas Hits",
 "artist": "Céline Dion",
@@ -67510,6 +69044,19 @@
 "isrc": "USSM11004662",
 "rank": 711652,
 "title": "Shake Up Christmas"
+},
+"571386962": {
+"album": "Christmas Hits",
+"artist": "Darlene Love",
+"artist_id": 2340,
+"cover": "https://cdn-images.dzcdn.net/images/cover/606f180b6b239c79978e024775825c6e/250x250-000000-80-0-0.jpg",
+"date": "2019-12-13",
+"duration": 166,
+"full_title": "Christmas (Baby Please Come Home)",
+"id": 571386962,
+"isrc": "USSM10905172",
+"rank": 546797,
+"title": "Christmas (Baby Please Come Home)"
 },
 "571928172": null,
 "572213712": {
@@ -67615,6 +69162,32 @@
 "isrc": "FR96X1873294",
 "rank": 48592,
 "title": "Бути людьми"
+},
+"573953012": {
+"album": "Xmas Hits",
+"artist": "Train",
+"artist_id": 685,
+"cover": "https://cdn-images.dzcdn.net/images/cover/65dcb4a7ede7bd67dc0ac09ef906ae3d/250x250-000000-80-0-0.jpg",
+"date": "2018-10-30",
+"duration": 232,
+"full_title": "Shake Up Christmas (Xmas Anthem)",
+"id": 573953012,
+"isrc": "USSM11004662",
+"rank": 390498,
+"title": "Shake Up Christmas"
+},
+"574195272": {
+"album": "Забутими шляхами предків",
+"artist": "Ангажемент На Вівторок",
+"artist_id": 53168112,
+"cover": "https://cdn-images.dzcdn.net/images/cover/49fc8f0a532d0b6f6cdbb001a32a3f0b/250x250-000000-80-0-0.jpg",
+"date": "2017-01-10",
+"duration": 171,
+"full_title": "Оксана (Bonus Track)",
+"id": 574195272,
+"isrc": "AEA0D1883651",
+"rank": 31081,
+"title": "Оксана (Bonus Track)"
 },
 "574284": null,
 "574624": {
@@ -67839,6 +69412,19 @@
 "isrc": "FRU451400226",
 "rank": 315826,
 "title": "Mr. Know It All"
+},
+"579842212": {
+"album": "Brit Rock - Back on Track",
+"artist": "Graham Parker",
+"artist_id": 16070,
+"cover": "https://cdn-images.dzcdn.net/images/cover/40a065e879ff3db78acfdddd87e3f4ec/250x250-000000-80-0-0.jpg",
+"date": "2001-05-09",
+"duration": 121,
+"full_title": "Cupid",
+"id": 579842212,
+"isrc": "SESQC0010110",
+"rank": 26921,
+"title": "Cupid"
 },
 "579892872": {
 "album": "Origins (Deluxe)",
@@ -68096,6 +69682,19 @@
 "rank": 445478,
 "title": "Symphony (feat. Zara Larsson)"
 },
+"595082272": {
+"album": "What Is Love? (Deluxe Edition)",
+"artist": "Clean Bandit",
+"artist_id": 1000956,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7fd111acb4fe3fb2ebfd8e92e01f19c6/250x250-000000-80-0-0.jpg",
+"date": "2018-11-30",
+"duration": 222,
+"full_title": "Solo (feat. Demi Lovato)",
+"id": 595082272,
+"isrc": "GBAHS1800328",
+"rank": 608621,
+"title": "Solo (feat. Demi Lovato)"
+},
 "595082282": {
 "album": "What Is Love? (Deluxe Edition)",
 "artist": "Clean Bandit",
@@ -68150,6 +69749,19 @@
 "isrc": "NOG841611010",
 "rank": 320396,
 "title": "Sing Me to Sleep"
+},
+"597403812": {
+"album": "From Hell With Love",
+"artist": "Beast In Black",
+"artist_id": 13130131,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8606dbcad5ca8f1543d461bc83594f82/250x250-000000-80-0-0.jpg",
+"date": "2019-02-08",
+"duration": 219,
+"full_title": "This Is War",
+"id": 597403812,
+"isrc": "DED831801697",
+"rank": 331733,
+"title": "This Is War"
 },
 "5981621": {
 "album": "Instrumental Tracks For Vocalists Vol. 15 - Instrumental Backing Tracks For Singers Minus Vocals",
@@ -68691,6 +70303,19 @@
 "rank": 1313,
 "title": "Over You [feat. Trev] (Bonus Track)"
 },
+"61119587": {
+"album": "Play Guitar with the Music of John Lennon",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/f4a7db187658755bf36d7b136e86ba70/250x250-000000-80-0-0.jpg",
+"date": "2014-01-30",
+"duration": 208,
+"full_title": "Happy Xmas (War is Over) (backing track only without guitar)",
+"id": 61119587,
+"isrc": "NLG620501314",
+"rank": 25010,
+"title": "Happy Xmas (War is Over)"
+},
 "61119623": {
 "album": "Play Guitar With Bryan Adams",
 "artist": "The Backing Tracks ",
@@ -68703,6 +70328,19 @@
 "isrc": "NLG620501439",
 "rank": 26182,
 "title": "Have You ever Really Loved a Woman?"
+},
+"61148525": {
+"album": "Locked Out of Heaven (Instrumental Tribute to Brune Mars)",
+"artist": "Track Masters",
+"artist_id": 290790,
+"cover": "https://cdn-images.dzcdn.net/images/cover/9c58de02b153e5d59e6791891503cb82/250x250-000000-80-0-0.jpg",
+"date": "2015-01-18",
+"duration": 232,
+"full_title": "Locked Out of Heaven",
+"id": 61148525,
+"isrc": "USA561345224",
+"rank": 118623,
+"title": "Locked Out of Heaven"
 },
 "61152533": {
 "album": "Play Guitar with Sting",
@@ -68732,6 +70370,19 @@
 "title": "Time Is Running Out"
 },
 "612067792": null,
+"61208483": {
+"album": "a very merry perri christmas",
+"artist": "Christina Perri",
+"artist_id": 996589,
+"cover": "https://cdn-images.dzcdn.net/images/cover/35193e3cfde2b74eae9eb1cc8dbd5455/250x250-000000-80-0-0.jpg",
+"date": "2012-10-12",
+"duration": 261,
+"full_title": "Happy Xmas (War Is Over)",
+"id": 61208483,
+"isrc": "USAT21204586",
+"rank": 503015,
+"title": "Happy Xmas (War Is Over)"
+},
 "61288758": {
 "album": "Viva la muerte",
 "artist": "Slime",
@@ -68983,6 +70634,19 @@
 "isrc": "NLG620501491",
 "rank": 0,
 "title": "Everyday I Love You Less and Less"
+},
+"61520929": {
+"album": "Play Guitar With Kaiser Chiefs",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/cfdac7d35339163d85bb4b1ec966f79e/250x250-000000-80-0-0.jpg",
+"date": "2014-01-30",
+"duration": 196,
+"full_title": "Ruby (backing track only without guitar)",
+"id": 61520929,
+"isrc": "NLG620501496",
+"rank": 30843,
+"title": "Ruby"
 },
 "6160021": {
 "album": "Reggae Gold 2003",
@@ -69971,6 +71635,19 @@
 "rank": 4815,
 "title": "The Pretender"
 },
+"63474757": {
+"album": "Play Guitar With…Velvet Revolver, Fall Out Boy, Linkin Park, Foo Fighters, Wolfmother, Smashing Pumkins, Biffy Clyro & Queens",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/2a24b6e78f695b394078fff208079a4d/250x250-000000-80-0-0.jpg",
+"date": "2014-02-03",
+"duration": 218,
+"full_title": "3's & 7's (Backing track only, without Guitar)",
+"id": 63474757,
+"isrc": "NLG620507728",
+"rank": 24000,
+"title": "3's & 7's"
+},
 "63474758": {
 "album": "Play Guitar With…Velvet Revolver, Fall Out Boy, Linkin Park, Foo Fighters, Wolfmother, Smashing Pumkins, Biffy Clyro & Queens",
 "artist": "The Backing Tracks ",
@@ -69983,6 +71660,19 @@
 "isrc": "NLG620507729",
 "rank": 11685,
 "title": "This Ain't a Scene, It's an Arms Race"
+},
+"63474759": {
+"album": "Play Guitar With…Velvet Revolver, Fall Out Boy, Linkin Park, Foo Fighters, Wolfmother, Smashing Pumkins, Biffy Clyro & Queens",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/2a24b6e78f695b394078fff208079a4d/250x250-000000-80-0-0.jpg",
+"date": "2014-02-03",
+"duration": 207,
+"full_title": "What I've Done (Backing track only, without Guitar)",
+"id": 63474759,
+"isrc": "NLG620507730",
+"rank": 26087,
+"title": "What I've Done"
 },
 "63477699": {
 "album": "Play Guitar With…The Dandy Wahols, Muse, Pul, Ash, Travis and Feeder",
@@ -71874,6 +73564,19 @@
 "rank": 18743,
 "title": "Viva La Vida (Backing Track)"
 },
+"68319615": {
+"album": "The Way I Are",
+"artist": "You Produce",
+"artist_id": 4866060,
+"cover": "https://cdn-images.dzcdn.net/images/cover/8d7cfb318201681454fa37bf24666d1a/250x250-000000-80-0-0.jpg",
+"date": "2013-01-01",
+"duration": 199,
+"full_title": "The Way I Are (Backing Track) (In the Style of Timbaland Feat. Doe and Keri Hilson)",
+"id": 68319615,
+"isrc": "FR6V81798486",
+"rank": 41870,
+"title": "The Way I Are (Backing Track)"
+},
 "68320505": {
 "album": "Apologize",
 "artist": "You Produce",
@@ -72633,6 +74336,19 @@
 "title": "Have Yourself A Merry Little Christmas (Bonus Track)"
 },
 "707207482": null,
+"707299522": {
+"album": "Евро",
+"artist": "НОМ",
+"artist_id": 4315472,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b1e51cb73da1813e27e92ace18b9017d/250x250-000000-80-0-0.jpg",
+"date": "1997-10-02",
+"duration": 339,
+"full_title": "Нино (Bonus Track)",
+"id": 707299522,
+"isrc": "USCHR1393313",
+"rank": 25503,
+"title": "Нино (Bonus Track)"
+},
 "7087537": {
 "album": "Breakfast In America (Deluxe Edition)",
 "artist": "Supertramp",
@@ -72840,6 +74556,19 @@
 "rank": 644894,
 "title": "Hasta la vista"
 },
+"7163389": {
+"album": "Signature Box",
+"artist": "John Lennon",
+"artist_id": 226,
+"cover": "https://cdn-images.dzcdn.net/images/cover/7c89db5249da1843f557174df2df1006/250x250-000000-80-0-0.jpg",
+"date": "2010-10-01",
+"duration": 216,
+"full_title": "Happy Xmas (War Is Over) (Remastered 2010)",
+"id": 7163389,
+"isrc": "GBAYE1000862",
+"rank": 976771,
+"title": "Happy Xmas (War Is Over)"
+},
 "71645431": {
 "album": "PRISM (Deluxe)",
 "artist": "Katy Perry",
@@ -72968,6 +74697,19 @@
 "isrc": "NLA321393051",
 "rank": 352149,
 "title": "Something in Your Mouth"
+},
+"71937627": {
+"album": "Direct Hits",
+"artist": "The Killers",
+"artist_id": 897,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d913f22c6778aab9ce1739e4ac05d3ce/250x250-000000-80-0-0.jpg",
+"date": "2013-11-11",
+"duration": 198,
+"full_title": "Somebody Told Me",
+"id": 71937627,
+"isrc": "USIR20400195",
+"rank": 435947,
+"title": "Somebody Told Me"
 },
 "71955234": {
 "album": "Direct Hits",
@@ -73547,6 +75289,19 @@
 "isrc": "QMBZ91306620",
 "rank": 22094,
 "title": "Torn"
+},
+"73429039": {
+"album": "Flute: Christmas Playalong",
+"artist": "The Backing Tracks ",
+"artist_id": 388468,
+"cover": "https://cdn-images.dzcdn.net/images/cover/46ac0d466bd19c39b92a03d38ee88f77/250x250-000000-80-0-0.jpg",
+"date": "2014-05-26",
+"duration": 211,
+"full_title": "Happy Xmas (War Is Over) (Backing Track Only)",
+"id": 73429039,
+"isrc": "QMBZ91306478",
+"rank": 15535,
+"title": "Happy Xmas (War Is Over)"
 },
 "73429040": {
 "album": "Flute: Christmas Playalong",
@@ -74581,6 +76336,19 @@
 "title": "Самолет"
 },
 "76520669": null,
+"76553069": {
+"album": "The Deadly Tremors",
+"artist": "The Deadly Tremors",
+"artist_id": 5649094,
+"cover": "https://cdn-images.dzcdn.net/images/cover/282f576625720d659fec30f557aa318a/250x250-000000-80-0-0.jpg",
+"date": "2012-10-08",
+"duration": 276,
+"full_title": "This Is War (Bonus Track)",
+"id": 76553069,
+"isrc": "USHM91246417",
+"rank": 701,
+"title": "This Is War (Bonus Track)"
+},
 "765849012": {
 "album": "Greatest Hits",
 "artist": "Enrique Iglesias",
@@ -74621,6 +76389,19 @@
 "isrc": "USAT21001281",
 "rank": 758537,
 "title": "Club Can't Handle Me (feat. David Guetta)"
+},
+"766553992": {
+"album": "Christmas Piano",
+"artist": "David Schultz",
+"artist_id": 13624365,
+"cover": "https://cdn-images.dzcdn.net/images/cover/21bf025751d37b9eab4bd0e98e64f12d/250x250-000000-80-0-0.jpg",
+"date": "2019-10-18",
+"duration": 152,
+"full_title": "All I Want for Christmas Is You",
+"id": 766553992,
+"isrc": "SEBGA1902858",
+"rank": 671930,
+"title": "All I Want for Christmas Is You"
 },
 "76675201": {
 "album": "The Invention Of Everything Else",
@@ -75097,6 +76878,19 @@
 "rank": 1638,
 "title": "Set Me Free (Bonus Track)"
 },
+"77130326": {
+"album": "Philanthropissed",
+"artist": "The Echo Project",
+"artist_id": 5515481,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d2b23f79a69a472e5e7fcf42beffd6d8/250x250-000000-80-0-0.jpg",
+"date": "2014-01-04",
+"duration": 511,
+"full_title": "Push (Bonus Track)",
+"id": 77130326,
+"isrc": "USX9P1361392",
+"rank": 0,
+"title": "Push (Bonus Track)"
+},
 "7718385": null,
 "77212016": {
 "album": "The Music4Hope Foundation",
@@ -75262,6 +77056,19 @@
 "isrc": "GBAYE0500172",
 "rank": 398381,
 "title": "Feel Good Inc."
+},
+"77528573": {
+"album": "The Singles Collection 2001-2011",
+"artist": "Gorillaz",
+"artist_id": 14,
+"cover": "https://cdn-images.dzcdn.net/images/cover/16ce0c2cbbcd939bdba26484e72f654f/250x250-000000-80-0-0.jpg",
+"date": "2011-11-28",
+"duration": 208,
+"full_title": "On Melancholy Hill",
+"id": 77528573,
+"isrc": "GBAYE1000166",
+"rank": 425522,
+"title": "On Melancholy Hill"
 },
 "775325022": {
 "album": "I'MPULS",
@@ -75646,6 +77453,19 @@
 "title": "The Ghost of You"
 },
 "785996": null,
+"786100562": {
+"album": "Merry Christmas (Deluxe Anniversary Edition)",
+"artist": "Mariah Carey",
+"artist_id": 65,
+"cover": "https://cdn-images.dzcdn.net/images/cover/c67c88ff20a4130eabba2996c11a8fc4/250x250-000000-80-0-0.jpg",
+"date": "2019-11-01",
+"duration": 239,
+"full_title": "All I Want for Christmas Is You",
+"id": 786100562,
+"isrc": "USSM19400325",
+"rank": 506353,
+"title": "All I Want for Christmas Is You"
+},
 "78671337": null,
 "786717": {
 "album": "Believe",
@@ -76113,6 +77933,19 @@
 "isrc": "DEUM71905868",
 "rank": 875126,
 "title": "Before You Go"
+},
+"80859488": {
+"album": "Centuries Before Love And War",
+"artist": "Stars Of Track And Field",
+"artist_id": 314831,
+"cover": "https://cdn-images.dzcdn.net/images/cover/62ff52063648e1bb511d54f8b07b6b0e/250x250-000000-80-0-0.jpg",
+"date": "2014-06-24",
+"duration": 185,
+"full_title": "Centuries",
+"id": 80859488,
+"isrc": "USWU30600151",
+"rank": 8941,
+"title": "Centuries"
 },
 "80920774": {
 "album": "Nue",
@@ -76623,6 +78456,19 @@
 "rank": 211573,
 "title": "Домой"
 },
+"824998952": {
+"album": "F8",
+"artist": "Five Finger Death Punch",
+"artist_id": 158710,
+"cover": "https://cdn-images.dzcdn.net/images/cover/bda5c944c4364a0cabf133aa3451e71a/250x250-000000-80-0-0.jpg",
+"date": "2020-02-28",
+"duration": 191,
+"full_title": "This Is War",
+"id": 824998952,
+"isrc": "USDPK1900085",
+"rank": 428146,
+"title": "This Is War"
+},
 "82516514": {
 "album": "The Night Is Young",
 "artist": "The 2 Bears",
@@ -77058,6 +78904,19 @@
 "rank": 21766,
 "title": "My Immortal"
 },
+"84820077": {
+"album": "Really Easy Flute: Charts Hits",
+"artist": "The Great Backing Orchestra",
+"artist_id": 6540795,
+"cover": "https://cdn-images.dzcdn.net/images/cover/ba00ca9959fcf7bdb5a2f0dc4382b87d/250x250-000000-80-0-0.jpg",
+"date": "2014-09-05",
+"duration": 158,
+"full_title": "Chasing Cars (Demonstration Track)",
+"id": 84820077,
+"isrc": "NLG620551807",
+"rank": 18052,
+"title": "Chasing Cars"
+},
 "848262": null,
 "848485982": {
 "album": "Principals of Electronic Circuitry",
@@ -77416,6 +79275,58 @@
 "isrc": "CAM460802618",
 "rank": 3375,
 "title": "American Woman (Guitar Riff)"
+},
+"85777469": {
+"album": "Really Easy Saxophone Christmas Hits",
+"artist": "The Great Backing Orchestra",
+"artist_id": 6540795,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d9d03c455599e639c07c8c7fecf804b8/250x250-000000-80-0-0.jpg",
+"date": "2014-09-19",
+"duration": 142,
+"full_title": "All I Want for Christmas Is You (Demonstration Track)",
+"id": 85777469,
+"isrc": "NLG620551835",
+"rank": 21866,
+"title": "All I Want for Christmas Is You"
+},
+"85777477": {
+"album": "Really Easy Saxophone Christmas Hits",
+"artist": "The Great Backing Orchestra",
+"artist_id": 6540795,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d9d03c455599e639c07c8c7fecf804b8/250x250-000000-80-0-0.jpg",
+"date": "2014-09-19",
+"duration": 168,
+"full_title": "Happy Xmas (War Is Over) (Demonstration Track)",
+"id": 85777477,
+"isrc": "NLG620551839",
+"rank": 1069,
+"title": "Happy Xmas (War Is Over)"
+},
+"85777499": {
+"album": "Really Easy Saxophone Christmas Hits",
+"artist": "The Great Backing Orchestra",
+"artist_id": 6540795,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d9d03c455599e639c07c8c7fecf804b8/250x250-000000-80-0-0.jpg",
+"date": "2014-09-19",
+"duration": 143,
+"full_title": "All I Want for Christmas Is You (Backing Track Only)",
+"id": 85777499,
+"isrc": "NLG620551850",
+"rank": 6974,
+"title": "All I Want for Christmas Is You"
+},
+"85777507": {
+"album": "Really Easy Saxophone Christmas Hits",
+"artist": "The Great Backing Orchestra",
+"artist_id": 6540795,
+"cover": "https://cdn-images.dzcdn.net/images/cover/d9d03c455599e639c07c8c7fecf804b8/250x250-000000-80-0-0.jpg",
+"date": "2014-09-19",
+"duration": 168,
+"full_title": "Happy Xmas (War Is Over) (Backing Track Only)",
+"id": 85777507,
+"isrc": "NLG620551854",
+"rank": 22313,
+"title": "Happy Xmas (War Is Over)"
 },
 "85796289": {
 "album": "Motown Christmas",
@@ -77899,6 +79810,19 @@
 "rank": 25005,
 "title": "Don't Look Back in Anger (Backing Track with No Guitars) [In the Style of Oasis]"
 },
+"86830127": {
+"album": "We Are the League...Uncut",
+"artist": "Anti-Nowhere League",
+"artist_id": 10189,
+"cover": "https://cdn-images.dzcdn.net/images/cover/b35aa2247ad8ea39a2a575663a664954/250x250-000000-80-0-0.jpg",
+"date": "2014-10-28",
+"duration": 191,
+"full_title": "This Is War (Bonus Track)",
+"id": 86830127,
+"isrc": "USV291478450",
+"rank": 64397,
+"title": "This Is War (Bonus Track)"
+},
 "86833869": null,
 "86833875": {
 "album": "Hozier",
@@ -77980,6 +79904,19 @@
 "isrc": "USRC11301140",
 "rank": 693932,
 "title": "Up Down (Do This All Day) (feat. B.o.B)"
+},
+"87742903": {
+"album": "Ain't It Fun",
+"artist": "Universale",
+"artist_id": 92836,
+"cover": "https://cdn-images.dzcdn.net/images/cover/777fadfb250534da863fc7da21a0bc2b/250x250-000000-80-0-0.jpg",
+"date": "2014-10-09",
+"duration": 219,
+"full_title": "Ain't It Fun (Backing Track)",
+"id": 87742903,
+"isrc": "CH6540876357",
+"rank": 10021,
+"title": "Ain't It Fun"
 },
 "877873612": {
 "album": "No Time To Die",
@@ -79667,6 +81604,19 @@
 "rank": 12,
 "title": "Closer (Backing Track)"
 },
+"94107324": {
+"album": "Amor (Edición Especial En Español)",
+"artist": "Andrea Bocelli",
+"artist_id": 3201,
+"cover": "https://cdn-images.dzcdn.net/images/cover/794fd410a4be554ed6189815f3a55ef3/250x250-000000-80-0-0.jpg",
+"date": "2015-02-09",
+"duration": 236,
+"full_title": "Cuando Me Enamoro",
+"id": 94107324,
+"isrc": "ITZ040500147",
+"rank": 389081,
+"title": "Cuando Me Enamoro"
+},
 "94175088": {
 "album": "Take Me to Church",
 "artist": "Jasmine Thompson",
@@ -80606,6 +82556,45 @@
 "isrc": "QMAAK1554236",
 "rank": 26602,
 "title": "She Wolf (Bonus Track)"
+},
+"987763632": {
+"album": "Create Your Stem Files Collection, Vol. 23 (Instrumental Versions And Tracks With Separate Sounds)",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/95ce45c603c5fd5ba050f370fb761a0a/250x250-000000-80-0-0.jpg",
+"date": "2020-05-24",
+"duration": 244,
+"full_title": "Blinding Lights (Extended House Disco Drum Track)",
+"id": 987763632,
+"isrc": "ITQ792010422",
+"rank": 817,
+"title": "Blinding Lights"
+},
+"987763642": {
+"album": "Create Your Stem Files Collection, Vol. 23 (Instrumental Versions And Tracks With Separate Sounds)",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/95ce45c603c5fd5ba050f370fb761a0a/250x250-000000-80-0-0.jpg",
+"date": "2020-05-24",
+"duration": 209,
+"full_title": "Blinding Lights (Extended House Disco Bass Track)",
+"id": 987763642,
+"isrc": "ITQ792010423",
+"rank": 18888,
+"title": "Blinding Lights"
+},
+"987763652": {
+"album": "Create Your Stem Files Collection, Vol. 23 (Instrumental Versions And Tracks With Separate Sounds)",
+"artist": "Express Groove",
+"artist_id": 7139839,
+"cover": "https://cdn-images.dzcdn.net/images/cover/95ce45c603c5fd5ba050f370fb761a0a/250x250-000000-80-0-0.jpg",
+"date": "2020-05-24",
+"duration": 244,
+"full_title": "Blinding Lights (Extended House Disco Synths Track)",
+"id": 987763652,
+"isrc": "ITQ792010424",
+"rank": 25413,
+"title": "Blinding Lights"
 },
 "987763782": {
 "album": "Create Your Stem Files Collection, Vol. 23 (Instrumental Versions And Tracks With Separate Sounds)",
