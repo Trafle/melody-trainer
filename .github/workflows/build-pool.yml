@@ -44,7 +44,7 @@ jobs:
       - name: Instrumental versions and chorus times (new songs)
         if: always()
         continue-on-error: true
-        timeout-minutes: 30
+        timeout-minutes: 50
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           INST_SEARCHES: "90"

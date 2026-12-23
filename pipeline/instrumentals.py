@@ -13,7 +13,7 @@ For every published song:
      YouTube searches (100 units each) for songs the index misses.
 Writes data/chorus.json, data/karaoke_index.json, data/instrumentals.json and prints coverage.
 Runs in GitHub Actions with YT_API_KEY."""
-import json, os, re, sys, time, urllib.error, urllib.parse
+import collections, functools, json, os, re, sys, time, urllib.error, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_pool as bp
 
@@ -140,19 +140,24 @@ dump(index, INDEX)
 
 
 # ---------- 3. match ----------
+@functools.lru_cache(maxsize=None)
 def fold(text):
     """Words in one loose Latin spelling: "Кораблi" (Latin i) = "Кораблі", "Okean Elzy" = "Океан Ельзи"."""
     words = re.split(r"[^\w']+", (text or "").lower().replace("’", "'"))
     return " " + " ".join(k for k in (bp.latin_key(w) for w in words) if k) + " "
 
 
+@functools.lru_cache(maxsize=None)
+def _vparts(vtitle):
+    return bp.norm(re.sub(r"[|]", " ", vtitle)), " " + re.sub(r"[^\w']+", " ", vtitle.lower()) + " ", fold(vtitle)
+
+
 def title_match(vtitle, s):
-    nv = bp.norm(re.sub(r"[|]", " ", vtitle))
-    full = " " + re.sub(r"[^\w']+", " ", vtitle.lower()) + " "
+    nv, full, fv = _vparts(vtitle)
     if bp.norm(s["title"]) and (" " + bp.norm(s["title"]) + " ") in (" " + nv + " " + full) and \
             bp.norm(s["artist"]).split(" ")[0] in full:
         return True
-    ft, fv, fa = fold(bp.norm(s["title"])), fold(vtitle), fold(bp.norm(s["artist"]))
+    ft, fa = fold(bp.norm(s["title"])), fold(bp.norm(s["artist"]))
     if ft.strip() != "" and ft in fv and fa.split()[0:1] != [] and (" " + fa.split()[0] + " ") in fv:
         return True
     # Long, distinctive titles match without the artist name (e.g. "Мінус НЕ СПИ МОЯ РІДНА ЗЕМЛЯ");
@@ -175,6 +180,22 @@ searches = 0
 last_seen = {}
 chans = load(INST + ".chans")  # channels where a search found an instrumental: indexed next run
 # Ukrainian songs first: the karaoke channels above are mostly English-language.
+# Only titles that say instrumental/karaoke, collected once (the index holds tens of thousands of uploads).
+inst_videos = [(v, t) for ch in index.values() for v, t in ch.get("videos", {}).items()
+               if INST_WORDS.search(t) and not NOT_INST.search(t)]
+print("instrumental titles in index:", len(inst_videos), flush=True)
+word_idx = collections.defaultdict(list)  # folded word -> videos whose title has it
+for v, t in inst_videos:
+    for w in set(fold(t).split()):
+        word_idx[w].append((v, t))
+
+
+def index_candidates(x):
+    words = fold(bp.norm(x["title"])).split()
+    if not words:
+        return []
+    pool = min((word_idx.get(w, []) for w in words), key=len)
+    return [v for v, title in pool if title_match(title, x)]
 _published = {x["id"] for x in json.load(open(bp.OUT_PATH, encoding="utf-8"))}
 # Songs already in the game first (they play without a backing track now), Ukrainian first.
 for x in sorted(songs, key=lambda x: (x["id"] not in _published, x.get("region") != "ua", -x.get("rank", 0))):
@@ -182,11 +203,7 @@ for x in sorted(songs, key=lambda x: (x["id"] not in _published, x.get("region")
     if inst.get(k, {}).get("vid") or not chorus.get(k):
         continue
     t = bp.cache["track"].get(k) or {}
-    cands = []
-    for h, ch in index.items():
-        for v, title in ch.get("videos", {}).items():
-            if title_match(title, x) and INST_WORDS.search(title) and not NOT_INST.search(title):
-                cands.append(v)
+    cands = index_candidates(x)
     did_search = inst.get(k, {}).get("searched", False)
     resq = inst.get(k, {}).get("resq", 0)
     if did_search and not inst.get(k, {}).get("seen") and not resq and x["id"] in _published:
