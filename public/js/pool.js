@@ -51,7 +51,8 @@ export function selection() {
 
 export const clipFor = (s) => chooseClip(s, { part: data.settings.part, cap: data.settings.cap, pref: marks(s.id).clip, off: marks(s.id).off, dead: without(s) });
 export const clipsFor = (s) => clipsOf(s, { cap: data.settings.cap, off: marks(s.id).off, dead: without(s) });
-export const originalClip = (s) => (s.orig && !dead.has(s.orig) ? { kind: "original", key: "orig", vid: s.orig, start: s.chorusAt || 0, end: null } : null);
+/** The original recording from its chorus, for listening after the answer. */
+export const originalClip = (s) => (s.orig && !without(s).has(s.orig) ? { kind: "original", key: "orig", vid: s.orig, start: Math.max(0, (s.chorusAt || 0) + (marks(s.id).off?.orig || 0)), end: null } : null);
 
 // ---------- knowledge ----------
 let cache = null;

@@ -66,7 +66,7 @@
   <a class="tab" href="#/songs" data-nav="songs"><svg class="i"><use href="#i-list"/></svg><span>Пісні</span></a>
   <a class="tab" href="#/stats" data-nav="stats"><svg class="i"><use href="#i-chart"/></svg><span>Статистика</span></a>
   <button class="tab wide" type="button" data-open="keys"><svg class="i"><use href="#i-key"/></svg><span>Клавіші</span><kbd>?</kbd></button>
-  <button class="tab wide" type="button" data-open="settings"><span class="face-pic"></span><span class="who">Налаштування</span></button>
+  <button class="tab wide" type="button" data-open="settings" title="Акаунт і налаштування"><span class="face-pic"></span><span class="who">Налаштування</span></button>
 </nav>
 
 <main>
@@ -81,13 +81,14 @@
       <span class="ring" id="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="20" id="ringBar" pathLength="100"/></svg><b id="todayN">0</b></span>
       <span class="today-text"><b id="todayTitle">Почнімо?</b><small id="todaySub">Мета на день: 30 пісень</small></span>
       <span class="ready"><b id="readyN">0 %</b><small>готовність</small></span>
+      <span class="week" id="week" aria-hidden="true"></span>
     </a>
     <form id="setup" class="setup" action="#">
       <fieldset class="modes"><legend class="sr">Режим</legend>
         <label><input type="radio" name="mode" value="free"><span class="mode"><svg class="i"><use href="#i-head"/></svg><b>Тренування</b><small id="subFree">Слухай і називай</small></span></label>
-        <label><input type="radio" name="mode" value="quiz"><span class="mode"><svg class="i"><use href="#i-grid"/></svg><b>4 варіанти</b><small>Обери правильну</small></span></label>
+        <label><input type="radio" name="mode" value="quiz"><span class="mode"><svg class="i"><use href="#i-grid"/></svg><b>4 варіанти</b><small>Обери назву<span class="long"> з чотирьох</span></small></span></label>
         <label><input type="radio" name="mode" value="mistakes"><span class="mode"><svg class="i"><use href="#i-loop"/></svg><b>Помилки</b><small id="subMistakes">Те, що не вгадав</small></span></label>
-        <label><input type="radio" name="mode" value="sprint"><span class="mode"><svg class="i"><use href="#i-bolt"/></svg><b>Спринт</b><small id="subSprint">60 секунд музики</small></span></label>
+        <label><input type="radio" name="mode" value="sprint"><span class="mode"><svg class="i"><use href="#i-bolt"/></svg><b>Спринт</b><small id="subSprint"><span class="long">Скільки вгадаєш за </span>60 с музики</small></span></label>
       </fieldset>
       <fieldset class="seg"><legend class="sr">Музика</legend>
         <label><input type="radio" name="region" value="all"><span>Усі</span></label>
@@ -170,7 +171,7 @@
     <div class="cols" aria-hidden="true"><span></span><span>Пісня</span><span>Рік</span><span>Середній час</span><span>Знання</span><span>Повторити</span></div>
     <ul id="songList" class="vlist"></ul>
     <p class="empty" id="songsEmpty" hidden></p>
-    <div class="dock float"><button class="cta small" type="button" id="trainList" hidden></button></div>
+    <div class="dock float" id="listDock" hidden><button class="cta small" type="button" id="trainList"></button><button class="btn small" type="button" id="listenList" aria-label="Слухати оригінали з назвами" title="Слухати оригінали з назвами"><svg class="i"><use href="#i-mic"/></svg></button></div>
   </section>
 
   <!-- Statistics -->

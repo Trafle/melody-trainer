@@ -46,7 +46,7 @@ function refresh() {
   none.hidden = list.length > 0;
   none.textContent = words.length ? "Нічого не знайшлося. Спробуй частину назви або виконавця." : { weak: "Слабких пісень немає. Так тримати!", fav: "Позначай пісні зірочкою, і вони будуть тут.", hidden: "Прихованих пісень немає.", new: "Усі пісні вже зіграно!" }[view.show] || "Тут поки порожньо.";
   const all = view.show === "all" && !words.length, train = $("#trainList");
-  train.hidden = all || hidden || !list.length;
+  $("#listDock").hidden = all || hidden || !list.length;
   train.textContent = `Тренувати ${list.length === 1 ? "цю пісню" : `ці ${list.length} ${plural(list.length, "пісню", "пісні", "пісень")}`}`;
 }
 
@@ -156,7 +156,9 @@ export function init(start) {
   $("#songSort").onchange = (e) => { view.sort = e.target.value; window.scrollTo(0, 0); refresh(); };
   $("#songFilter").onchange = (e) => { view.show = e.target.value; window.scrollTo(0, 0); refresh(); };
   $("#songFilter").onsubmit = (e) => e.preventDefault();
-  $("#trainList").onclick = () => play({ mode: "free", list: [...list], label: view.q.trim() || BANDS[view.show] || FILTERS.find(([v]) => v === view.show)?.[1] || "", focus: "mix" });
+  const label = () => view.q.trim() || BANDS[view.show] || FILTERS.find(([v]) => v === view.show)?.[1] || "";
+  $("#trainList").onclick = () => play({ mode: "free", list: [...list], label: label(), focus: "mix" });
+  $("#listenList").onclick = () => play({ mode: "listen", list: [...list], label: label() });
   let waiting = false;
   const soon = () => { if (waiting) return; waiting = true; requestAnimationFrame(() => { waiting = false; if (!$("#songs").hidden) rows.paint(); }); };
   window.addEventListener("scroll", soon, { passive: true });

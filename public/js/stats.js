@@ -26,6 +26,8 @@ const delta = (now, was, unit, better = 1) => {
   return h("small.delta." + (d * better > 0 ? "up" : "down"), null, `${d > 0 ? "+" : "−"}${unit(Math.abs(d))} за тиждень`);
 };
 const trainButton = (text, run) => h("button.btn.small", { type: "button", onclick: run }, icon("play"), h("span", null, text));
+/** Plays the originals one after another with the names shown: the quickest way to learn songs one doesn't know at all. */
+export const listenButton = (list, label) => h("button.btn.small.listen", { type: "button", title: "Слухати оригінали з назвами", onclick: () => play({ mode: "listen", list, label }) }, icon("mic"), h("span", null, "Слухати"));
 
 export function songLine(s, right) {
   const img = h("img", { alt: "", loading: "lazy", width: 40, height: 40 });
@@ -141,7 +143,7 @@ export function paint() {
     card(".wide", "Останні 14 днів", activity(14)),
     card(".wide", "Рівень знання", ...knowledgeBar(list)),
     card("", "Десятиліття", decadeRows(list)),
-    weak.length ? card("", "Варто повторити", h("ul.lines", null, weak.slice(0, 6).map((s) => songLine(s, h("span.num", null, pct(know().get(s.id).score))))), trainButton(`Тренувати ${weak.length > 6 ? `всі ${weak.length}` : "ці пісні"}`, () => play({ mode: "mistakes", list: weak }))) : card("", "Варто повторити", h("p", null, "Слабких пісень зараз немає.")),
+    weak.length ? card("", "Варто повторити", h("ul.lines", null, weak.slice(0, 6).map((s) => songLine(s, h("span.num", null, pct(know().get(s.id).score))))), h("div.both", null, trainButton(`Тренувати ${weak.length > 6 ? `всі ${weak.length}` : "ці"}`, () => play({ mode: "mistakes", list: weak })), listenButton(weak, "Слабкі пісні"))) : card("", "Варто повторити", h("p", null, "Слабких пісень зараз немає.")),
     ...(artists.length ? [card("", "Важкі виконавці", h("ul.bars", null, artists.map(([name, a]) => h("li", null, h("span", null, name), h("span.track", null, h("i", { style: `width:${(a.ok / a.n) * 100}%` })), h("b", null, pct(a.ok / a.n)),
       h("button.ib", { type: "button", "aria-label": `Тренувати ${name}`, onclick: () => play({ mode: "free", list: a.songs, label: name, focus: "mix" }) }, icon("play"))))))] : []),
     card("", "Рекорди", h("dl.facts", null,

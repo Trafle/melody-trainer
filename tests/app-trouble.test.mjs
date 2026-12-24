@@ -1,0 +1,70 @@
+// What can go wrong: dead videos, no YouTube, no internet, no sound without a tap, no song list.
+import { describe } from "node:test";
+import assert from "node:assert/strict";
+import { setup, saved, music, text, answered, file } from "./browser.mjs";
+
+const env = setup(), { it, start } = env;
+const trouble = (p) => p.waitForSelector("#veil.trouble");
+
+describe("trouble", { concurrency: 4 }, () => {
+  it("a removed video gives way to another recording and is remembered", { yt: { dead: file.songs.filter((r) => r.k).map((r) => r.k[0]) } }, async (d) => {
+    const p = await d.open(env.site.url);
+    await p.click("#startBtn");
+    await p.waitForFunction(() => document.querySelector("#veil").classList.contains("trouble") || !document.querySelector("#yesBtn").disabled);
+    const dead = Object.keys(await p.evaluate(() => JSON.parse(localStorage.getItem("gm-dead") || "{}")));
+    assert.ok(dead.length > 0 && dead.every((v) => file.songs.some((r) => r.k?.[0] === v)));
+  });
+
+  it("when nothing plays, it says so instead of skipping songs forever", { yt: { dead: "all" } }, async (d) => {
+    const p = await start(d);
+    await trouble(p);
+    assert.match(await text(p, "#veilText"), /не відтворює/);
+    const n = await p.evaluate(() => window.__yt.log.length);
+    await p.waitForTimeout(500);
+    assert.equal(await p.evaluate(() => window.__yt.log.length), n);
+    assert.equal((await saved(p)).log.length, 0);
+  });
+
+  it("YouTube can't be reached: a message, and one tap to try again", { youtube: false }, async (d) => {
+    const p = await start(d);
+    await trouble(p);
+    assert.match(await text(p, "#veilText"), /YouTube/);
+    d.youtube = true;
+    await p.click("#veilBtn");
+    await music(p);
+  });
+
+  it("the internet goes away and comes back", {}, async (d) => {
+    const p = await start(d);
+    await music(p);
+    await p.waitForFunction(() => window.__yt.players[1]?.state === 2); // one more song is already buffered
+    await p.evaluate(() => { window.__yt.dead = "all"; });
+    await d.ctx.setOffline(true);
+    await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); await music(p); // it still plays
+    await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn");
+    await trouble(p);
+    assert.match(await text(p, "#veilText"), /Немає інтернету/);
+    await p.evaluate(() => { window.__yt.dead = []; });
+    await d.ctx.setOffline(false);
+    await music(p); // no tap needed
+    assert.deepEqual(await p.evaluate(() => localStorage.getItem("gm-dead")), null); // the videos aren't to blame
+  });
+
+  it("the browser wants a tap before it allows sound", { yt: { blocked: true } }, async (d) => {
+    const p = await start(d);
+    await p.waitForSelector("#veil.tap");
+    assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector("#veil")).pointerEvents), "none"); // the tap reaches the player
+    await p.evaluate(() => window.__yt.players.find((x) => x.vid).tap());
+    await music(p);
+    await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); await music(p);
+  });
+
+  it("the song list can't be loaded", {}, async (d) => {
+    await d.ctx.route("**/songs.min.json", (r) => r.abort());
+    const p = await d.open(env.site.url);
+    assert.match(await text(p, "#poolInfo"), /не завантажився/i);
+    await d.ctx.unroute("**/songs.min.json");
+    await p.click("#startBtn");
+    await p.waitForFunction(() => /\d+ пісень/.test(document.querySelector("#poolInfo").textContent));
+  });
+});

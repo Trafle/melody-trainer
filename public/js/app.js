@@ -1,5 +1,5 @@
 // Start-up, navigation, the home screen and settings.
-import { totals, streak, readiness, decadeLabel, seconds, plural, DAY } from "./core.js";
+import { totals, daily, streak, readiness, decadeLabel, seconds, plural } from "./core.js";
 import { data, set, onChange, absorb, parseCopy, resetStats, keepStorage } from "./store.js";
 import { songs, loadSongs, selection, decades, know, whyHidden } from "./pool.js";
 import { $, $$, h, icon, initDialogs, open, anyOpen, ask, toast } from "./ui.js";
@@ -14,12 +14,12 @@ const CAPS = [3, 5, 10, 15, -1];
 for (const [k, v] of Object.entries(DEFAULTS)) data.settings[k] ??= v;
 if (!CAPS.includes(data.settings.cap)) data.settings.cap = -1; // "Повне" from the first version
 
-const setup = $("#setup"), wide = matchMedia("(min-width: 900px)");
+const setup = $("#setup"), wide = matchMedia("(min-width: 900px) and (min-height: 501px)"), roomy = matchMedia("(min-width: 600px) and (min-height: 900px)");
 let summary = null, loaded = false;
 
 // ---------- navigation ----------
 const SCREENS = { home: { paint: paintHome }, play: {}, summary: { paint: paintSummary }, songs: { paint: list.paint }, stats: { paint: stats.paint } };
-let screen = "", scrollAt = {};
+let screen = "", scrollAt = {}, origin = "home"; // origin: where the current game was started from
 const go = (name) => { const hash = name === "home" ? "#/" : "#/" + name; if (location.hash === hash || (name === "home" && !location.hash)) route(); else location.hash = hash; };
 
 function route() {
@@ -44,6 +44,7 @@ function startGame(options) {
   if (!loaded) return;
   if (!play.start(options)) return toast(options?.mode === "mistakes" || (!options?.mode && data.settings.mode === "mistakes") ? "Помилок немає. Обери інший режим" : "Немає пісень для такого вибору");
   keepStorage();
+  if (screen !== "play") origin = screen;
   go("play");
 }
 
@@ -80,14 +81,15 @@ function paintHome() {
   $("#ring").classList.toggle("done", t.n >= goal);
   $("#todayTitle").textContent = !log.length ? "Перша гра" : t.n >= goal ? "Мету виконано!" : t.n ? `Ще ${goal - t.n} до мети` : "Сьогодні ще не грали";
   $("#todaySub").replaceChildren(!log.length ? "Назви пісню за приспівом без слів" : days > 1 ? h("span.flame", null, icon("flame"), `${days} ${plural(days, "день", "дні", "днів")} поспіль`) : `Мета на день: ${goal}`);
+  paintWeek(goal);
   if (!loaded) return;
   const k = know(), pool = selection(), now = Date.now();
   const weak = pool.filter((x) => k.get(x.id)?.weak).length, due = pool.filter((x) => k.get(x.id)?.due <= now).length, fresh = pool.length - pool.filter((x) => k.has(x.id)).length;
   $("#readyN").textContent = Math.round(readiness(songs.filter((x) => !whyHidden(x)), k) * 100) + " %";
-  $("#subFree").textContent = !log.length ? "Слухай і називай" : due ? `${due} на повторення` : `${fresh} нових`;
-  $("#subMistakes").textContent = weak ? `${weak} ${plural(weak, "пісня", "пісні", "пісень")}` : "Поки немає";
+  $("#subFree").replaceChildren(...(log.length ? [h("span.long", null, "Слухай і називай · "), due ? `${due} на повторення` : `${fresh} нових`] : ["Слухай і називай"]));
+  $("#subMistakes").replaceChildren(...(weak ? [`${weak} ${plural(weak, "пісня", "пісні", "пісень")}`, h("span.long", null, ", які не вгадуєш")] : ["Поки немає"]));
   const best = stats.bestSprint();
-  $("#subSprint").textContent = best ? `Рекорд: ${best}` : "60 секунд музики";
+  $("#subSprint").replaceChildren(h("span.long", null, best ? "Скільки вгадаєш за 60 с · " : "Скільки вгадаєш за "), best ? `рекорд ${best}` : "60 с музики");
   const part = { chorus: "приспів", intro: "вступ", middle: "середина", mix: "різні частини" }[s.part], cap = s.cap > 0 ? `${s.cap} с` : "до кінця", focus = { new: "нові", review: "повторення" }[s.focus];
   $("#filterText").textContent = [s.decades.length ? [...s.decades].sort().map(decadeLabel).join(", ") : "Усі роки", part, cap, focus].filter(Boolean).join(" · ");
   const n = s.mode === "mistakes" ? weak : s.focus === "new" ? fresh : s.focus === "review" ? pool.length - fresh : pool.length;
@@ -96,11 +98,16 @@ function paintHome() {
   $("#startBtn").disabled = !n;
   $("#resumeBtn").hidden = !play.active();
   $("#filtersDone").textContent = n ? `Готово · ${n} ${plural(n, "пісня", "пісні", "пісень")}` : "Готово";
-  if (wide.matches) paintSide();
+  if (wide.matches || roomy.matches) paintSide();
 }
-/** Wide screens have room for the week and the songs to repeat right next to the start button. */
+/** The last seven days as a row of circles: how many songs, or a tick when the goal was met. */
+function paintWeek(goal) {
+  const letter = new Intl.DateTimeFormat("uk", { weekday: "short" });
+  $("#week").replaceChildren(...daily(data.log, 7).map((d) => h("span" + (d.n >= goal ? ".full" : d.n ? ".some" : ""), null, h("small", null, letter.format(d.day)), h("i", null, d.n >= goal ? icon("check") : d.n || ""))));
+}
+/** Big screens have room for the week and the songs to repeat right next to the start button. */
 function paintSide() {
-  const weak = stats.weakest().slice(0, 5);
+  const weak = stats.weakest().slice(0, wide.matches ? 5 : 4);
   $("#homeSide").replaceChildren(
     h("section.card", null, h("h2", null, "Останні 14 днів"), stats.activity(14)),
     ...(weak.length ? [h("section.card", null, h("h2", null, "Варто повторити"), h("ul.lines", null, weak.map((s) => stats.songLine(s, h("span.num", null, Math.round(know().get(s.id).score * 100) + " %")))))]
@@ -120,10 +127,10 @@ function paintSummary() {
   const once = [...new Map(summary.done.map((x) => [x.song.id, x])).values()], bad = once.filter((x) => !x.ok), good = once.filter((x) => x.ok);
   $("#sumBody").replaceChildren(
     ...(r.up ? [h("p.note", null, `${r.up} ${plural(r.up, "пісню ти тепер знаєш", "пісні ти тепер знаєш", "пісень ти тепер знаєш")} краще, ніж до гри.`)] : []),
-    ...(bad.length ? [h("section", null, h("h2", null, "Повторити"), lines(bad))] : []),
+    ...(bad.length ? [h("section", null, h("header.line", null, h("h2", null, "Повторити"), stats.listenButton(missed, "Помилки")), lines(bad))] : []),
     ...(good.length ? [h("section", null, h("h2", null, "Вгадав"), lines(good))] : []));
   $("#drillBtn").hidden = !missed.length;
-  $("#drillBtn").textContent = `Повторити помилки: ${missed.length}`;
+  $("#drillBtn").replaceChildren(icon("loop"), h("span", null, `Помилки: ${missed.length}`));
   $("#drillBtn").onclick = () => startGame({ mode: "free", list: missed, label: "Повторення", focus: "mix" });
   $("#againBtn").onclick = () => startGame(summary.again);
   $("#sumTitle").focus({ preventScroll: true });
@@ -189,11 +196,18 @@ initDialogs();
 initSettings();
 list.init(startGame);
 stats.init(startGame, go);
-play.init({ onLeave: (where, game) => { if (game) summary = game; if (screen === "play") { history.replaceState(null, "", "#/" + (where === "home" ? "" : where)); route(); } }, onSong: list.showSong });
+/** A game is over: its summary, or, when nothing was answered, the screen it was started from. */
+function leaveGame(game) {
+  if (game) summary = game;
+  if (screen !== "play") return;
+  history.replaceState(null, "", "#/" + (game ? "summary" : origin === "home" ? "" : origin));
+  route();
+}
+play.init({ onLeave: leaveGame, onSong: list.showSong });
 setup.onsubmit = (e) => { e.preventDefault(); startGame(); };
 document.addEventListener("change", (e) => { if (e.target.form === setup) { readForm(); fillForm(); if (screen === "home") paintHome(); } });
 $("#resumeBtn").onclick = () => go("play");
-wide.addEventListener("change", placeFilters);
+for (const m of [wide, roomy]) m.addEventListener("change", placeFilters);
 window.addEventListener("hashchange", route);
 document.addEventListener("visibilitychange", () => {
   if (screen === "play") { if (document.hidden) play.away(); else play.back(); }

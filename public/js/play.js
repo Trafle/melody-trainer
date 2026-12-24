@@ -8,6 +8,7 @@ import { $, $$, h, icon, setIcon, toast, open, close, anyOpen, buzz, setCover, w
 const SPRINT_MS = 60000;                 // counts music only: loading and answers don't eat into it
 const STAY = { ok: 4000, miss: 8000 };   // how long the answer stays before the next song; longer after a miss, to learn it
 const STAY_QUIZ = { ok: 2200, miss: 6000 }, STAY_SPRINT = { ok: 1200, miss: 1500 };
+const LISTEN_MS = 20000;                 // how much of each song plays when a list is just listened to
 const MAX_FAILS = 4;                     // so many songs in a row that don't play mean the problem isn't the songs
 
 let S = null; // the current game
@@ -18,7 +19,7 @@ for (const id of ["tally", "streak", "clock", "veil", "veilText", "veilBtn", "sp
 const P = new Player(["yt0", "yt1"], {
   change: paintPause,
   started: onStarted,
-  finished: () => { if (S?.item.phase === "guess") veil("still", "Хто це?"); },
+  finished: () => { if (S?.item.phase === "guess") veil("still", "Хто це?"); else if (S?.mode === "listen") advance(); },
   failed: onFailed,
   spoiled: onSpoiled,
   blocked: () => veil("tap", "Торкнись тут, щоб увімкнути звук"),
@@ -30,7 +31,7 @@ export const warmUp = () => P.init().catch(() => {}); // a failure is shown when
 export const setVolume = (v) => { P.setVolume(v); };
 
 // ---------- start and finish ----------
-/** Starts a game. list: songs to choose from (default: the filters), mode "listen" plays them in order with answers shown. */
+/** Starts a game. list: songs to choose from (default: the filters). Mode "listen" plays the originals in order with the answers shown. */
 export function start({ mode = data.settings.mode, list = selection(), label = "", focus = data.settings.focus } = {}) {
   if (mode === "mistakes") { const k = know(); list = list.filter((s) => k.get(s.id)?.weak); focus = "mix"; }
   if (!list.length) return false;
@@ -46,21 +47,24 @@ export function start({ mode = data.settings.mode, list = selection(), label = "
 }
 
 export function finish() {
-  if (!S) return leave("home");
+  if (!S) return leave();
   const game = S;
   stopTimers();
   P.stop();
   stayAwake(false);
   S = null;
-  if (game.done.length) leave("summary", game); else leave("home");
+  leave(game.done.length ? game : null);
 }
+
+/** What to play of a song: listening is for learning it, so there the original comes first. */
+const clipOf = (song) => (S.mode === "listen" && originalClip(song)) || clipFor(song);
 
 /** The next song to play, or null when the selection is used up. */
 function draw() {
   for (;;) {
     const pick = S.mode === "listen" ? (S.list[S.at] && { song: S.list[S.at++] }) : S.picker.next();
     if (!pick) return null;
-    const clip = clipFor(pick.song);
+    const clip = clipOf(pick.song);
     if (clip) return { ...pick, clip, phase: "guess", ms: 0, replays: 0 };
   }
 }
@@ -98,7 +102,7 @@ export function retry() {
 function onStarted() {
   if (!S) return P.stop();
   S.fails = 0;
-  if (S.item.phase === "answer") P.release();
+  if (S.item.phase === "answer") { P.release(); if (S.mode === "listen" && !S.held) hold(false); }
   else {
     ui.yesBtn.disabled = false;
     if (anyOpen()) { P.pause(); S.paused = S.item; } else { veil("on", partName()); loop(); }
@@ -115,20 +119,20 @@ function prepare(tries = 5) {
   if (S.next) P.prime(S.next.clip);
 }
 function onSpoiled(clip, gone) {
-  if (gone) markDead(clip.vid);
+  if (gone && navigator.onLine !== false) markDead(clip.vid);
   if (!S?.next || S.next.clip !== clip) return;
-  const other = gone && clipFor(S.next.song);
+  const other = gone && clipOf(S.next.song);
   if (other) S.next.clip = other; else S.next = null;
   prepare(3);
 }
 function onFailed(clip, gone) {
   if (!S) return;
+  if (navigator.onLine === false) return trouble(); // not the video's fault
   if (gone) markDead(clip.vid);
   const { item } = S;
-  if (clip.kind === "original") { toast("Оригінал зараз недоступний"); ui.otherBtn.disabled = true; return; }
-  if (navigator.onLine === false) return trouble();
+  if (clip !== item.clip) { toast(clip.kind === "original" ? "Оригінал зараз недоступний" : "Цей запис зараз недоступний"); ui.otherBtn.disabled = true; return; } // it was only an extra
   if (!gone && !item.retried) { item.retried = true; return play(clip); }
-  const other = gone && clipFor(item.song);
+  const other = gone && clipOf(item.song);
   if (other) { item.clip = other; return play(other); }
   if (++S.fails >= MAX_FAILS) return trouble("YouTube зараз не відтворює відео");
   if (item.phase === "guess" || S.mode === "listen") advance();
@@ -175,7 +179,7 @@ function flipThis() {
 }
 function flipLast() {
   const item = S.item.phase === "answer" ? S.item : S.done[S.done.length - 1];
-  if (S.mode === "listen" || !item) return;
+  if (S.mode === "listen" || S.mode === "quiz" || !item) return; // in the quiz there is nothing to argue about
   if (item === S.item) return flipThis();
   flip(item);
   paintLast();
@@ -216,7 +220,8 @@ function hold(on, ms) {
   if (!S || S.item.phase !== "answer") return;
   S.held = on;
   const own = S.mode === "sprint" ? STAY_SPRINT : S.mode === "quiz" ? STAY_QUIZ : STAY;
-  if (on || S.mode === "listen" || (S.mode !== "sprint" && data.settings.auto === false) || anyOpen() || document.hidden) return;
+  if (on || (S.mode !== "sprint" && data.settings.auto === false) || anyOpen() || document.hidden) return;
+  if (S.mode === "listen") { if (S.list.length < 2 || !P.started) return; ms = LISTEN_MS; }
   ms ||= S.item.ok ? own.ok : own.miss;
   void ui.fill.offsetWidth; // restarts the animation
   ui.fill.style.animation = `fill ${ms}ms linear forwards`;
@@ -278,8 +283,8 @@ function paintOptions() {
 /** The previous answer stays at hand, so a slip is fixed with one tap. */
 function paintLast() {
   const item = S.done[S.done.length - 1];
-  ui.last.hidden = !item;
-  if (!item) return;
+  ui.last.hidden = !item || S.mode === "quiz";
+  if (ui.last.hidden) return;
   ui.last.className = "last " + (item.ok ? "ok" : "miss");
   ui.last.replaceChildren(icon(item.ok ? "check" : "x"), h("span", null, `${item.song.artist} — ${item.song.title}`), h("small", null, "виправити"));
 }
@@ -310,8 +315,13 @@ function paintAnswer() {
   if (listen) { button(ui.noBtn, "Попередня", ""); ui.noBtn.disabled = S.at < 2 + (S.next ? 1 : 0); }
   else { button(ui.noBtn, item.ok ? "Не вгадав" : "Таки вгадав", item.ok ? "bad" : "good"); ui.noBtn.disabled = false; }
   button(ui.yesBtn, "Далі", "yes"); ui.yesBtn.disabled = false;
-  $("span", ui.otherBtn).textContent = "Оригінал"; setIcon(ui.otherBtn, "mic");
-  ui.otherBtn.disabled = !originalClip(song);
+  paintOther(item.clip);
+}
+/** After the answer this button switches between the backing track and the original with the singer. */
+function paintOther(now) {
+  const { song } = S.item, sung = now.kind === "original";
+  $("span", ui.otherBtn).textContent = sung ? "Без слів" : "Оригінал"; setIcon(ui.otherBtn, sung ? "swap" : "mic");
+  ui.otherBtn.disabled = !(sung ? clipFor(song) : originalClip(song));
 }
 function paintTally() {
   const n = S.done.length, ok = S.done.filter((x) => x.ok).length;
@@ -353,8 +363,8 @@ function replay() {
 function other() {
   const { item } = S;
   if (item.phase === "answer") {
-    const o = originalClip(item.song);
-    if (o) { hold(true); play(o); }
+    const o = P.clip?.kind === "original" ? clipFor(item.song) : originalClip(item.song);
+    if (o) { hold(true); play(o); paintOther(o); }
     return;
   }
   const all = clipsFor(item.song), i = all.findIndex((c) => c.key === item.clip.key);
@@ -371,14 +381,14 @@ function switchTo(clip) {
 function nudge(sec) {
   const { item } = S, { key } = item.clip, off = marks(item.song.id).off || {};
   mark(item.song.id, { off: { ...off, [key]: Math.max(-60, Math.min(60, (off[key] || 0) + sec)) } });
-  const clip = clipsFor(item.song).find((c) => c.key === key);
+  const clip = [...clipsFor(item.song), originalClip(item.song)].find((c) => c?.key === key);
   if (item.phase === "answer") hold(true);
   if (clip) switchTo(clip);
   toast(`Тепер ця пісня починається на ${Math.abs(sec)} с ${sec < 0 ? "раніше" : "пізніше"}`);
 }
 /** The recording is unusable (words can be heard, or it's another song): never play it again for this song. */
 function report(kind) {
-  const { item } = S, { song } = item, { vid } = item.clip;
+  const { item } = S, { song } = item, { vid } = P.clip || item.clip; // the one that sounds now
   mark(song.id, { rep: { ...marks(song.id).rep, [vid]: kind } });
   toast("Дякую! Цей запис більше не гратиме", { label: "Повернути", run: () => mark(song.id, { rep: { ...marks(song.id).rep, [vid]: false } }) });
   const next = item.phase === "guess" && clipFor(song);
@@ -403,7 +413,7 @@ function openMenu() {
     ...(guess ? [row("skip", "Пропустити", "Без оцінки", skip)] : [row("list", "Картка пісні", "Історія відповідей", () => showSong(S.item.song))]),
     row("back5", "Почати на 5 с раніше", "Запам’ятається для цієї пісні", () => nudge(-5)),
     row("fwd5", "Почати на 5 с пізніше", "", () => nudge(5)),
-    row("mic", "Чути слова", "Більше не грати цей запис", () => report("words")),
+    ...(P.clip?.kind === "original" ? [] : [row("mic", "Чути слова", "Більше не грати цей запис", () => report("words"))]),
     ...(guess ? [] : [row("flag", "Це не та пісня", "Більше не грати цей запис", () => report("wrong"))]),
     row("hide", "Не грати цю пісню", "Повернути можна у «Піснях»", hide));
   open("menu");
@@ -429,7 +439,7 @@ export function back() {
 const KEYS = {
   ArrowRight: right, Enter: right, ArrowLeft: left, Space: replay, KeyJ: right, KeyF: left,
   KeyP: togglePause, KeyM: togglePause, KeyO: () => { if (S.item.phase === "guess") other(); }, KeyV: () => { if (S.item.phase === "answer") other(); },
-  KeyS: () => { if (S.item.phase === "guess") skip(); else advance(); }, KeyZ: flipLast, KeyX: () => report("words"), KeyL: () => { if (S.item.phase === "answer") favourite(); },
+  KeyS: () => { if (S.item.phase === "guess") skip(); else advance(); }, KeyZ: flipLast, KeyX: () => { if (P.clip?.kind !== "original") report("words"); }, KeyL: () => { if (S.item.phase === "answer") favourite(); },
   ArrowUp: () => volume(5), ArrowDown: () => volume(-5), Escape: finish,
 };
 function volume(step) {
