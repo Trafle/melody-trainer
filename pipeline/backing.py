@@ -167,8 +167,7 @@ def main():
     global _titles
     offline = "--offline" in sys.argv
     songs = sorted(pool(), key=lambda x: (x.get("region") == "world", -(x.get("rank") or 0)))
-    over = c.load("overrides.json")
-    reject = {k: set(v.get("reject", [])) for k, v in over.items()}
+    reject = {k: set(v.get("reject", [])) for k, v in c.load("overrides.json")["songs"].items()}
     out, day, searched = c.load(OUT), videos.today(), 0
     _load()
     try:
