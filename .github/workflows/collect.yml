@@ -21,7 +21,7 @@ jobs:
         run: python -u pipeline/videos.py
       - name: Commit
         if: always()
-        run: sh pipeline/commit.sh "Song data: which videos can be played" data/videos.json
+        run: sh pipeline/commit.sh "Update playable videos" data/videos.json
   lyrics:
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -34,4 +34,4 @@ jobs:
         run: python -u pipeline/lyrics.py
       - name: Commit
         if: always()
-        run: sh pipeline/commit.sh "Song data: line timings" data/lines.json
+        run: sh pipeline/commit.sh "Update line timings" data/lines.json
