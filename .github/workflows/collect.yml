@@ -1,0 +1,37 @@
+name: Collect song data
+on:
+  push:
+    branches: [claude/project-thread-cg2h9a]
+    paths: [".github/workflows/collect.yml"]
+permissions:
+  contents: write
+concurrency: collect
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Which videos can be played
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: python -u pipeline/videos.py
+      - name: Commit
+        if: always()
+        run: sh pipeline/commit.sh "Song data: which videos can be played" data/videos.json
+  lyrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Line timings from LRCLIB
+        run: python -u pipeline/lyrics.py
+      - name: Commit
+        if: always()
+        run: sh pipeline/commit.sh "Song data: line timings" data/lines.json
