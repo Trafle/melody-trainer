@@ -93,11 +93,18 @@ export const parseCopy = (text) => { try { return normalize(JSON.parse(text)); }
 const stash = (owner) => KEY + "@" + owner;
 export function useAccount(owner) {
   if (data.owner === owner) return;
-  if (data.owner) {
-    write(stash(data.owner), JSON.stringify(data));
-    data = read(stash(owner)) || emptyData();
-  }
+  const kept = read(stash(owner));
+  if (data.owner) { write(stash(data.owner), JSON.stringify(data)); data = kept || emptyData(); } // someone else's progress was here
+  else if (kept) data = merge(data, kept); // played signed out for a while: both parts are theirs
   data.owner = owner;
+  save("remote");
+  if (!saveFailed) try { localStorage.removeItem(stash(owner)); } catch { /* stays as a spare copy */ }
+}
+/** Signing out: the account's progress is put aside on this device, the settings stay. */
+export function leaveAccount() {
+  if (!data.owner) return;
+  write(stash(data.owner), JSON.stringify(data));
+  data = { ...emptyData(), settings: data.settings };
   save("remote");
 }
 

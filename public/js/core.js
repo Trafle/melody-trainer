@@ -72,6 +72,20 @@ export function same(a, b) {
     && ids.length === Object.keys(b.songs).length && ids.every((id) => b.songs[id] && (a.songs[id].ft || 0) === (b.songs[id].ft || 0));
 }
 
+/** What the server is known to have; `news` finds everything it hasn't seen yet. */
+export const snapshot = (d) => ({
+  log: new Set(d.log.map(answerKey)), del: new Set(Object.keys(d.del || {})), resetAt: d.resetAt || 0, settingsAt: d.settings.at || 0,
+  songs: Object.fromEntries(Object.entries(d.songs).map(([id, r]) => [id, r.ft || 0])),
+});
+/** The part of `d` missing in the snapshot, in the same shape as the data itself, or null when there is nothing to send. */
+export function news(d, had) {
+  const out = { songs: {}, log: d.log.filter((l) => !had.log.has(answerKey(l))), settings: (d.settings.at || 0) > had.settingsAt ? d.settings : {}, del: {}, resetAt: d.resetAt || 0 };
+  for (const [id, r] of Object.entries(d.songs)) if (!(id in had.songs) || (r.ft || 0) > had.songs[id]) out.songs[id] = r;
+  for (const k of Object.keys(d.del || {})) if (!had.del.has(k)) out.del[k] = 1;
+  const any = out.log.length || Object.keys(out.songs).length || Object.keys(out.del).length || out.settings.at || out.resetAt > had.resetAt;
+  return any ? out : null;
+}
+
 /** Keeps the newest answers, but never forgets a song: its last few answers stay whatever their age. */
 export function trimLog(log, limit = LOG_LIMIT) {
   if (log.length <= limit) return log;

@@ -53,6 +53,19 @@ test("a restored song stays restored although the other device still has it hidd
   assert.equal(c.merge(restored, hidden, NOW).songs[1].unknown, false);
 });
 
+test("only what the server lacks is sent, and it is enough for the server to catch up", () => {
+  const server = { ...c.emptyData(), log: [ans(1, true, 900, 3), ans(2, true, 900, 2)], songs: { 1: { fav: true, ft: 5 } }, settings: { goal: 30, at: 1 } };
+  assert.equal(c.news(server, c.snapshot(server)), null);
+  const gone = server.log[1];
+  const mine = { ...server, log: [server.log[0], ans(3, false, 0, 1)], del: { [c.answerKey(gone)]: 1 }, songs: { 1: { fav: true, ft: 5 }, 2: { unknown: true, ft: 7 } } };
+  const part = c.news(mine, c.snapshot(server));
+  assert.deepEqual(part.log.map((l) => l.id), [3]);
+  assert.deepEqual(Object.keys(part.songs), ["2"]);
+  assert.deepEqual(part.settings, {});
+  assert.ok(c.same(c.merge(server, part, NOW), c.merge(server, mine, NOW)));
+  assert.equal(c.merge(server, part, NOW).settings.goal, 30);
+});
+
 test("trimming the log keeps the last answers of every song", () => {
   const log = [];
   for (let i = 0; i < 8; i++) log.push(ans(1, true, 900, 1000 - i));
