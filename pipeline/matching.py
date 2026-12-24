@@ -75,6 +75,11 @@ BAD_WORDS = re.compile(
 RUSSIAN_VERSION = re.compile(r"(#|\b)(рус|русск\w*|russian|rus)\b|по-русски|на русском|neverlove", re.I)
 RU_LETTERS = re.compile(r"[ыэъё]", re.I)
 RU_WORDS = re.compile(r"\b(подпишись|подписывайтесь|тренды|минусовк\w*|минус|песн\w*|слова|текст песни|и)\b", re.I)
+# Whole channels that never give a clean backing track of the record: piano and guitar covers, a person
+# singing over karaoke, and channels that present themselves as Russian (RULE #1).
+BAD_CHANNELS = re.compile(r"piano|guitar|гітар|гитар|covers?\b|кавер|hotmelody|vovaart|us nomads|moscow|москв|russia|росси|щас спою|sputnik", re.I)
+BACKING_VOCALS = re.compile(r"\bбек\b|бек-?вокал|бэк-?вокал|with back(ing|ground)? vocals?|\(back(ing)? vocals?\)", re.I)
+
 KEY_CHANGE = re.compile(r"\b(lower|higher|low|high|female|male|original) key\b|\bkey of\b|[-+]\d ?(semi|key|st)|тональн\w*|\b(male|female) version\b", re.I)
 
 # Words that karaoke uploads add to a title; whatever is left after removing them, the song title and the
@@ -240,11 +245,13 @@ def leftover(vtitle, channel, song):
 
 
 def judge(vtitle, channel, song, need_inst=True):
-    """(ok, reason). Reasons: title, not-instrumental, russian, version:<word>, other-artist:<words>."""
+    """(ok, reason). Reasons: title, not-instrumental, russian, channel, version:<word>, other-artist:<words>."""
     if not has_title(vtitle, song["title"]):
         return False, "title"
     if RUSSIAN_VERSION.search(vtitle) and not RUSSIAN_VERSION.search(song["title"]):
         return False, "russian"
+    if BAD_CHANNELS.search(channel or "") and not has_artist(channel, song["artist"]):
+        return False, "channel"
     if need_inst and not (INST_WORDS.search(vtitle) or INST_WORDS.search(channel or "")):
         return False, "not-instrumental"
     bad = bad_words(vtitle, song["title"], song["artist"])
@@ -266,4 +273,6 @@ def penalty(vtitle, channel):
         p += 2.0
     if RU_LETTERS.search(vtitle) or RU_WORDS.search(vtitle):
         p += 0.8
+    if BACKING_VOCALS.search(vtitle):
+        p += 1.5  # the backing singers often sing the title in the chorus
     return p

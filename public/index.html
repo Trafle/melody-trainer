@@ -2,192 +2,252 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111318">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>ВММ — Вгадай мелодію Марічка</title>
+<meta name="description" content="Тренажер для шоу «Вгадай мелодію»: слухай приспів без слів і називай пісню.">
+<meta name="theme-color" content="#111318">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.dzcdn.net https://*.googleusercontent.com https://i.ytimg.com; frame-src https://www.youtube.com https://accounts.google.com/gsi/; connect-src 'self' https://y5rn3ta4itlykb6kbfygyehrcq0xluhk.lambda-url.eu-central-1.on.aws https://accounts.google.com/gsi/; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="preload" href="songs.min.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="js/app.js">
+<link rel="modulepreload" href="js/core.js">
+<link rel="modulepreload" href="js/store.js">
+<link rel="modulepreload" href="js/pool.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/play.js">
+<link rel="modulepreload" href="js/player.js">
+<link rel="modulepreload" href="js/songs.js">
+<link rel="modulepreload" href="js/stats.js">
+<link rel="modulepreload" href="js/sync.js">
+<link rel="modulepreload" href="js/config.js">
 </head>
 <body>
-<div id="app">
-  <!-- Home -->
-  <section id="home" class="screen active">
-    <div class="home-top">
-      <div class="brand">
-        <div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></div>
-        <div><h1>ВММ</h1><p class="sub">Вгадай мелодію Марічка</p></div>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h6M19 5v11"/><circle cx="16.8" cy="16.8" r="2.4" fill="currentColor"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 5v5h5"/><path d="M5 10a8 8 0 1 1-1 4"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.9l6-.9z"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 24 24"><path d="M4 4l16 16M9.5 5.3A9.6 9.6 0 0 1 12 5c5 0 8.5 4 9.5 7-.4 1.2-1.2 2.5-2.3 3.7M6.3 7.3C4.3 8.7 3 10.6 2.5 12c1 3 4.5 7 9.5 7 1.5 0 2.9-.4 4.1-1"/></symbol>
+  <symbol id="i-head" viewBox="0 0 24 24"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="6.5" rx="2" fill="currentColor"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="currentColor"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 3l3.5 3.5L17 10M20 6.5H8a4.5 4.5 0 0 0-4.5 4.5M7 21l-3.5-3.5L7 14M4 17.5h12a4.5 4.5 0 0 0 4.5-4.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10.5 21 19 10.5h-6z"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.5 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2 .9-3.3 2-4.5.4 1.3 1 2 2 2.5C10.3 9 10.5 6 12 3z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-back5" viewBox="0 0 24 24"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></symbol>
+  <symbol id="i-fwd5" viewBox="0 0 24 24"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path d="M6 5v14l10-7z"/><path d="M19 5v14"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9M5 20h14"/></symbol>
+  <symbol id="i-bin" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2 3.5 2 3.5H6"/></symbol>
+</svg>
+
+<nav id="nav" aria-label="Розділи">
+  <a class="brand" href="#/" tabindex="-1"><span class="logo"><svg class="i"><use href="#i-logo"/></svg></span><span><b>ВММ</b><small>Вгадай мелодію Марічка</small></span></a>
+  <a class="tab" href="#/" data-nav="home"><svg class="i"><use href="#i-play"/></svg><span>Грати</span></a>
+  <a class="tab" href="#/songs" data-nav="songs"><svg class="i"><use href="#i-list"/></svg><span>Пісні</span></a>
+  <a class="tab" href="#/stats" data-nav="stats"><svg class="i"><use href="#i-chart"/></svg><span>Статистика</span></a>
+  <button class="tab wide" type="button" data-open="keys"><svg class="i"><use href="#i-key"/></svg><span>Клавіші</span><kbd>?</kbd></button>
+  <button class="tab wide" type="button" data-open="settings"><span class="face-pic"></span><span class="who">Налаштування</span></button>
+</nav>
+
+<main>
+  <!-- Home: choose what to play -->
+  <section id="home">
+    <header class="head">
+      <span class="logo"><svg class="i"><use href="#i-logo"/></svg></span>
+      <h1>ВММ <small>Вгадай мелодію Марічка</small></h1>
+      <button class="ib" type="button" data-open="settings" aria-label="Акаунт і налаштування"><span class="face-pic"></span></button>
+    </header>
+    <a class="today" href="#/stats" id="today">
+      <span class="ring" id="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="20" id="ringBar" pathLength="100"/></svg><b id="todayN">0</b></span>
+      <span class="today-text"><b id="todayTitle">Почнімо?</b><small id="todaySub">Мета на день: 30 пісень</small></span>
+      <span class="ready"><b id="readyN">0 %</b><small>готовність</small></span>
+    </a>
+    <form id="setup" class="setup" action="#">
+      <fieldset class="modes"><legend class="sr">Режим</legend>
+        <label><input type="radio" name="mode" value="free"><span class="mode"><svg class="i"><use href="#i-head"/></svg><b>Тренування</b><small id="subFree">Слухай і називай</small></span></label>
+        <label><input type="radio" name="mode" value="quiz"><span class="mode"><svg class="i"><use href="#i-grid"/></svg><b>4 варіанти</b><small>Обери правильну</small></span></label>
+        <label><input type="radio" name="mode" value="mistakes"><span class="mode"><svg class="i"><use href="#i-loop"/></svg><b>Помилки</b><small id="subMistakes">Те, що не вгадав</small></span></label>
+        <label><input type="radio" name="mode" value="sprint"><span class="mode"><svg class="i"><use href="#i-bolt"/></svg><b>Спринт</b><small id="subSprint">60 секунд музики</small></span></label>
+      </fieldset>
+      <fieldset class="seg"><legend class="sr">Музика</legend>
+        <label><input type="radio" name="region" value="all"><span>Усі</span></label>
+        <label><input type="radio" name="region" value="ua"><span>Українські</span></label>
+        <label><input type="radio" name="region" value="world"><span>Світові</span></label>
+      </fieldset>
+      <button class="more-filters" type="button" data-open="filters"><svg class="i"><use href="#i-sliders"/></svg><span id="filterText">Усі роки · приспів · до кінця</span><svg class="i"><use href="#i-next"/></svg></button>
+      <div class="panel" id="filtersInline"></div>
+      <div class="dock">
+        <button class="cta" id="startBtn" type="submit" disabled><svg class="i"><use href="#i-play"/></svg><span id="startText">Почати</span><small id="poolInfo">завантажую пісні…</small></button>
       </div>
-      <div class="top-actions"><div id="account"></div>
-      <button class="icon-btn" id="songsBtn" aria-label="Мої пісні"><svg viewBox="0 0 24 24"><path d="M4 6h11M4 12h11M4 18h7M19 4v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="16.5" r="2.5" fill="currentColor"/></svg></button>
-      <button class="icon-btn" id="statsBtn" aria-label="Статистика"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-    </div>
-
-    <div class="summary-strip" id="summaryStrip">
-      <div><b id="sumAcc">—</b><span>точність</span></div>
-      <div><b id="sumHeard">0</b><span>почуто</span></div>
-      <div><b id="sumToday">0</b><span>сьогодні</span></div>
-    </div>
-
-    <div class="section">
-      <div class="label">Режим</div>
-      <div class="modes" id="modes">
-        <button class="chip mode" data-mode="free"><span class="m-ico">🎧</span><span class="m-title">Тренування</span><span class="m-sub">Сам оцінюєш, без ліміту</span></button>
-        <button class="chip mode" data-mode="quiz"><span class="m-ico">🎯</span><span class="m-title">4 варіанти</span><span class="m-sub">Обери правильну</span></button>
-        <button class="chip mode" data-mode="mistakes"><span class="m-ico">🔁</span><span class="m-title">Помилки</span><span class="m-sub">Те, що не вгадав</span></button>
-        <button class="chip mode" data-mode="sprint"><span class="m-ico">⚡</span><span class="m-title">Спринт</span><span class="m-sub">60 секунд на швидкість</span></button>
-      </div>
-    </div>
-
-    <div class="section" id="regionSection">
-      <div class="label">Музика</div>
-      <div class="segmented" id="regions">
-        <button class="chip" data-region="all">Усі</button>
-        <button class="chip" data-region="ua">Українські</button>
-        <button class="chip" data-region="world">Світові</button>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="label">Десятиліття</div>
-      <div class="segmented" id="decades"></div>
-    </div>
-
-    <div class="section" id="partsSection">
-      <div class="label">Що грати</div>
-      <div class="segmented" id="parts">
-        <button class="chip" data-part="chorus">Приспів (мінус)</button>
-        <button class="chip" data-part="intro">Інтро</button>
-        <button class="chip" data-part="middle">Середина</button>
-        <button class="chip" data-part="mix">Мікс</button>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="label">Довжина фрагмента</div>
-      <div class="segmented" id="caps">
-        <button class="chip" data-cap="10">10 с</button>
-        <button class="chip" data-cap="15">15 с</button>
-        <button class="chip" data-cap="0">Повне</button>
-        <button class="chip" data-cap="-1">До кінця</button>
-      </div>
-    </div>
-
-    <div class="bottom">
-      <button class="cta" id="startBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span>Почати</span></button>
-      <p class="pool-info" id="poolInfo"></p>
-    </div>
+    </form>
+    <aside class="home-side" id="homeSide"></aside>
   </section>
 
   <!-- Play -->
-  <section id="play" class="screen">
-    <div class="topbar">
-      <button class="icon" id="backBtn" aria-label="Назад">←</button>
-      <div class="score"><span id="scoreText">0 / 0</span><span id="streakText"></span></div>
-      <div class="timer" id="sprintTimer"></div>
-    </div>
-    <div class="layout">
-      <div class="stage">
-        <div class="player-wrap"><div id="yt"></div><div class="loading" id="loading">Завантаження…</div><div class="veil" id="veil"><div class="eq"><i></i><i></i><i></i><i></i><i></i></div><div class="veil-text" id="veilText">Слухай…</div></div></div>
-        <div class="progress"><div id="progressBar"></div></div>
-        <div id="answer" class="answer hidden">
-          <img id="cover" alt="">
-          <div><div class="title" id="ansTitle"></div><div class="artist" id="ansArtist"></div><div class="year" id="ansYear"></div><div class="ans-know" id="ansKnow"></div></div>
+  <section id="play" class="away" aria-label="Гра">
+    <header class="bar">
+      <button class="ib" type="button" id="endBtn" aria-label="Завершити"><svg class="i"><use href="#i-x"/></svg></button>
+      <p class="tally"><b id="tally"></b><span id="streak" hidden><svg class="i"><use href="#i-flame"/></svg><span></span></span></p>
+      <output class="clock" id="clock"></output>
+    </header>
+    <div class="deck">
+      <div class="video" id="video">
+        <div id="yt0"></div><div id="yt1"></div>
+        <div class="veil" id="veil"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p id="veilText"></p></div>
+      </div>
+      <div class="speed" aria-hidden="true"><i id="speed"></i></div>
+      <div class="info">
+        <div id="guess">
+          <p class="timer" id="timer" aria-hidden="true">0,0</p>
+          <p class="hint" id="hint" role="status"></p>
+          <button class="last" type="button" id="last" hidden></button>
         </div>
-        <div id="options" class="options hidden"></div>
-        <div class="hint" id="tapHint"></div>
+        <article class="answer" id="answer" hidden aria-live="polite">
+          <img id="cover" alt="" width="250" height="250">
+          <div class="answer-text"><h2 id="ansTitle"></h2><p id="ansArtist"></p><p class="verdict" id="verdict"></p><p class="after" id="after"></p></div>
+          <button class="ib star" type="button" id="favBtn" aria-pressed="false" aria-label="В обране"><svg class="i"><use href="#i-star"/></svg></button>
+        </article>
       </div>
-      <aside class="side">
-        <div class="label">Ця сесія</div>
-        <ol id="history"></ol>
-        <div class="keys">Пробіл — повтор · P — пауза · Enter — відповідь · → вгадав · ← не вгадав · M — пауза після відповіді · Z — скасувати · X — чути слова · O — інший шматок · S — пропустити · ? — довідка</div>
-      </aside>
     </div>
-    <div class="controls" id="controls">
-      <div class="row" id="rowGuess">
-        <button class="big pause" id="pauseBtn" aria-label="Пауза">⏸</button>
-        <button class="big" id="replayBtn">↻ Ще раз</button>
-        <button class="big primary" id="revealBtn">Відповідь</button>
+    <div class="pad">
+      <div class="options" id="options" hidden></div>
+      <div class="duo" id="duo">
+        <button class="btn" type="button" id="noBtn"><span></span><kbd>←</kbd></button>
+        <button class="btn yes" type="button" id="yesBtn"><i class="fill" id="fill"></i><span></span><kbd>→</kbd></button>
       </div>
-      <div class="row hidden" id="rowGrade">
-        <button class="big bad" id="missBtn">✗ Не вгадав</button>
-        <button class="big" id="moreBtn">⏸ Пауза</button>
-        <button class="big good" id="gotBtn">✓ Вгадав</button>
+      <div class="tools">
+        <button type="button" id="pauseBtn"><svg class="i"><use href="#i-pause"/></svg><span>Пауза</span></button>
+        <button type="button" id="replayBtn"><svg class="i"><use href="#i-replay"/></svg><span>Ще раз</span></button>
+        <button type="button" id="otherBtn"><svg class="i"><use href="#i-swap"/></svg><span>Інший шматок</span></button>
+        <button type="button" id="moreBtn"><svg class="i"><use href="#i-dots"/></svg><span>Ще</span></button>
       </div>
-      <div class="row small">
-        <button class="link" id="otherBtn">Інший шматок</button>
-        <button class="link" id="skipBtn">Пропустити</button>
-        <button class="link" id="undoBtn">Скасувати</button>
-        <button class="link" id="flagBtn">Чути слова</button>
-        <button class="link" id="unknownBtn">Не знаю цю пісню</button>
-      </div>
+    </div>
+    <aside class="trail"><h2>Ця сесія</h2><ol class="rows" id="history"></ol></aside>
+  </section>
+
+  <!-- Session summary -->
+  <section id="summary" hidden>
+    <header class="sum-head"><p id="sumTitle" class="hero" tabindex="-1"></p><p id="sumSub"></p></header>
+    <div id="sumBody" class="sum-body"></div>
+    <div class="dock two">
+      <button class="btn" type="button" id="drillBtn"></button>
+      <button class="btn yes" type="button" id="againBtn"><span>Грати далі</span><kbd>Enter</kbd></button>
     </div>
   </section>
 
-  <!-- Summary -->
-  <section id="summary" class="screen">
-    <header><h1 id="sumTitle">Підсумок</h1><p class="sub" id="sumSub"></p></header>
-    <ol id="sumList" class="list"></ol>
-    <div class="bottom">
-      <button class="big primary" id="againBtn">Ще раз</button>
-      <button class="big" id="drillBtn">Тренувати помилки</button>
-      <button class="link" id="homeBtn">На головну</button>
+  <!-- Song list -->
+  <section id="songs" hidden>
+    <div class="songs-head">
+      <header class="head"><h1>Пісні <small id="songsCount"></small></h1>
+        <label class="sort"><span class="sr">Порядок</span><select id="songSort">
+          <option value="slow">Спершу повільні</option><option value="fast">Спершу швидкі</option><option value="due">Час повторити</option>
+          <option value="pop">Найвідоміші</option><option value="artist">Виконавець А–Я</option><option value="year">За роком</option>
+        </select></label></header>
+      <label class="search"><svg class="i"><use href="#i-find"/></svg><span class="sr">Пошук</span><input id="songSearch" type="search" placeholder="Пісня або виконавець" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
+      <form class="chips" id="songFilter" aria-label="Показати"></form>
     </div>
+    <div class="cols" aria-hidden="true"><span></span><span>Пісня</span><span>Рік</span><span>Середній час</span><span>Знання</span><span>Повторити</span></div>
+    <ul id="songList" class="vlist"></ul>
+    <p class="empty" id="songsEmpty" hidden></p>
+    <div class="dock float"><button class="cta small" type="button" id="trainList" hidden></button></div>
   </section>
 
-  <!-- Stats -->
-  <section id="stats" class="screen">
-    <div class="topbar"><button class="icon" id="statsBack" aria-label="Назад">←</button><div class="score">Статистика</div><div></div></div>
-    <div id="statsBody" class="stats-body"></div>
-    <div class="bottom">
-      <button class="link" id="exportBtn">Експорт</button>
-      <label class="link">Імпорт<input type="file" id="importInput" accept="application/json" hidden></label>
-      <button class="link danger" id="resetBtn">Скинути</button>
-    </div>
+  <!-- Statistics -->
+  <section id="stats" hidden>
+    <header class="head"><h1>Статистика</h1></header>
+    <div id="statsBody" class="cards"></div>
   </section>
+</main>
 
-  <section id="songs" class="screen">
-    <div class="topbar"><button class="icon" id="songsBack" aria-label="Назад">←</button><div class="score">Мої пісні</div><div class="sub" id="songsCount"></div></div>
-    <input id="songSearch" class="search" type="search" placeholder="Пошук пісні або виконавця" autocomplete="off">
-    <div class="segmented" id="songSort">
-      <button class="chip on" data-sort="know-asc">Повільні</button>
-      <button class="chip" data-sort="know-desc">Швидкі</button>
-      <button class="chip" data-sort="artist">А–Я</button>
-      <button class="chip" data-sort="year">Рік</button>
-    </div>
-    <ul id="songList" class="song-list"></ul>
-  </section>
-
-  <div id="accountModal" class="modal hidden"><div class="card">
-    <h2 id="accName"></h2>
-    <p class="sub" id="accStatus">Прогрес синхронізується між пристроями</p>
-    <div class="row"><button class="big" id="accClose">Закрити</button><button class="big bad" id="signOutBtn">Вийти</button></div>
+<dialog id="filters" aria-labelledby="filtersH"><header><h2 id="filtersH">Що грати</h2><button class="ib" type="button" data-close aria-label="Закрити"><svg class="i"><use href="#i-x"/></svg></button></header>
+  <div class="body" id="filtersSheet"><div id="filterPanel" class="filter-panel">
+    <fieldset class="group"><legend>Десятиліття</legend><div class="chips" id="decades"></div></fieldset>
+    <fieldset class="group"><legend>Частина пісні</legend><div class="chips">
+      <label><input form="setup" type="radio" name="part" value="chorus"><span>Приспів без слів</span></label>
+      <label><input form="setup" type="radio" name="part" value="intro"><span>Вступ</span></label>
+      <label><input form="setup" type="radio" name="part" value="middle"><span>Середина</span></label>
+      <label><input form="setup" type="radio" name="part" value="mix"><span>Різні</span></label></div></fieldset>
+    <fieldset class="group"><legend>Довжина</legend><div class="chips">
+      <label><input form="setup" type="radio" name="cap" value="3"><span>3 с</span></label>
+      <label><input form="setup" type="radio" name="cap" value="5"><span>5 с</span></label>
+      <label><input form="setup" type="radio" name="cap" value="10"><span>10 с</span></label>
+      <label><input form="setup" type="radio" name="cap" value="15"><span>15 с</span></label>
+      <label><input form="setup" type="radio" name="cap" value="-1"><span>До кінця</span></label></div></fieldset>
+    <fieldset class="group"><legend>Які пісні</legend><div class="chips">
+      <label><input form="setup" type="radio" name="focus" value="mix"><span>Нові й повторення</span></label>
+      <label><input form="setup" type="radio" name="focus" value="new"><span>Лише нові</span></label>
+      <label><input form="setup" type="radio" name="focus" value="review"><span>Лише повторення</span></label></div></fieldset>
   </div></div>
-  <div id="help" class="modal hidden"><div class="card">
-    <h2>Клавіші</h2>
-    <table>
-      <tr><td>Пробіл</td><td>Грати / повторити інтро</td></tr>
-      <tr><td>Enter</td><td>Показати відповідь</td></tr>
-      <tr><td>→ або J</td><td>Вгадав, далі</td></tr>
-      <tr><td>← або F</td><td>Не вгадав, далі</td></tr>
-      <tr><td>1–4</td><td>Варіант у режимі 4 варіанти</td></tr>
-      <tr><td>P</td><td>Пауза / продовжити</td></tr>
-      <tr><td>M</td><td>Пауза / слухати після відповіді</td></tr>
-      <tr><td>Z</td><td>Скасувати останню оцінку</td></tr>
-      <tr><td>X</td><td>Позначити погане інтро</td></tr>
-      <tr><td>O</td><td>Інший шматок пісні (запам’ятовується, якщо з ним вгадав)</td></tr>
-      <tr><td>S</td><td>Пропустити</td></tr>
-      <tr><td>Esc</td><td>На головну</td></tr>
-    </table>
-    <p>На телефоні: свайп вправо — вгадав, вліво — ні.</p>
-    <button class="big" id="helpClose">Закрити</button>
-  </div></div>
-</div>
-<script src="https://www.youtube.com/iframe_api" async></script>
-<script src="config.js"></script>
-<script src="app.js"></script>
-<script src="sync.js"></script>
+  <footer><button class="btn yes" type="button" data-close id="filtersDone">Готово</button></footer>
+</dialog>
+
+<dialog id="menu" aria-labelledby="menuH"><header><h2 id="menuH">Ця пісня</h2><button class="ib" type="button" data-close aria-label="Закрити"><svg class="i"><use href="#i-x"/></svg></button></header>
+  <div class="body menu" id="menuBody"></div></dialog>
+
+<dialog id="song" aria-labelledby="songH"><header><h2 id="songH" class="sr">Пісня</h2><button class="ib" type="button" data-close aria-label="Закрити"><svg class="i"><use href="#i-x"/></svg></button></header>
+  <div class="body" id="songBody"></div></dialog>
+
+<dialog id="settings" aria-labelledby="settingsH"><header><h2 id="settingsH">Акаунт і налаштування</h2><button class="ib" type="button" data-close aria-label="Закрити"><svg class="i"><use href="#i-x"/></svg></button></header>
+  <div class="body">
+    <section class="card" id="account"></section>
+    <fieldset class="group"><legend>Мета на день</legend><div class="chips">
+      <label><input form="setup" type="radio" name="goal" value="15"><span>15 пісень</span></label>
+      <label><input form="setup" type="radio" name="goal" value="30"><span>30</span></label>
+      <label><input form="setup" type="radio" name="goal" value="60"><span>60</span></label>
+      <label><input form="setup" type="radio" name="goal" value="100"><span>100</span></label></div></fieldset>
+    <label class="row"><span><b>Наступна пісня сама</b><small>Після відповіді, без натискань</small></span><input form="setup" type="checkbox" role="switch" name="auto"></label>
+    <label class="row" id="volumeRow"><span><b>Гучність</b><small>Клавіші ↑ і ↓ під час гри</small></span><input id="volume" type="range" min="5" max="100" step="5"></label>
+    <button class="row" type="button" id="installBtn" hidden><span><b>Встановити застосунок</b><small id="installHint">Окрема іконка, швидший запуск</small></span><svg class="i"><use href="#i-down"/></svg></button>
+    <button class="row" type="button" data-open="keys"><span><b>Клавіші та жести</b></span><svg class="i"><use href="#i-key"/></svg></button>
+    <button class="row" type="button" id="exportBtn"><span><b>Зберегти копію прогресу</b><small>Файл на цей пристрій</small></span><svg class="i"><use href="#i-down"/></svg></button>
+    <label class="row"><span><b>Додати прогрес із копії</b><small>Нинішні відповіді залишаться</small></span><svg class="i"><use href="#i-up"/></svg><input type="file" id="importInput" accept="application/json,.json" class="sr"></label>
+    <button class="row danger" type="button" id="resetBtn"><span><b>Почати статистику з нуля</b></span><svg class="i"><use href="#i-bin"/></svg></button>
+    <p class="fine" id="about"></p>
+  </div></dialog>
+
+<dialog id="keys" aria-labelledby="keysH"><header><h2 id="keysH">Клавіші та жести</h2><button class="ib" type="button" data-close aria-label="Закрити"><svg class="i"><use href="#i-x"/></svg></button></header>
+  <div class="body"><dl class="keys">
+    <dt><kbd>→</kbd> <kbd>Enter</kbd></dt><dd>Знаю! · далі</dd>
+    <dt><kbd>←</kbd></dt><dd>Не знаю · виправити відповідь</dd>
+    <dt><kbd>Пробіл</kbd></dt><dd>Ще раз із початку</dd>
+    <dt><kbd>P</kbd></dt><dd>Пауза або далі</dd>
+    <dt><kbd>O</kbd></dt><dd>Інший шматок (якщо з ним вгадаєш, запам’ятається)</dd>
+    <dt><kbd>V</kbd></dt><dd>Оригінал зі співом, після відповіді</dd>
+    <dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Варіант відповіді; на головній — режим</dd>
+    <dt><kbd>Z</kbd></dt><dd>Виправити попередню відповідь</dd>
+    <dt><kbd>S</kbd></dt><dd>Пропустити без оцінки</dd>
+    <dt><kbd>X</kbd></dt><dd>Чути слова: більше не грати цей запис</dd>
+    <dt><kbd>L</kbd></dt><dd>В обране</dd>
+    <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Гучність</dd>
+    <dt><kbd>/</kbd></dt><dd>Пошук пісні</dd>
+    <dt><kbd>Esc</kbd></dt><dd>Закрити вікно або завершити гру</dd>
+  </dl><p class="fine">На телефоні: свайп по відео вправо — «Знаю!» або «Далі», вліво — «Не знаю».</p></div></dialog>
+
+<dialog id="ask" aria-labelledby="askH"><header><h2 id="askH"></h2></header><div class="body"><p id="askText"></p></div>
+  <footer class="two"><button class="btn" type="button" id="askNo">Скасувати</button><button class="btn bad" type="button" id="askYes"></button></footer></dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Увімкніть JavaScript, щоб грати.</noscript>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
