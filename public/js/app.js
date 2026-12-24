@@ -220,6 +220,8 @@ onChange((kind) => {
   if (loaded) list.update();
 });
 
+const asked = new URLSearchParams(location.search).get("mode"); // a shortcut of the installed app: "Помилки", "Спринт"…
+if (asked) { if (["free", "quiz", "mistakes", "sprint"].includes(asked)) set("mode", asked); history.replaceState(null, "", location.pathname + location.hash); }
 fillForm();
 route();
 loadSongs().then(() => {
@@ -238,11 +240,15 @@ loadSongs().then(() => {
 sync.init();
 
 if ("serviceWorker" in navigator) {
-  const hadOne = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  let installed = !!navigator.serviceWorker.controller, checked = Date.now();
+  navigator.serviceWorker.register("sw.js").then((r) => document.addEventListener("visibilitychange", () => {
+    if (document.hidden || Date.now() - checked < 36e5) return; // an installed app may stay open for days
+    checked = Date.now();
+    r.update().catch(() => {});
+  }), () => {});
   // A new version was installed in the background: switch to it right away, or offer to when a game is on.
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!hadOne) return;
+    if (!installed) return void (installed = true); // the first visit: this is the version already on screen
     if (play.active() || anyOpen() || performance.now() > 20000) toast("Є нова версія застосунку", { label: "Оновити", run: () => location.reload() }, 20000);
     else location.reload();
   });

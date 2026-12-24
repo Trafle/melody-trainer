@@ -1,9 +1,24 @@
 {
+  "id": "./",
   "name": "ВММ — Вгадай мелодію Марічка",
   "short_name": "ВММ",
+  "description": "Тренажер для шоу «Вгадай мелодію»: слухай приспів без слів і називай пісню.",
+  "lang": "uk",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#111318",
   "theme_color": "#111318",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "categories": ["music", "education", "games"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Помилки", "url": "./?mode=mistakes" },
+    { "name": "Спринт", "url": "./?mode=sprint" },
+    { "name": "4 варіанти", "url": "./?mode=quiz" }
+  ]
 }

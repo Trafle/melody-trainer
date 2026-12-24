@@ -1,14 +1,25 @@
-// Caches the app shell; songs.json is network-first so new pools show up.
-const CACHE = "gm-shell-v27";
-const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icon.svg", "config.js", "sync.js"];
-self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
-self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))); self.clients.claim(); });
+// Keeps the whole app on the device, so it opens at once and also without internet (music still needs YouTube).
+// The version and the list are written by `node tools/stamp.mjs`: run it after any change in public/.
+const VERSION = "e2eb69f1f379";
+const FILES = ["./", "fonts/manrope.woff2", "fonts/unbounded.woff2", "icon-192.png", "icon.svg", "js/app.js", "js/config.js", "js/core.js", "js/play.js", "js/player.js", "js/pool.js", "js/songs.js", "js/stats.js", "js/store.js", "js/sync.js", "js/ui.js", "manifest.webmanifest", "songs.min.json", "style.css"];
+const CACHE = "vmm-" + VERSION;
+
+// A new version is downloaded completely before it replaces the old one, so files of two versions never mix.
+self.addEventListener("install", (e) => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "no-cache" })))));
+});
+
+self.addEventListener("activate", (e) => e.waitUntil((async () => {
+  const old = (await caches.keys()).filter((k) => k !== CACHE);
+  await Promise.all(old.map((k) => caches.delete(k)));
+  await self.clients.claim();
+  // Pages of the first app version can't reload themselves when a new version arrives.
+  if (old.some((k) => k.startsWith("gm-shell"))) for (const page of await self.clients.matchAll({ type: "window" })) page.navigate(page.url).catch(() => {});
+})()));
+
 self.addEventListener("fetch", (e) => {
-  const url = new URL(e.request.url);
-  if (url.origin !== location.origin) return;
-  if (url.pathname.endsWith("songs.json")) {
-    e.respondWith(fetch(e.request).then((r) => { const c = r.clone(); caches.open(CACHE).then((x) => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
-    return;
-  }
-  e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));
+  const { request } = e;
+  if (request.method !== "GET" || new URL(request.url).origin !== location.origin) return;
+  e.respondWith(caches.open(CACHE).then((c) => c.match(request.mode === "navigate" ? "./" : request, { ignoreSearch: true })).then((r) => r || fetch(request)));
 });
