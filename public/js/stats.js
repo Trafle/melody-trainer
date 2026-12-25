@@ -39,7 +39,7 @@ export function songLine(s, right) {
 export function activity(days = 14) {
   const list = daily(data.log, days), top = Math.max(5, ...list.map((d) => d.n));
   const date = new Intl.DateTimeFormat("uk", { weekday: "short", day: "numeric", month: "short" }), letter = new Intl.DateTimeFormat("uk", { weekday: "short" });
-  const say = (d) => `${date.format(d.day)}: ${d.n ? `${d.n} ${plural(d.n, "пісня", "пісні", "пісень")}, вгадано ${d.ok}` : "без гри"}`;
+  const say = (d) => `${date.format(d.day)}: ${d.n ? `${d.ok} з ${d.n}` : "без гри"}`;
   const tip = h("p.tip", { "aria-hidden": "true" });
   const show = (d) => { tip.textContent = say(d); };
   show(list[list.length - 1]);
@@ -76,7 +76,7 @@ function weekly(list) {
     const to = now - (WEEKS - 1 - i) * 7 * DAY, from = to - 7 * DAY;
     if (to < first) return null;
     const t = totals(data.log, from, to), k = i === WEEKS - 1 ? know() : knowledge(data.log.filter((l) => l.t <= to), to, alias);
-    return { t, ready: readiness(list, k), good: list.reduce((n, s) => n + ((k.get(s.id)?.score || 0) >= 0.6), 0) };
+    return { t, ready: readiness(list, k), heard: list.reduce((n, s) => n + k.has(s.id), 0), good: list.reduce((n, s) => n + ((k.get(s.id)?.score || 0) >= 0.6), 0) };
   });
 }
 
@@ -122,18 +122,20 @@ export function bestSprint(log = data.log) {
 export function paint() {
   const box = $("#statsBody"), { log } = data, list = playable();
   if (!log.length) {
-    box.replaceChildren(card(".wide.blank", "Тут буде твій прогрес", h("p", null, "Зіграй кілька пісень, і побачиш, наскільки ти готовий до шоу, що вже знаєш напам’ять і що варто повторити."), trainButton("Почати", () => play({}))));
+    box.replaceChildren(card(".wide.blank", "Тут буде твій прогрес", h("p", null, "Зіграй кілька пісень, і побачиш свою готовність до шоу, що вже знаєш напам’ять і що варто повторити."), trainButton("Почати", () => play({}))));
     return;
   }
-  const weeks = weekly(list), now = weeks[WEEKS - 1], was = weeks[WEEKS - 2] || { t: { n: 0, ok: 0, ms: 0 }, ready: 0, good: 0 };
+  const weeks = weekly(list), now = weeks[WEEKS - 1], was = weeks[WEEKS - 2] || { t: { n: 0, ok: 0, ms: 0 }, ready: 0, heard: 0, good: 0 };
   const line = (f, text) => spark(weeks.map((w) => (w ? f(w) : null)), text);
+  const left = list.length - now.heard, pace = now.heard - was.heard, wait = Math.ceil(left / pace);
   const weak = weakest(list), artists = weakArtists(list), best = bestSprint();
   const due = list.filter((s) => { const x = know().get(s.id); return x && x.due <= Date.now(); });
   const fastest = Math.min(...log.filter((l) => l.ok && l.ms > 300).map((l) => l.ms));
   box.replaceChildren(
     card(".ready-card", "Готовність до шоу",
       h("p.hero", null, pct(now.ready)), delta(Math.round(now.ready * 100), Math.round(was.ready * 100), (x) => x + " п."),
-      h("p", null, "Стільки пісень із добірки ти назвав би просто зараз. Відоміші важать більше."),
+      h("p", null, "Стільки пісень із добірки вдалося б назвати просто зараз. Відоміші важать більше."),
+      left > 0 && h("p", null, `Ще не зіграно ${left}: їх оцінено за тим, як даються нові.` + (pace > 0 ? ` За нинішнього темпу перевіриш усі ${wait > 52 ? "за понад рік" : `за ${wait}\u00a0${plural(wait, "тиждень", "тижні", "тижнів")}`}.` : "")),
       h("div.meter", { "aria-hidden": "true" }, h("i", { style: `width:${Math.round(now.ready * 100)}%` })),
       due.length ? trainButton(`Повторити: ${due.length} ${plural(due.length, "пісня", "пісні", "пісень")}`, () => play({ mode: "free", list: due, label: "Повторення", focus: "review" })) : trainButton("Вчити нові", () => play({ focus: "new" }))),
     h("div.tiles3", null,

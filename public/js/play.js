@@ -10,6 +10,7 @@ const STAY = { ok: 4000, miss: 8000 };   // how long the answer stays before the
 const STAY_QUIZ = { ok: 2200, miss: 6000 }, STAY_SPRINT = { ok: 1200, miss: 1500 };
 const LISTEN_MS = 20000;                 // how much of each song plays when a list is just listened to
 const MAX_FAILS = 4;                     // so many songs in a row that don't play mean the problem isn't the songs
+const DOUBLE_TAP = 350, IMPATIENT = 700; // a second tap this soon belongs to the first one; waiting for sound longer than this feels long
 
 let S = null; // the current game
 let leave = () => {}, showSong = () => {};
@@ -81,6 +82,7 @@ function advance() {
   S.next = null; S.held = false;
   if (!item) return finish();
   S.item = item;
+  turned();
   item.before = know().get(item.song.id)?.score ?? null;
   paintTally();
   if (S.mode === "listen") { item.phase = "answer"; paintAnswer(); } else paintGuess();
@@ -90,13 +92,19 @@ function advance() {
 function play(clip) {
   if (S.item.phase === "guess") veil("load", "Завантажую…"); else veil("off");
   if (asleep) { onReturn = () => play(clip); return; }
+  clearTimeout(lateTimer);
+  lateTimer = setTimeout(offerSkip, IMPATIENT);
   P.play(clip).catch(() => trouble("Не вдалося з’єднатися з YouTube"));
 }
+
+/** Until something is heard, the left button leaves the song without a score. */
+function offerSkip() { if (S?.item.phase === "guess" && !heard()) button(ui.noBtn, "Пропустити", ""); }
 
 /** Nothing can be played: say why and offer to try again. */
 function trouble(text) {
   stopTimers();
   P.stop();
+  offerSkip();
   veil("trouble", navigator.onLine === false ? "Немає інтернету. Музика грає з YouTube, тож без нього ніяк" : text);
 }
 export function retry() {
@@ -111,7 +119,7 @@ function onStarted() {
   S.fails = 0;
   if (S.item.phase === "answer") { P.release(); if (S.mode === "listen" && !S.held) hold(false); }
   else {
-    ui.yesBtn.disabled = false;
+    if (ui.yesBtn.disabled) { ui.yesBtn.disabled = false; button(ui.noBtn, "Не знаю", ""); turned(); } // the first sound of this song
     if (anyOpen()) { P.pause(); S.paused = S.item; } else { veil("on", partName()); loop(); }
   }
   if (!S.next) prepare();
@@ -146,14 +154,22 @@ function onFailed(clip, gone) {
 }
 
 // ---------- answering ----------
+// The same two buttons mean one thing before the answer and another after it, and the next song starts at once. So a tap
+// right after they changed is a double tap, or was meant for the song before: it must not record anything.
+let turnedAt = 0, lateTimer = 0;
+const turned = () => { turnedAt = performance.now(); };
+const tooSoon = () => S.mode !== "listen" && performance.now() - turnedAt < DOUBLE_TAP;
+
 function settle(ok) {
   const { item } = S;
   if (item.phase !== "guess") return;
   cancelAnimationFrame(raf);
   item.phase = "answer";
+  turned();
   item.ms += P.heardMs;
   S.left -= item.ms;
   record(item, ok);
+  if (totals(data.log, new Date().setHours(0, 0, 0, 0)).n === data.settings.goal) toast("Мету на сьогодні виконано!");
   S.done.push(item);
   P.release();
   buzz(ok ? 15 : [10, 40, 10]);
@@ -174,6 +190,7 @@ function record(item, ok) {
 }
 /** Turns a recorded answer into its opposite. */
 function flip(item) {
+  turned();
   removeAnswer(item.entry);
   item.takeBack();
   record(item, !item.ok);
@@ -186,20 +203,21 @@ function flipThis() {
 }
 function flipLast() {
   const item = S.item.phase === "answer" ? S.item : S.done[S.done.length - 1];
-  if (S.mode === "listen" || S.mode === "quiz" || !item) return; // in the quiz there is nothing to argue about
+  if (S.mode === "listen" || S.mode === "quiz" || !item || tooSoon()) return; // in the quiz there is nothing to argue about
   if (item === S.item) return flipThis();
   flip(item);
   paintLast();
-  toast(`${item.song.artist} — ${item.song.title}: ${item.ok ? "вгадав" : "не вгадав"}`);
+  toast(`${item.song.artist} — ${item.song.title}: ${item.ok ? "вгадано" : "не вгадано"}`);
 }
 
 // Left and right mean the same everywhere: buttons, arrows and swipes.
 function left() {
   if (S.mode === "listen") return previous();
-  if (S.mode === "quiz") return;
-  if (S.item.phase === "guess") settle(false); else flipThis();
+  if (S.mode === "quiz" || tooSoon()) return;
+  if (S.item.phase === "answer") flipThis(); else if (heard()) settle(false); else skip(); // a song that hasn't sounded isn't a miss
 }
 function right() {
+  if (tooSoon()) return;
   if (S.item.phase === "answer") advance(); else if (S.mode !== "quiz" && heard()) settle(true);
 }
 function previous() {
@@ -211,7 +229,7 @@ function previous() {
 function skip() { S.picker?.drop(S.item.song); advance(); }
 
 function choose(song, button) {
-  if (S.item.phase !== "guess" || !heard()) return;
+  if (S.item.phase !== "guess" || !heard() || tooSoon()) return;
   const ok = song.id === S.item.song.id;
   for (const b of ui.options.children) { b.classList.toggle("right", +b.dataset.id === S.item.song.id); b.disabled = true; }
   if (!ok) button.classList.add("wrong");
@@ -234,7 +252,7 @@ function hold(on, ms) {
   ui.fill.style.animation = `fill ${ms}ms linear forwards`;
   stayTimer = setTimeout(advance, ms);
 }
-function stopTimers() { cancelAnimationFrame(raf); clearTimeout(stayTimer); ui.fill.style.animation = "none"; }
+function stopTimers() { cancelAnimationFrame(raf); clearTimeout(stayTimer); clearTimeout(lateTimer); ui.fill.style.animation = "none"; }
 
 let raf = 0, shown = "";
 function loop() {
@@ -312,8 +330,9 @@ function paintAnswer() {
     ui.after.textContent = `${S.at - (S.next ? 1 : 0)} з ${S.list.length}`;
   } else {
     ui.verdict.className = "verdict " + (item.ok ? "ok" : "miss");
-    ui.verdict.replaceChildren(icon(item.ok ? "check" : "x"), item.ok ? `Вгадав за ${seconds(item.ms)}` : "Не вгадав");
-    const level = item.before == null ? `Нова · знання ${pct(k.score)}` : `Знання ${Math.round(item.before * 100)} → ${pct(k.score)}`;
+    ui.verdict.replaceChildren(icon(item.ok ? "check" : "x"), item.ok ? `Вгадано за ${seconds(item.ms)}` : "Не вгадано");
+    const level = item.before == null ? `Нова · знання ${pct(k.score)}` : !item.ok && k.score > item.before ? `Знання ${pct(k.score)}` // the answer has just been shown, but a miss must not look like a gain
+      : `Знання ${Math.round(item.before * 100)} → ${pct(k.score)}`;
     const back = S.picker.repeat && S.picker.again.some((a) => a.song === song) ? "ще раз за кілька пісень" : `знову ${whenNext(k.due)}`;
     ui.after.textContent = `${level} · ${back}`;
   }
@@ -321,7 +340,7 @@ function paintAnswer() {
   ui.options.hidden = S.mode !== "quiz";
   ui.noBtn.hidden = S.mode === "quiz";
   if (listen) { button(ui.noBtn, "Попередня", ""); ui.noBtn.disabled = S.at < 2 + (S.next ? 1 : 0); }
-  else { button(ui.noBtn, item.ok ? "Не вгадав" : "Таки вгадав", item.ok ? "bad" : "good"); ui.noBtn.disabled = false; }
+  else { button(ui.noBtn, item.ok ? "Не вгадано" : "Таки знаю", item.ok ? "bad" : "good"); ui.noBtn.disabled = false; }
   button(ui.yesBtn, "Далі", "yes"); ui.yesBtn.disabled = false;
   paintOther(item.clip);
 }
@@ -405,14 +424,14 @@ function report(kind) {
 function hide() {
   const { song } = S.item;
   mark(song.id, { unknown: true });
-  toast(`Прибрав «${song.title}»`, { label: "Повернути", run: () => mark(song.id, { unknown: false }) });
+  toast(`Прибрано «${song.title}»`, { label: "Повернути", run: () => mark(song.id, { unknown: false }) });
   skip();
 }
 function favourite() {
   const { song } = S.item, fav = !marks(song.id).fav;
   mark(song.id, { fav });
   ui.favBtn.setAttribute("aria-pressed", String(fav));
-  toast(fav ? "Додав в обране" : "Прибрав з обраного");
+  toast(fav ? "Додано в обране" : "Прибрано з обраного");
 }
 function openMenu() {
   const guess = S.item.phase === "guess";

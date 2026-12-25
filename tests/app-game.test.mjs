@@ -1,7 +1,7 @@
 // The game in a real browser: answering, going on, sprint, parts of a song, listening, keyboard.
 import { describe } from "node:test";
 import assert from "node:assert/strict";
-import { setup, saved, music, sound, silence, answer, progress, text, title, answered, playing, file } from "./browser.mjs";
+import { setup, saved, heard, music, calm, sound, silence, answer, progress, text, title, answered, playing, file } from "./browser.mjs";
 
 const env = setup(), { it, start } = env;
 
@@ -23,9 +23,9 @@ describe("game", { concurrency: 4 }, () => {
     await p.waitForFunction(() => window.__yt.players[1]?.muted && window.__yt.players[1].state === 2); // the next one waits, paused
     await p.click("#yesBtn");
     const t = Date.now();
-    await music(p);
+    await heard(p);
     assert.ok(Date.now() - t < 200, "started from the second player");
-    await p.click("#yesBtn"); await answered(p);
+    await calm(p); await p.click("#yesBtn"); await answered(p);
     await music(p); // nobody tapped "Далі"
   });
 
@@ -33,23 +33,33 @@ describe("game", { concurrency: 4 }, () => {
     const p = await start(d);
     await music(p);
     await p.click("#noBtn"); await answered(p);
-    assert.match(await text(p, "#verdict"), /Не вгадав/);
-    await p.click("#noBtn"); // "Таки вгадав"
-    assert.match(await text(p, "#verdict"), /Вгадав/);
+    assert.match(await text(p, "#verdict"), /Не вгадано/);
+    await p.click("#noBtn"); // "Таки знаю"
+    assert.match(await text(p, "#verdict"), /Вгадано/);
     assert.equal(await text(p, "#tally"), "1 з 1");
-    await p.click("#yesBtn"); await music(p);
+    await calm(p); await p.click("#yesBtn"); await music(p);
     await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); await music(p);
     await p.click("#last");
     const s = await saved(p);
     assert.deepEqual(s.log.map((l) => l.ok), [true, false]);
     assert.equal(Object.keys(s.del).length, 2);
     assert.equal(await text(p, "#tally"), "1 з 2");
-    await p.click("#yesBtn"); await answered(p); // the game goes on
+    await calm(p); await p.click("#yesBtn"); await answered(p); // the game goes on
+  });
+
+  it("a double tap counts once, also when the next song has already started under it", {}, async (d) => {
+    const p = await start(d), twice = (sel) => p.evaluate((sel) => { const b = document.querySelector(sel); b.click(); setTimeout(() => b.click(), 150); }, sel);
+    await music(p);
+    await p.waitForFunction(() => window.__yt.players[1]?.state === 2);
+    await twice("#noBtn"); await answered(p); // the same button says "Таки знаю" now
+    assert.match(await text(p, "#verdict"), /Не вгадано/);
+    await twice("#yesBtn"); await music(p); // and "Далі" has become "Знаю!"
+    assert.deepEqual((await saved(p)).log.map((l) => l.ok), [false]);
   });
 
   it("four options: a wrong choice shows the right one, keys 1–4 work", { width: 1366, height: 768 }, async (d) => {
     const p = await start(d, "4 варіанти");
-    await sound(p);
+    await music(p);
     const vid = (await playing(p))[0][0], id = String(file.songs.find((r) => r.k?.[0] === vid || r.o === vid).i);
     const ids = await p.locator("#options button").evaluateAll((b) => b.map((x) => x.dataset.id));
     assert.equal(ids.length, 4);
@@ -126,7 +136,7 @@ describe("game", { concurrency: 4 }, () => {
       el.dispatchEvent(new TouchEvent("touchend", { touches: [], changedTouches: [at(200 + dx)] }));
     }, dx);
     await swipe(-120); await answered(p);
-    assert.match(await text(p, "#verdict"), /Не вгадав/);
+    assert.match(await text(p, "#verdict"), /Не вгадано/);
     const plays = (vid) => p.waitForFunction((vid) => window.__yt.players.some((x) => x.state === 1 && !x.muted && x.vid === vid), vid);
     await p.click("#otherBtn"); await plays(row.o);
     assert.equal(await text(p, "#otherBtn"), "Без слів");
@@ -201,11 +211,11 @@ describe("game", { concurrency: 4 }, () => {
     await p.keyboard.press("p"); await silence(p);
     await p.keyboard.press("p"); await music(p);
     await p.keyboard.press("ArrowLeft"); await answered(p);
-    await p.keyboard.press("z"); // back to "вгадав"
+    await p.keyboard.press("z"); // back to "вгадано"
     assert.deepEqual((await saved(p)).log.map((l) => l.ok), [true, true]);
     await p.keyboard.press("l"); assert.equal(await p.locator("#favBtn").getAttribute("aria-pressed"), "true");
     await p.keyboard.press("?"); await p.waitForSelector("#keys[open]"); await p.keyboard.press("Escape");
-    await p.keyboard.press("Enter"); await music(p);
+    await calm(p); await p.keyboard.press("Enter"); await music(p);
     await p.keyboard.press("Escape");
     assert.equal(await text(p, "#sumTitle"), "2 з 2");
   });

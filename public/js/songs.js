@@ -11,6 +11,8 @@ let list = [], play = () => {};
 
 const names = new Intl.Collator("uk", { sensitivity: "base", numeric: true });
 const pct = (x) => Math.round(x * 100) + " %";
+/** The average time in words. A miss counts as 5 s and so does a slower answer, so at the end of the scale there is no exact time. */
+const pace = (k) => (!k.ok ? "не вгадано" : k.avgSec > SPEED_SCALE - 0.05 ? `понад ${SPEED_SCALE} с` : seconds(k.avgSec * 1000));
 
 function matches(s, k) {
   switch (view.show) {
@@ -31,7 +33,7 @@ const SORT = {
   artist: (a, b) => names.compare(a.artist, b.artist) || names.compare(a.title, b.title),
   year: (a, b) => a.year - b.year || names.compare(a.artist, b.artist),
 };
-const sec = (s, k, none) => k.get(s.id)?.avgSec ?? none;
+const sec = (s, k, none) => { const x = k.get(s.id); return !x ? none : x.ok ? x.avgSec : SPEED_SCALE + 1; }; // never named is slower than slow
 
 function refresh() {
   const k = know(), asked = !!view.q.trim(), hidden = view.show === "hidden";
@@ -92,7 +94,7 @@ function buildRow(s, i) {
     img,
     h("span.names", null, h("b", null, s.title), h("small", null, s.artist)),
     h("span.year", null, String(s.year || "")),
-    h("span.pace", null, speed, h("small", null, why ? { off: "ти прибрав", bad: "чути слова", gone: "немає відео" }[why] : k ? seconds(k.avgSec * 1000) : "нова")),
+    h("span.pace", null, speed, h("small", null, why ? { off: "прибрано", bad: "чути слова", gone: "немає відео" }[why] : k ? pace(k) : "нова")),
     h("span.known", null, k ? pct(k.score) : ""),
     h("span.next", null, k ? (k.due <= Date.now() ? "зараз" : whenNext(k.due)) : "")));
 }
@@ -110,15 +112,15 @@ export function showSong(s) {
   const act = (name, text, run, cls = "") => h("button.row" + cls, { type: "button", onclick: run }, icon(name), h("span", null, h("b", null, text)));
   $("#songBody").replaceChildren(
     h("div.song-top", null, img, h("div", null, h("h3", null, s.title), h("p", null, s.artist + (s.feat ? ` і ${s.feat}` : "")), h("small", null, [s.year, s.world ? "світова" : "українська"].filter(Boolean).join(" · ")))),
-    ...(why ? [h("p.note", null, { off: "Ти прибрав цю пісню з гри.", bad: "Ти позначив, що в записі чути слова або це інша пісня. Іншого запису поки немає.", gone: "Зараз у YouTube немає запису, який можна тут увімкнути." }[why])] : []),
-    ...(k ? [h("div.tiles", null, tile("Знання", pct(k.score)), tile("Середній час", seconds(k.avgSec * 1000)), tile("Вгадано", `${k.ok} з ${k.n}`), tile("Повторення", k.due <= Date.now() ? "зараз" : whenNext(k.due)))] : [h("p.note", null, "Цієї пісні в грі ще не було.")]),
-    ...(answers.length ? [h("ol.answers", { "aria-label": "Останні відповіді, від давніших" }, answers.map((l) => h("li." + (l.ok ? "ok" : "miss"), { title: `${shortDate(l.t)}: ${l.ok ? "вгадав за " + seconds(l.ms || 0) : "не вгадав"}` },
+    ...(why ? [h("p.note", null, { off: "Цю пісню прибрано з гри.", bad: "Позначено, що в записі чути слова або це інша пісня. Іншого запису поки немає.", gone: "Зараз у YouTube немає запису, який можна тут увімкнути." }[why])] : []),
+    ...(k ? [h("div.tiles", null, tile("Знання", pct(k.score)), tile("Середній час", pace(k)), tile("Вгадано", `${k.ok} з ${k.n}`), tile("Повторення", k.due <= Date.now() ? "зараз" : whenNext(k.due)))] : [h("p.note", null, "Цієї пісні в грі ще не було.")]),
+    ...(answers.length ? [h("ol.answers", { "aria-label": "Останні відповіді, від давніших" }, answers.map((l) => h("li." + (l.ok ? "ok" : "miss"), { title: `${shortDate(l.t)}: ${l.ok ? "вгадано за " + seconds(l.ms || 0) : "не вгадано"}` },
       h("i", { style: `height:${l.ok ? Math.max(8, 100 - Math.min(5, (l.ms || 4000) / 1000) * 18) : 8}%` }), h("small", null, l.ok ? seconds(l.ms || 0).replace(" с", "") : "✗"))))] : []),
     h("div.menu", null,
       ...(why === "gone" || why === "bad" ? [] : [act("play", "Слухати", () => go({ mode: "listen", list: [s], label: "Прослуховування" }))]),
       act("star", m.fav ? "Прибрати з обраного" : "В обране", () => { mark(s.id, { fav: !m.fav }); showSong(s); }, m.fav ? ".on" : ""),
       ...(same.length > 1 ? [act("head", `Тренувати ${s.artist}: ${same.length} ${plural(same.length, "пісня", "пісні", "пісень")}`, () => go({ mode: "free", list: same, label: s.artist, focus: "mix" }))] : []),
-      why && why !== "gone" ? act("loop", "Повернути в гру", () => restore(s)) : why ? null : act("hide", "Не грати цю пісню", () => { mark(s.id, { unknown: true }); close("song"); toast(`Прибрав «${s.title}»`, { label: "Повернути", run: () => restore(s) }); })));
+      why && why !== "gone" ? act("loop", "Повернути в гру", () => restore(s)) : why ? null : act("hide", "Не грати цю пісню", () => { mark(s.id, { unknown: true }); close("song"); toast(`Прибрано «${s.title}»`, { label: "Повернути", run: () => restore(s) }); })));
   open("song");
 }
 function restore(s) {

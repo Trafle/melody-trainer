@@ -72,7 +72,11 @@ export async function device(browser, { width = 390, height = 844, touch = width
 /** Saved progress of a page. */
 export const saved = (p) => p.evaluate(() => JSON.parse(localStorage.getItem("gm-trainer-v1")) || { log: [], songs: {}, settings: {} });
 /** Waits until a song is heard. */
-export const music = (p) => p.waitForFunction(() => !document.querySelector("#yesBtn").disabled && !document.querySelector("#guess").hidden && document.querySelector("#veil").classList.contains("on"));
+export const heard = (p) => p.waitForFunction(() => !document.querySelector("#yesBtn").disabled && !document.querySelector("#guess").hidden && document.querySelector("#veil").classList.contains("on"));
+/** Taps right after the buttons changed their meaning don't count, so the tests, too, wait like a person. */
+export const calm = (p) => p.waitForTimeout(400);
+/** Waits until a song is heard and can be answered. */
+export const music = (p) => heard(p).then(() => calm(p));
 
 /** Starts what a test file needs; the addresses are filled in before its first test runs. */
 export function setup({ withApi = false } = {}) {
@@ -96,7 +100,7 @@ export const answer = (i, ok, days, more = {}) => ({ id: file.songs[i].i, ok, ms
 export const progress = (...log) => ({ songs: {}, log, settings: {} });
 export const text = (p, sel) => p.locator(sel).innerText();
 export const title = (p) => text(p, "#ansTitle");
-export const answered = (p) => p.waitForSelector("#answer:not([hidden])");
+export const answered = (p) => p.waitForSelector("#answer:not([hidden])").then(() => calm(p));
 /** What is heard now: [[video, second], …]. */
 export const playing = (p) => p.evaluate(() => window.__yt.players.filter((x) => x.state === 1 && !x.muted).map((x) => [x.vid, Math.round(x.now())]));
 export const silence = (p) => p.waitForFunction(() => !window.__yt.players.some((x) => x.state === 1 && !x.muted), null, { timeout: 1000 });

@@ -1,7 +1,7 @@
 // The song list, and what must be visible on every size of screen.
 import { describe } from "node:test";
 import assert from "node:assert/strict";
-import { setup, music, sound, answer, progress, text, answered, file } from "./browser.mjs";
+import { setup, music, answer, progress, text, answered, file } from "./browser.mjs";
 
 const env = setup(), { it } = env;
 const SIZES = [["iPhone SE", 375, 667], ["iPhone 14", 390, 844], ["small Android", 360, 640], ["tiny Android", 360, 560], ["Android under an address bar", 412, 740], ["narrow Android", 360, 740], ["phone on its side", 844, 390], ["tablet", 820, 1180], ["laptop", 1366, 768], ["low window", 1280, 620], ["desktop", 1920, 1080]];
@@ -43,7 +43,7 @@ describe("lists and layout", { concurrency: 4 }, () => {
     await p.click("#noBtn"); await answered(p); await seen("#answer", "#yesBtn", "#otherBtn"); await fits(); await longest(); await fits();
     await p.click("#endBtn"); await seen("#againBtn"); await noSideScroll();
     for (const screen of ["songs", "stats"]) { await p.click(`[data-nav="${screen}"]`); await noSideScroll(); }
-    await p.click('[data-nav="home"]'); await p.click('.mode:has-text("4 варіанти")'); await p.click("#startBtn"); await sound(p);
+    await p.click('[data-nav="home"]'); await p.click('.mode:has-text("4 варіанти")'); await p.click("#startBtn"); await music(p);
     await seen("#options button:last-child", "#pauseBtn"); await fits();
     await p.locator("#options button").first().click(); await answered(p); await seen("#answer", "#yesBtn"); await fits(); await longest(); await fits();
     assert.equal(await p.evaluate(() => { const a = document.querySelector("#answer").getBoundingClientRect(), o = document.querySelector("#options").getBoundingClientRect(); return o.height > 0 && a.bottom > o.top + 1 && a.top < o.bottom && a.right > o.left && a.left < o.right; }), false, "the answer covers the options");

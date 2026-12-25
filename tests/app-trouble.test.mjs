@@ -1,7 +1,7 @@
 // What can go wrong: dead videos, no YouTube, no internet, no sound without a tap, no song list.
 import { describe } from "node:test";
 import assert from "node:assert/strict";
-import { setup, saved, music, sound, silence, text, answered, file } from "./browser.mjs";
+import { setup, saved, heard, music, sound, silence, text, answered, file } from "./browser.mjs";
 
 const env = setup(), { it, start } = env;
 const trouble = (p) => p.waitForSelector("#veil.trouble");
@@ -52,6 +52,15 @@ describe("trouble", { concurrency: 4 }, () => {
     assert.deepEqual(await p.evaluate(() => localStorage.getItem("gm-dead")), null); // the videos aren't to blame
   });
 
+  it("a song that is still loading can be left without counting as missed", { yt: { think: 1500 } }, async (d) => {
+    const p = await start(d);
+    await p.waitForFunction(() => /Пропустити/.test(document.querySelector("#noBtn").textContent));
+    await p.evaluate(() => { window.__yt.think = 0; });
+    await p.click("#noBtn"); await music(p);
+    assert.equal(await text(p, "#noBtn"), "Не знаю");
+    assert.equal((await saved(p)).log.length, 0);
+  });
+
   it("the browser wants a tap before it allows sound", { yt: { blocked: true } }, async (d) => {
     const p = await start(d);
     await p.waitForSelector("#veil.tap");
@@ -77,16 +86,18 @@ describe("trouble", { concurrency: 4 }, () => {
     await p.waitForFunction(() => window.__yt.log.filter((x) => x.player === 1 && x.state === 2).length === 2); // paused, went on, paused again
     const begin = await p.evaluate(() => window.__yt.log.find((x) => x.player === 1 && x.state === 1).at);
     await p.waitForTimeout(1000);
-    await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); await music(p);
+    await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); await heard(p);
     assert.ok(Math.abs(await p.evaluate(() => window.__yt.players[1].now()) - begin) < 0.8);
   });
 
-  it("going on while the second player is just being stopped doesn't leave the next song paused", { yt: { lag: 150 } }, async (d) => {
+  it("going on while the second player is just being stopped doesn't leave the next song paused", { yt: { lag: 150, load: 1200 } }, async (d) => {
     const p = await start(d);
     await music(p);
+    await p.click("#yesBtn"); await answered(p);
+    assert.ok(await p.evaluate(() => !window.__yt.log.some((x) => x.player === 1 && x.state === 1)), "still loading");
     await p.waitForFunction(() => window.__yt.log.some((x) => x.player === 1 && x.state === 1)); // the page learns of it 150 ms later and stops it, which takes 150 ms again
     await p.waitForTimeout(200);
-    await p.evaluate(() => { document.querySelector("#yesBtn").click(); document.querySelector("#yesBtn").click(); });
+    await p.click("#yesBtn");
     await p.waitForTimeout(700);
     await sound(p); await music(p);
     assert.equal(await text(p, "#pauseBtn"), "Пауза");
