@@ -1,6 +1,6 @@
 // Stands in for YouTube's IFrame API in the tests: the same calls and events, with delays set through window.__yt.
 (() => {
-  const cfg = window.__yt = { ready: 80, think: 0, load: 250, seek: 60, dead: [], blocked: false, length: 215, log: [], players: [], ...window.__yt };
+  const cfg = window.__yt = { ready: 80, think: 0, load: 250, seek: 60, dead: [], blocked: false, mutedBlocked: false, length: 215, log: [], players: [], ...window.__yt };
   const PLAYING = 1, PAUSED = 2, BUFFERING = 3;
   class Player {
     constructor(host, options) {
@@ -25,17 +25,18 @@
       this._set(BUFFERING);
       setTimeout(() => {
         if (turn !== this.turn) return;
-        if (cfg.blocked && !this.muted) { this._set(-1); this.on.onAutoplayBlocked?.({ target: this }); } else this._set(PLAYING);
+        this.loading = false;
+        if (this.muted ? cfg.mutedBlocked : cfg.blocked) { this._set(-1); this.on.onAutoplayBlocked?.({ target: this }); } else this._set(PLAYING);
       }, ms);
     }
     loadVideoById({ videoId, startSeconds = 0 }) {
       this.turn++;
       this._set(-1);
-      Object.assign(this, { vid: videoId, at: startSeconds });
+      Object.assign(this, { vid: videoId, at: startSeconds, loading: true });
       if (cfg.dead.includes(videoId) || cfg.dead === "all") { const turn = this.turn; setTimeout(() => { if (turn === this.turn) this.on.onError?.({ data: 150, target: this }); }, 60); } else if (cfg.think) { const turn = this.turn; setTimeout(() => { if (turn === this.turn) this._begin(cfg.load); }, cfg.think); } else this._begin(cfg.load);
     }
-    playVideo() { if (this.state !== PLAYING && this.vid) this._begin(this.state === PAUSED ? 10 : 50); }
-    pauseVideo() { if (this.state === PLAYING || this.state === BUFFERING) { this.turn++; this._set(PAUSED); } }
+    playVideo() { if (this.state !== PLAYING && this.vid && !this.loading) this._begin(this.state === PAUSED ? 10 : 50); }
+    pauseVideo() { if (this.state === PLAYING || this.state === BUFFERING) { this.turn++; this.loading = false; this._set(PAUSED); } }
     seekTo(t) { const was = this.state; this.at = t; this.since = performance.now(); if (was === PLAYING) { this.state = BUFFERING; this.on.onStateChange?.({ data: BUFFERING, target: this }); this._begin(cfg.seek); } }
     getCurrentTime() { return this.state === PLAYING ? Math.min(cfg.length, this.at + (performance.now() - this.since) / 1000) : this.at; }
     mute() { this.muted = true; }

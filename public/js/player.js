@@ -93,7 +93,8 @@ export class Player {
       this.active.yt.pauseVideo();
       this._show(next);
       this._sound(next);
-      if (next.primed) { if (Math.abs(next.clip.start - clip.start) > 0.3) this._seek(next, clip.start); next.yt.playVideo(); }
+      if (next.primed && Math.abs(next.clip.start - clip.start) > 0.3) this._seek(next, clip.start);
+      if (next.state !== PLAYING) next.yt.playVideo(); // also when it isn't ready yet: with data saving on, nothing starts muted
       next.primed = next.priming = false; next.clip = clip;
       if (next.state === PLAYING) this._state(next, PLAYING);
     } else if (this.active.vid === clip.vid && this.active.state >= 0) {

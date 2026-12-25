@@ -61,6 +61,16 @@ describe("trouble", { concurrency: 4 }, () => {
     await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); await music(p);
   });
 
+  it("with data saving on, when nothing starts muted, the next song still comes at once", { yt: { mutedBlocked: true } }, async (d) => {
+    const p = await start(d);
+    for (let i = 0; i < 3; i++) {
+      await music(p);
+      await p.waitForFunction(() => window.__yt.players.filter((x) => x.vid && !x.loading).length === 2);
+      await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn");
+      const t = Date.now(); await music(p); assert.ok(Date.now() - t < 1500);
+    }
+  });
+
   it("a slow network isn't taken for a refusal: both players stay in use", {}, async (d) => {
     const p = await start(d);
     await music(p);
