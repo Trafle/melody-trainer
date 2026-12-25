@@ -36,32 +36,30 @@ def parse(synced, title):
     return sorted(out)
 
 
-def fetch(song, dur):
+def fetch(song):
     q = urllib.parse.urlencode({"artist_name": song["artist"], "track_name": song["title"]})
     found = c.get_json("https://lrclib.net/api/search?" + q, delay=0.2)
     if found is None:
         return None
     vers = [parse(x["syncedLyrics"], song["title"]) for x in found
-            if x.get("syncedLyrics") and abs((x.get("duration") or 0) - dur) <= 3]
+            if x.get("syncedLyrics") and abs((x.get("duration") or 0) - song["dur"]) <= 3]
     vers = [v for v in vers if sum(1 for ln in v if ln[1]) >= 6]
     vers.sort(key=lambda v: -sum(1 for ln in v if ln[1]))
-    return {"dur": dur, "v": vers[:3]}
+    return {"dur": song["dur"], "v": vers[:3]}
 
 
 def main():
     import backing
-    st, tracks = c.load(STORE), c.load("cache.json").get("track", {})
-    pool = backing.pool()
+    st, pool = c.load(STORE), backing.pool()
     budget = float(os.environ.get("LYRICS_BUDGET_MIN", "40")) * 60
     t0, n = time.time(), 0
     for x in pool:
         k = str(x["id"])
-        dur = (tracks.get(k) or {}).get("duration") or 0
-        if k in st or not dur:
+        if k in st:
             continue
         if time.time() - t0 > budget:
             break
-        r = fetch(x, dur)
+        r = fetch(x)
         if r is None:
             continue
         st[k] = r

@@ -26,24 +26,12 @@ SHORTER, LONGER = 12, 25  # seconds a karaoke version may be shorter / longer th
 # Channels whose tracks sound closest to the record.
 GOOD_CHANNELS = {"Vocal Minus Tracks": 0.6, "Zoom Karaoke Official": 0.5, "KaraokeOnVEVO": 0.3, "Караоке Club UA": 0.3,
                  "СпівОКЕй": 0.3, "KONOVSHII": 0.3}
-_index = _hits = _words = _titles = _tracks = None
+_index = _hits = _words = _titles = None
 
 
 def pool():
-    """Every song we want in the game, playable or not."""
-    p = c.load("pool.json", [])
-    if p:
-        return p
-    songs = c.load(os.path.join(c.PUBLIC, "songs.json"), [])
-    ids = {x["id"] for x in songs}
-    return songs + [x for x in c.load("inst_wanted.json", []) if x["id"] not in ids]
-
-
-def tracks():
-    global _tracks
-    if _tracks is None:
-        _tracks = c.load("cache.json").get("track", {})
-    return _tracks
+    """Every song we want in the game, playable or not. data/pool.json is edited by hand."""
+    return [x for x in c.load("pool.json") if not x.get("drop")]
 
 
 def _load():
@@ -85,13 +73,12 @@ def all_candidates(songs):
 def score(song, vid, title, chan):
     """Higher is better; None when the video can't be used."""
     i = videos.info(vid)
-    dur = (tracks().get(str(song["id"])) or {}).get("duration")
-    if not i.get("dur") or i.get("why") or not dur:
+    if not i.get("dur") or i.get("why"):
         return None
     title, chan = i.get("t") or title, (i.get("c") or chan).strip()
     if not m.judge(title, chan, song)[0]:
         return None  # renamed since it was indexed
-    diff = i["dur"] - dur
+    diff = i["dur"] - song["dur"]
     if not -SHORTER <= diff <= LONGER:
         return None  # another arrangement, or extra footage
     s = 0.12 * -max(0, abs(diff) - 3)
@@ -107,10 +94,11 @@ def official(song, title, chan):
     return m.has_artist(chan, song["artist"]) and not re.search(r"karaoke|караоке", chan, re.I)
 
 
-def pick(song, reject=()):
+def pick(song, checked):
+    """The best video, passing over those that somebody looked at and found unusable (a text in data/checked.json)."""
     best = None
     for v, t, ch in candidates(song):
-        if v in reject:
+        if isinstance(checked.get(v), str):
             continue
         s = score(song, v, t, ch)
         if s is not None and (best is None or s > best[0]):
@@ -152,7 +140,7 @@ def refresh_index():
 
 
 def search(song):
-    word = "караоке мінус" if song.get("region") != "world" else "karaoke instrumental"
+    word = "караоке мінус" if song["region"] == "ua" else "karaoke instrumental"
     d = c.yt_get("search", part="snippet", q=f'{song["artist"]} {song["title"]} {word}', type="video",
                  videoEmbeddable="true", videoSyndicated="true", regionCode="UA", maxResults=25)
     hits = {}
@@ -166,8 +154,8 @@ def search(song):
 def main():
     global _titles
     offline = "--offline" in sys.argv
-    songs = sorted(pool(), key=lambda x: (x.get("region") == "world", -(x.get("rank") or 0)))
-    reject = {k: set(v.get("reject", [])) for k, v in c.load("overrides.json")["songs"].items()}
+    songs = sorted(pool(), key=lambda x: (x["region"] == "world", -x["rank"]))
+    checked = c.load("checked.json")
     out, day, searched = c.load(OUT), videos.today(), 0
     _load()
     try:
@@ -181,7 +169,7 @@ def main():
         print("YouTube quota reached while indexing")
     for x in songs:
         k = str(x["id"])
-        r = pick(x, reject.get(k, ()))
+        r = pick(x, checked)
         old = out.get(k, {})
         out[k] = dict(r or {}, **({"tried": old["tried"]} if "tried" in old else {}))
     todo = [x for x in songs if not out[str(x["id"])].get("vid") and day - out[str(x["id"])].get("tried", -999) >= RETRY_DAYS]
@@ -203,13 +191,13 @@ def main():
         _titles = None
         _load()
         for x in todo:
-            r = pick(x, reject.get(str(x["id"]), ()))
+            r = pick(x, checked)
             if r:
                 out[str(x["id"])].update(r)
     c.dump(out, OUT, lines=True)
     have = [x for x in songs if out[str(x["id"])].get("vid")]
-    print(f"backing tracks: {len(have)} of {len(songs)} songs (ua {sum(1 for x in have if x.get('region') != 'world')}, "
-          f"world {sum(1 for x in have if x.get('region') == 'world')}), searches {searched}, quota units {c.units}")
+    print(f"backing tracks: {len(have)} of {len(songs)} songs (ua {sum(x['region'] == 'ua' for x in have)}, "
+          f"world {sum(x['region'] == 'world' for x in have)}), searches {searched}, quota units {c.units}")
 
 
 if __name__ == "__main__":

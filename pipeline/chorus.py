@@ -154,14 +154,13 @@ def pick(entry):
 
 
 def main():
-    fixed = c.load("overrides.json")["songs"]
-    out = {}
-    for i, entry in c.load("lines.json").items():
-        found = pick(entry)
+    lines, out = c.load("lines.json"), {}
+    for x in c.load("pool.json"):
+        i = str(x["id"])
+        found = pick(lines[i]) if i in lines else None
         starts = found["starts"] if found else []
-        if "chorus" in fixed.get(i, {}):  # set by ear; the other chorus is still the one found
-            at = fixed[i]["chorus"]
-            starts = [at] + [t for t in starts if abs(t - at) >= 20][:1]
+        if "chorus" in x:  # set by hand after listening; the other chorus is still the one found
+            starts = [x["chorus"]] + [t for t in starts if abs(t - x["chorus"]) >= 20][:1]
         if starts:
             out[i] = [round(t, 1) for t in starts]
     c.dump(out, "chorus.json", lines=True)

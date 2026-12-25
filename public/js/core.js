@@ -343,10 +343,29 @@ export function unpack(file) {
     id: r.i, artist: r.a, title: r.t, feat: r.f || "", year: r.y, cover: r.c, pop: r.p || 0, world: !!r.w,
     orig: r.o || null, vocalMs: r.v || 0, breaks: r.b || [], hook: r.h ?? null, chorusAt: r.s ?? null,
     inst: r.k ? { vid: r.k[0], starts: r.k[1] } : null,
-    find: (r.a + " " + r.t + " " + (r.f || "") + " " + (r.q || "")).toLowerCase().replace(/[’ʼ`]/g, "'"),
+    names: [r.a, r.t, r.f, r.q, (r.a + " " + r.t).replace(/[^\p{L}\p{N}\s]/gu, "")].filter(Boolean).join(" "), // also without punctuation: "ACDC"
   }));
 }
 export const coverUrl = (hash, size) => `https://cdn-images.dzcdn.net/images/cover/${hash}/${size}x${size}-000000-80-0-0.jpg`;
+
+// ---------- search ----------
+const LETTERS = Object.fromEntries("а a,б b,в v,г h,ґ g,д d,е e,є e,ё e,ж zh,з z,и y,і i,ї i,й i,к k,л l,м m,н n,о o,п p,р r,с s,т t,у u,ф f,х h,ц ts,ч ch,ш sh,щ shch,ь ,ъ ,ы y,э e,ю iu,я ia"
+  .split(",").map((x) => x.split(" ")));
+/** One loose Latin spelling for both alphabets: "Океан Ельзи" = "Okean Elzy", "Джамала" = "Jamala", "Beyoncé" = "beyonce". */
+export function spell(text) {
+  return text.toLowerCase().replace(/дж/g, "j").replace(/ьо/g, "io").replace(/[а-яёєіїґ]/g, (c) => LETTERS[c] ?? c)
+    .normalize("NFKD").replace(/[\u0300-\u036f'’ʼ`ʹ]/g, "").replace(/\$/g, "s").replace(/!(?=\w)/g, "i").replace(/[^a-z0-9]+/g, " ")
+    .replace(/ch/g, "4").replace(/ph/g, "f").replace(/[cq]/g, "k").replace(/x/g, "ks").replace(/kh/g, "h").replace(/w/g, "v").replace(/[yj]/g, "i")
+    .replace(/(.)\1+/g, "$1").trim();
+}
+const KEYS = Object.fromEntries([..."qwertyuiop[]asdfghjkl;'zxcvbnm,."].map((c, i) => [c, [..."йцукенгшщзхїфівапролджєячсмитьбю"][i]]));
+/** The songs that hold every word of the query, in either alphabet, also when it was typed with the wrong keyboard layout. */
+export function search(songs, query) {
+  const find = (q) => { const words = spell(q).split(" ").filter(Boolean); return words.length ? songs.filter((s) => { s.key ??= spell(s.names); return words.every((w) => s.key.includes(w)); }) : []; };
+  if (!query.trim()) return songs;
+  const found = find(query);
+  return found.length || /[^\x20-\x7e]/.test(query) ? found : find([...query.toLowerCase()].map((c) => KEYS[c] ?? c).join(""));
+}
 
 // ---------- words ----------
 export const decadeOf = (y) => Math.floor(y / 10) * 10;

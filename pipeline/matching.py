@@ -1,9 +1,9 @@
-"""Does this YouTube video hold the backing track of this song?
+"""Does this YouTube video hold the backing track of this song (judge) or its studio recording (judge_original)?
 
-One place for every rule about video titles, used when a backing track is picked and when the
-published list is re-checked. Everything here is offline and covered by tests/test_matching.py.
+One place for every rule about video titles, used when a video is picked and when the published list is
+re-checked. Everything here is offline and covered by tests/test_matching.py.
 
-A video matches only when
+A backing track matches only when
   * its title names the song (whole words, any mix of Cyrillic and Latin spelling), and
   * it names the artist: in the title, or because the artist's own channel uploaded it. A title without
     any artist passes only if nothing else is left in it that could be another performer, and
@@ -35,7 +35,6 @@ ALIASES = {
     "брати гадюкіни": ["гадюкіни", "гади"],
     "тартак": ["tartak"],
     "mad heads": ["mad heads xl", "медхедс"],
-    "время и стекло": ["час і скло"],
     "dzidzio": ["дзідзьо"],
     "дзідзьо": ["dzidzio"],
     "monatik": ["монатік", "монатик"],
@@ -54,11 +53,16 @@ ALIASES = {
     "blink-182": ["blink 182"],
     "t.a.t.u.": ["tatu"],
     "alyona alyona": ["альона альона"],
+    "мішель андраде": ["michelle andrade"],
+    "злата огнєвич": ["zlata ognevich"],
+    "сергій бабкін": ["serhii babkin"],
+    "дахабраха": ["dakhabrakha"],
+    "мері": ["mary"],
 }
 
 INST_WORDS = re.compile(
     r"instrumental|karaoke|караоке|minus|мінус|минус|backing track|без слів|без вокалу|без голосу|"
-    r"off vocal|no vocals?|інструментал|фонограма|співай|minusovka", re.I)
+    r"off vocal|no vocals?|інструментал|фонограма|\bспівай|minusovka", re.I)
 
 # Not the studio arrangement, or not vocal-free. Words that are part of the song title are ignored.
 BAD_WORDS = re.compile(
@@ -145,7 +149,7 @@ def _find_loose(words, run):
 def artist_names(artist):
     """Every spelling of the artist to look for: full name, name without "The", aliases, each of a duo."""
     base = norm(artist)
-    names = {base}
+    names = {base, artist}
     for key in (artist.lower().strip(), base):
         names.update(ALIASES.get(key, []))
     for part in re.split(r"\s*(?:,|&| x | feat\.? | ft\.? | та | і | and | vs\.? )\s*", artist, flags=re.I):
@@ -185,9 +189,15 @@ def title_variants(title):
     return out
 
 
-def has_title(vtitle, title):
-    words = fold(vtitle)
-    for t in title_variants(title):
+def has_title(vtitle, song):
+    """Whether the video title holds the song title, or its other spelling `aka`, as whole words."""
+    words, artist = fold(vtitle), song["artist"]
+    for t in title_variants(song["title"]) + title_variants(song.get("aka", "")):
+        for name in artist_names(artist):
+            # "KOZAK SIROMAHA - Засвіт встали козаченьки" names the artist, not the song "Сіромаха".
+            i = find_run(words, name)
+            if len(t) < len(name) and find_run(name, t) >= 0 and i >= 0:
+                words = words[:i] + words[i + len(name):]
         if find_run(words, t) >= 0:
             return True
         # Two-word-plus titles may be glued or hyphenated differently ("24/02", "3AM").
@@ -246,7 +256,7 @@ def leftover(vtitle, channel, song):
 
 def judge(vtitle, channel, song, need_inst=True):
     """(ok, reason). Reasons: title, not-instrumental, russian, channel, version:<word>, other-artist:<words>."""
-    if not has_title(vtitle, song["title"]):
+    if not has_title(vtitle, song):
         return False, "title"
     if RUSSIAN_VERSION.search(vtitle) and not RUSSIAN_VERSION.search(song["title"]):
         return False, "russian"
@@ -264,6 +274,46 @@ def judge(vtitle, channel, song, need_inst=True):
     if len(title_variants(song["title"])[0]) >= 3 and not rest:
         return True, "title-only"
     return False, "other-artist:" + " ".join(rest[:5])
+
+
+# Uploads that carry the song's name but not its studio recording: another take, mix or language, altered sound.
+OTHER_TAKE = re.compile(
+    r"\b(isolated|behind the scenes|choreography|sing-?along|performance|performs?|sessions?|quarantine|show|шоу|"
+    r"tour|tv|festival|fest|фестиваль|виступ\w*|making of|story|xxv|re-?record\w*|re-?work\w*|\d+ ?(hz|hertz)|pop ?up|"
+    r"(?!album|original|single|radio|official|full|video|explicit|clean|remaster(ed)?|lyrics?|hd|hq|uncut|main|studio|cd|long|short)\w+ version|"
+    r"(?!original|album|radio|single|video|main)\w+ mix|(?!оригінальн|повн|студійн|альбомн)\w+ верс\w+)\b|#?athome\b", re.I)
+IN_BRACKETS = re.compile(r"\(([^()]*)\)|\[([^\[\]]*)\]")
+
+
+def later_take(vtitle, song):
+    """"(Trafalgar Square 2001)", "(Atlas 2026)": words with a year after the song came out mean a concert or a re-recording."""
+    for a, b in IN_BRACKETS.findall(vtitle):
+        text = a or b
+        years = [int(y) for y in re.findall(r"\b((?:19|20)\d\d)\b", text)]
+        if years and max(years) > song["year"] and not re.search(r"remaster|anniversary|edition|album|альбом|video|audio|прем", text, re.I) and leftover(text, "", song):
+            return True
+    return False
+
+
+def judge_original(vtitle, channel, song):
+    """(ok, reason) for the studio recording with vocals; reasons as in judge()."""
+    if not has_title(vtitle, song):
+        return False, "title"
+    if RUSSIAN_VERSION.search(vtitle) and not RUSSIAN_VERSION.search(song["title"]):
+        return False, "russian"
+    if not has_artist(vtitle, song["artist"]) and not any(has_artist(channel or "", a) for a in (song["artist"], song.get("feat")) if a):
+        return False, "other-artist"
+    own = set(fold(song["title"])) | set(fold(song["artist"]))
+    for pattern in (INST_WORDS, OTHER_TAKE):
+        for g in pattern.finditer(vtitle.replace("_", " ")):
+            if not set(fold(g.group(0))) <= own:
+                return False, "version:" + g.group(0).lower()
+    bad = bad_words(vtitle, song["title"], song["artist"])
+    if bad:
+        return False, "version:" + bad[0].lower()
+    if later_take(vtitle, song):
+        return False, "version:later"
+    return True, "artist"
 
 
 def penalty(vtitle, channel):

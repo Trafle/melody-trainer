@@ -1,5 +1,5 @@
 // The song list (only the rows on screen exist in the page, so a thousand songs scroll and filter at once) and a song's card.
-import { bandOf, speedClass, seconds, coverUrl, plural, SPEED_SCALE } from "./core.js";
+import { bandOf, speedClass, seconds, coverUrl, plural, search, SPEED_SCALE } from "./core.js";
 import { data, marks, mark } from "./store.js";
 import { songs, know, whyHidden } from "./pool.js";
 import { $, h, icon, open, close, setCover, shortDate, whenNext, toast } from "./ui.js";
@@ -10,7 +10,6 @@ const view = { show: "all", q: "", sort: "slow" };
 let list = [], play = () => {};
 
 const names = new Intl.Collator("uk", { sensitivity: "base", numeric: true });
-const clean = (t) => t.toLowerCase().replace(/[’ʼ`]/g, "'").trim();
 const pct = (x) => Math.round(x * 100) + " %";
 
 function matches(s, k) {
@@ -35,17 +34,17 @@ const SORT = {
 const sec = (s, k, none) => k.get(s.id)?.avgSec ?? none;
 
 function refresh() {
-  const k = know(), words = clean(view.q).split(/\s+/).filter(Boolean), hidden = view.show === "hidden";
-  list = songs.filter((s) => !!whyHidden(s) === hidden && matches(s, k.get(s.id)) && words.every((w) => s.find.includes(w)));
+  const k = know(), asked = !!view.q.trim(), hidden = view.show === "hidden";
+  list = search(songs, view.q).filter((s) => !!whyHidden(s) === hidden && matches(s, k.get(s.id)));
   const order = SORT[view.sort];
   list.sort((a, b) => order(a, b, k) || a.id - b.id);
   rows.set(list);
   const heard = songs.reduce((n, s) => n + k.has(s.id), 0);
-  $("#songsCount").textContent = view.show === "all" && !words.length ? `${heard} з ${songs.length} зіграно` : `${list.length} ${plural(list.length, "пісня", "пісні", "пісень")}`;
+  $("#songsCount").textContent = view.show === "all" && !asked ? `${heard} з ${songs.length} зіграно` : `${list.length} ${plural(list.length, "пісня", "пісні", "пісень")}`;
   const none = $("#songsEmpty");
   none.hidden = list.length > 0;
-  none.textContent = words.length ? "Нічого не знайшлося. Спробуй частину назви або виконавця." : { weak: "Слабких пісень немає. Так тримати!", fav: "Позначай пісні зірочкою, і вони будуть тут.", hidden: "Прихованих пісень немає.", new: "Усі пісні вже зіграно!" }[view.show] || "Тут поки порожньо.";
-  const all = view.show === "all" && !words.length, train = $("#trainList");
+  none.textContent = asked ? "Нічого не знайшлося. Спробуй частину назви або виконавця." : { weak: "Слабких пісень немає. Так тримати!", fav: "Позначай пісні зірочкою, і вони будуть тут.", hidden: "Прихованих пісень немає.", new: "Усі пісні вже зіграно!" }[view.show] || "Тут поки порожньо.";
+  const all = view.show === "all" && !asked, train = $("#trainList");
   $("#listDock").hidden = all || hidden || !list.length;
   train.textContent = `Тренувати ${list.length === 1 ? "цю пісню" : `ці ${list.length} ${plural(list.length, "пісню", "пісні", "пісень")}`}`;
 }
