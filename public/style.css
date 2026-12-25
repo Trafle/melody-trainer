@@ -58,7 +58,7 @@ kbd { display: none; min-width: 22px; padding: 2px 6px; border-radius: 6px; bord
 .btn.good { background: rgba(62, 207, 142, .16); color: #7be3b4; }
 .btn.small { min-height: 44px; padding: 0 16px; font-size: 15px; border-radius: 12px; }
 .btn.small .i { width: 18px; height: 18px; }
-.both { display: flex; gap: 8px; margin-top: 14px; } .both .btn { flex: 1; } .both .listen { flex: 0 1 auto; }
+.both { display: flex; gap: 8px; margin-top: 14px; } .both .btn { flex: 1 1 auto; padding-inline: 10px; white-space: nowrap; } .both .listen { flex: 0 1 auto; }
 .btn:active, .cta:active { transform: scale(.985); }
 .btn:disabled { opacity: .45; }
 .cta { width: 100%; min-height: 60px; padding: 0 20px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; font-weight: 800; color: var(--ink); background: linear-gradient(135deg, #ffd85a, #f5a623); }
@@ -294,9 +294,9 @@ main { min-width: 0; }
 .bars li > span:first-child { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bars b { text-align: right; font-variant-numeric: tabular-nums; }
 .bars .i { width: 18px; height: 18px; color: var(--accent); }
-.facts { display: grid; grid-template-columns: 1fr auto; font-size: 15px; }
-.facts dt, .facts dd { padding: 9px 0; } .facts dt { color: var(--muted); } .facts dd { font-weight: 700; text-align: right; }
-.facts > :nth-child(n + 3) { border-top: 1px solid var(--line); }
+.facts { font-size: 15px; }
+.facts > div { display: flex; justify-content: space-between; padding: 9px 0; } .facts > div + div { border-top: 1px solid var(--line); }
+.facts dt { color: var(--muted); } .facts dd { font-weight: 700; }
 .how { display: grid; gap: 10px; counter-reset: n; font-size: 14px; color: var(--muted); }
 .how li { counter-increment: n; display: flex; gap: 10px; } .how li::before { content: counter(n); color: var(--accent); font-weight: 800; }
 
@@ -408,6 +408,7 @@ dialog > footer.two { grid-template-columns: 1fr 1fr; }
   .pace { grid-template-columns: 1fr 48px; align-items: center; gap: 10px; }
 
   #stats { max-width: 1240px; padding-top: 14px; } .cards { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; } .card { grid-column: span 4; padding: 20px; } .card.wide { grid-column: span 6; } .ready-card { grid-column: span 5; } .tiles3 { grid-column: span 7; gap: 16px; } .tiles3 .tile { padding: 20px; } .tiles3 .tile b { font-size: 28px; } .spark { margin-top: auto; padding-top: 12px; } .blank { grid-column: 1 / -1 !important; } .card > .btn { width: auto; }
+  .cards .records { grid-column: 1 / -1; } .records .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; } .records .facts > div { flex-direction: column; gap: 4px; padding: 0; border: 0; } .records .facts dd { font-size: 20px; }
   #summary { max-width: 760px; }
   dialog { margin: auto; width: 480px; border-radius: 22px; padding-bottom: 20px; }
   #toast { bottom: 28px; } [data-screen=play] #toast { top: 22px; }

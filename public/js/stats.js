@@ -143,12 +143,13 @@ export function paint() {
     card(".wide", "Останні 14 днів", activity(14)),
     card(".wide", "Рівень знання", ...knowledgeBar(list)),
     card("", "Десятиліття", decadeRows(list)),
-    weak.length ? card("", "Варто повторити", h("ul.lines", null, weak.slice(0, 6).map((s) => songLine(s, h("span.num", null, pct(know().get(s.id).score))))), h("div.both", null, trainButton(`Тренувати ${weak.length > 6 ? `всі ${weak.length}` : "ці"}`, () => play({ mode: "mistakes", list: weak })), listenButton(weak, "Слабкі пісні"))) : card("", "Варто повторити", h("p", null, "Слабких пісень зараз немає.")),
+    weak.length ? card("", "Варто повторити", h("ul.lines", null, weak.slice(0, 6).map((s) => songLine(s, h("span.num", null, pct(know().get(s.id).score))))), h("div.both", null, trainButton(`Тренувати: ${weak.length}`, () => play({ mode: "mistakes", list: weak })), listenButton(weak, "Слабкі пісні"))) : card("", "Варто повторити", h("p", null, "Слабких пісень зараз немає.")),
     ...(artists.length ? [card("", "Важкі виконавці", h("ul.bars", null, artists.map(([name, a]) => h("li", null, h("span", null, name), h("span.track", null, h("i", { style: `width:${(a.ok / a.n) * 100}%` })), h("b", null, pct(a.ok / a.n)),
       h("button.ib", { type: "button", "aria-label": `Тренувати ${name}`, onclick: () => play({ mode: "free", list: a.songs, label: name, focus: "mix" }) }, icon("play"))))))] : []),
-    card("", "Рекорди", h("dl.facts", null,
-      h("dt", null, "Днів поспіль"), h("dd", null, String(streak(log))),
-      h("dt", null, "Найшвидша відповідь"), h("dd", null, Number.isFinite(fastest) ? seconds(fastest) : "—"),
-      h("dt", null, "Найкращий спринт"), h("dd", null, best ? `${best} ${plural(best, "пісня", "пісні", "пісень")}` : "—"),
-      h("dt", null, "Усього відповідей"), h("dd", null, String(log.length)))));
+    card(".records", "Рекорди", h("dl.facts", null, [
+      ["Днів поспіль", streak(log)],
+      ["Найшвидша відповідь", Number.isFinite(fastest) ? seconds(fastest) : "—"],
+      ["Найкращий спринт", best ? `${best} ${plural(best, "пісня", "пісні", "пісень")}` : "—"],
+      ["Усього відповідей", log.length],
+    ].map(([name, value]) => h("div", null, h("dt", null, name), h("dd", null, String(value)))))));
 }
