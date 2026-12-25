@@ -81,7 +81,8 @@ RU_LETTERS = re.compile(r"[ыэъё]", re.I)
 RU_WORDS = re.compile(r"\b(подпишись|подписывайтесь|тренды|минусовк\w*|минус|песн\w*|слова|текст песни|и)\b", re.I)
 # Whole channels that never give a clean backing track of the record: piano and guitar covers, a person
 # singing over karaoke, and channels that present themselves as Russian (RULE #1).
-BAD_CHANNELS = re.compile(r"piano|guitar|гітар|гитар|covers?\b|кавер|hotmelody|vovaart|us nomads|moscow|москв|russia|росси|щас спою|sputnik", re.I)
+BAD_CHANNELS = re.compile(r"piano|guitar|гітар|гитар|covers?\b|кавер|hotmelody|vovaart|us nomads|олексій артеменко|"
+                          r"moscow|москв|russia|росси|щас спою|sputnik", re.I)
 BACKING_VOCALS = re.compile(r"\bбек\b|бек-?вокал|бэк-?вокал|with back(ing|ground)? vocals?|\(back(ing)? vocals?\)", re.I)
 
 KEY_CHANGE = re.compile(r"\b(lower|higher|low|high|female|male|original) key\b|\bkey of\b|[-+]\d ?(semi|key|st)|тональн\w*|\b(male|female) version\b", re.I)
@@ -170,6 +171,11 @@ def has_artist(text, artist):
     words = fold(text)
     glued = "".join(words)
     for name in artist_names(artist):
+        if len("".join(name)) < 2:  # "ВВ" folds to the preposition "в": look for it as it is written
+            if any(len("".join(fold(a))) < 2 and re.search(rf"(?<!\w){re.escape(a)}(?!\w)", text.lower())
+                   for a in [artist.lower(), *ALIASES.get(artist.lower().strip(), [])]):
+                return True
+            continue
         if find_run(words, name) >= 0 or _find_loose(words, name) >= 0:
             return True
         if len(name) >= 2 and all(w in words for w in name) and len("".join(name)) >= 8:  # "Соловій Христина"
@@ -316,9 +322,14 @@ def judge_original(vtitle, channel, song):
     return True, "artist"
 
 
+GUIDE_MELODY = re.compile(r"\(melody\)", re.I)  # an instrument plays what the singer sings
+
+
 def penalty(vtitle, channel):
-    """Soft minus points for otherwise fine videos: changed key, Russian-language title."""
+    """Soft minus points for otherwise fine videos: changed key, Russian-language title, a guide melody."""
     p = 0.0
+    if GUIDE_MELODY.search(vtitle):
+        p += 1.0
     if KEY_CHANGE.search(vtitle):
         p += 2.0
     if RU_LETTERS.search(vtitle) or RU_WORDS.search(vtitle):

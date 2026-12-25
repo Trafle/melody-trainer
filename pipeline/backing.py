@@ -70,8 +70,8 @@ def all_candidates(songs):
     return [x for s in songs for x in candidates(s)]
 
 
-def score(song, vid, title, chan):
-    """Higher is better; None when the video can't be used."""
+def score(song, vid, title, chan, seen=False):
+    """Higher is better; None when the video can't be used. `seen`: somebody looked at it and it fits."""
     i = videos.info(vid)
     if not i.get("dur") or i.get("why"):
         return None
@@ -79,7 +79,7 @@ def score(song, vid, title, chan):
     if not m.judge(title, chan, song)[0]:
         return None  # renamed since it was indexed
     diff = i["dur"] - song["dur"]
-    if not -SHORTER <= diff <= LONGER:
+    if not seen and not -SHORTER <= diff <= LONGER:
         return None  # another arrangement, or extra footage
     s = 0.12 * -max(0, abs(diff) - 3)
     s += 2.5 if official(song, title, chan) else GOOD_CHANNELS.get(chan, 0)
@@ -95,12 +95,17 @@ def official(song, title, chan):
 
 
 def pick(song, checked):
-    """The best video, passing over those that somebody looked at and found unusable (a text in data/checked.json)."""
+    """The best video. `checked` holds what was seen by looking: a text says why a video is unusable, a number that it fits.
+
+    A video id in the song's `back` was chosen by hand and wins as long as it can be played.
+    """
     best = None
-    for v, t, ch in candidates(song):
+    if song.get("back") and videos.playable(song["back"]):
+        best = (0, song["back"])
+    for v, t, ch in [] if best else candidates(song):
         if isinstance(checked.get(v), str):
             continue
-        s = score(song, v, t, ch)
+        s = score(song, v, t, ch, v in checked)
         if s is not None and (best is None or s > best[0]):
             best = (s, v)
     if not best:
@@ -164,7 +169,7 @@ def main():
             c.dump(_index, INDEX, lines=True)
             _titles = None
             _load()
-            videos.check([v for v, _, _ in all_candidates(songs)] + [x["yt"] for x in songs if x.get("yt")])
+            videos.check([v for v, _, _ in all_candidates(songs)] + [x[k] for x in songs for k in ("yt", "back") if x.get(k)])
     except c.QuotaExceeded:
         print("YouTube quota reached while indexing")
     for x in songs:

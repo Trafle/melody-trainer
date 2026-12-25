@@ -69,7 +69,7 @@ def row(x, back, chorus, checked):
 def main():
     pool = c.load("pool.json")
     back, chorus, checked = c.load("backing.json"), c.load("chorus.json"), c.load("checked.json")
-    songs = [x for x in pool if not x.get("wait") and not x.get("drop")]
+    songs = [x for x in pool if not any(x.get(k) for k in ("wait", "drop", "same"))]
     rows, silent = [], []
     for region in ("ua", "world"):
         side = sorted((x for x in songs if x["region"] == region), key=lambda x: (x["rank"], x["id"]))
