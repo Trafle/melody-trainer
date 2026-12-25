@@ -20,7 +20,7 @@ let summary = null, loaded = false;
 // ---------- navigation ----------
 const SCREENS = { home: { paint: paintHome }, play: {}, summary: { paint: paintSummary }, songs: { paint: list.paint }, stats: { paint: stats.paint } };
 let screen = "", scrollAt = {}, origin = "home"; // origin: where the current game was started from
-const go = (name) => { const hash = name === "home" ? "#/" : "#/" + name; if (location.hash === hash || (name === "home" && !location.hash)) route(); else location.hash = hash; };
+const go = (name) => { const hash = name === "home" ? "#/" : "#/" + name; if ((location.hash || "#/") !== hash) history.pushState(null, "", hash); route(); };
 
 function route() {
   let name = location.hash.replace(/^#\/?/, "") || "home";
@@ -175,7 +175,7 @@ document.addEventListener("keydown", (e) => {
   const typing = e.target.matches?.("input[type=search], input[type=text], select, input[type=range]");
   if (typing) { if (e.key === "Escape") e.target.blur(); return; }
   if (e.key === "?" ) { e.preventDefault(); return open("keys"); }
-  if (e.code === "Slash" || e.key === "/") { e.preventDefault(); if (screen !== "songs") go("songs"); return requestAnimationFrame(list.focusSearch); }
+  if (e.code === "Slash" || e.key === "/") { e.preventDefault(); if (screen !== "songs") go("songs"); return list.focusSearch(); }
   // A control reached with Tab does its own thing on Enter and Space.
   const own = (e.key === "Enter" || e.key === " ") && e.target.closest?.("button, a, input, summary") && e.target.matches(":focus-visible");
   if (screen === "play") { if (!own && !e.repeat && play.key(e)) e.preventDefault(); else if (e.repeat && !own) e.preventDefault(); return; }

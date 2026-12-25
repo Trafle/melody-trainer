@@ -7,12 +7,14 @@ const env = setup(), { it, start } = env;
 const trouble = (p) => p.waitForSelector("#veil.trouble");
 
 describe("trouble", { concurrency: 4 }, () => {
-  it("a removed video gives way to another recording and is remembered", { yt: { dead: file.songs.filter((r) => r.k).map((r) => r.k[0]) } }, async (d) => {
-    const p = await d.open(env.site.url);
-    await p.click("#startBtn");
-    await p.waitForFunction(() => document.querySelector("#veil").classList.contains("trouble") || !document.querySelector("#yesBtn").disabled);
-    const dead = Object.keys(await p.evaluate(() => JSON.parse(localStorage.getItem("gm-dead") || "{}")));
-    assert.ok(dead.length > 0 && dead.every((v) => file.songs.some((r) => r.k?.[0] === v)));
+  const song = file.songs.find((r) => r.k && r.o && r.v >= 8000); // it has a backing track and an intro
+  it("a removed video gives way to another recording and is remembered", { yt: { dead: [song.k[0]] } }, async (d) => {
+    const p = await d.open(env.site.url + "#/songs");
+    await p.fill("#songSearch", `${song.t} ${song.a}`);
+    await p.click("#trainList");
+    await music(p);
+    assert.equal(await p.evaluate(() => window.__yt.log.filter((x) => x.state === 1 && !x.muted).pop().vid), song.o);
+    assert.deepEqual(Object.keys(await p.evaluate(() => JSON.parse(localStorage.getItem("gm-dead")))), [song.k[0]]);
   });
 
   it("when nothing plays, it says so instead of skipping songs forever", { yt: { dead: "all" } }, async (d) => {

@@ -1,5 +1,6 @@
 {
   "private": true,
+  "type": "module",
   "scripts": {
     "start": "python3 -m http.server -d public 8000",
     "songs": "python3 pipeline/backing.py --offline && python3 pipeline/chorus.py && python3 pipeline/finalize.py && node tools/stamp.mjs",

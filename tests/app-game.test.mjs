@@ -10,8 +10,9 @@ describe("game", { concurrency: 4 }, () => {
     const p = await start(d);
     assert.equal(await p.locator("#yesBtn").isDisabled(), true);
     await music(p);
-    const [[vid, at]] = await playing(p), row = file.songs.find((r) => r.k?.[0] === vid);
-    assert.ok(row && at >= Math.floor(row.k[1][0]) && at <= row.k[1][0] + 2, "plays a backing track from its chorus");
+    const [[vid, at]] = await playing(p), row = file.songs.find((r) => r.k?.[0] === vid || r.o === vid);
+    if (row.k) assert.ok(vid === row.k[0] && at >= Math.floor(row.k[1][0]) && at <= row.k[1][0] + 2, "plays the backing track from its chorus");
+    else assert.ok(at * 1000 < row.v || row.b.some(([from, to]) => at * 1000 >= from - 1000 && at * 1000 < to), "plays a part of the original without singing");
     await p.waitForTimeout(700);
     await p.click("#yesBtn");
     await answered(p);
@@ -60,7 +61,7 @@ describe("game", { concurrency: 4 }, () => {
     assert.equal((await saved(p)).log[0].ok, false);
   });
 
-  it("sprint stops by itself after 60 seconds of music", {}, async (d) => {
+  for (const cap of [-1, 3]) it(`sprint stops by itself after 60 seconds of music${cap > 0 ? ", also when a clip is short" : ""}`, { saved: { ...progress(), settings: { cap } } }, async (d) => {
     const p = await d.ctx.newPage();
     await p.clock.install();
     await p.goto(env.site.url);

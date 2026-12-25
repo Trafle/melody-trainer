@@ -1,6 +1,6 @@
 // Keeps the whole app on the device, so it opens at once and also without internet (music still needs YouTube).
 // The version and the list are written by `node tools/stamp.mjs`: run it after any change in public/.
-const VERSION = "c36a01d9357b";
+const VERSION = "05a057f87f1e";
 const FILES = ["./", "fonts/manrope.woff2", "fonts/unbounded.woff2", "icon-192.png", "icon.svg", "js/app.js", "js/config.js", "js/core.js", "js/play.js", "js/player.js", "js/pool.js", "js/songs.js", "js/stats.js", "js/store.js", "js/sync.js", "js/ui.js", "manifest.webmanifest", "songs.min.json", "style.css"];
 const CACHE = "vmm-" + VERSION;
 

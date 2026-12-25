@@ -19,7 +19,11 @@ for (const id of ["tally", "streak", "clock", "veil", "veilText", "veilBtn", "sp
 const P = new Player(["yt0", "yt1"], {
   change: paintPause,
   started: onStarted,
-  finished: () => { if (S?.item.phase === "guess") veil("still", "Хто це?"); else if (S?.mode === "listen") advance(); },
+  finished: () => {
+    if (S?.item.phase !== "guess") { if (S?.mode === "listen") advance(); }
+    else if (S.mode === "sprint") P.replay(); // a short part goes round, so the minute doesn't stand still
+    else veil("still", "Хто це?");
+  },
   failed: onFailed,
   spoiled: onSpoiled,
   blocked: () => veil("tap", "Торкнись тут, щоб увімкнути звук"),
