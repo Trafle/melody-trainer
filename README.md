@@ -31,6 +31,7 @@ song, `play.js` the game, `store.js` the saved progress, `sync.js` the account.
 | `yt` | the original recording |
 | `back` | the backing track, when the automatic choice is wrong |
 | `chorus` | second of the original where the chorus starts, when the automatic choice is wrong |
+| `ytChorus` | the same for the `yt` video, when it is a music video that tells a story before the music |
 | `vocalMs`, `breaks`, `hook` | where nobody sings on the original, and which of those parts is the riff |
 | `wait`, `drop`, `same` | not published: nothing to play yet, why it was removed, the id it is a duplicate of |
 

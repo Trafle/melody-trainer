@@ -70,6 +70,15 @@ describe("trouble", { concurrency: 4 }, () => {
     await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); await music(p);
   });
 
+  it("a video that the browser lets play only without sound waits for a tap as well", { yt: { quiet: true } }, async (d) => {
+    const p = await start(d);
+    await p.waitForSelector("#veil.tap");
+    assert.equal(await text(p, "#timer"), "0,0");
+    await p.evaluate(() => window.__yt.players.find((x) => x.vid).tap());
+    await music(p);
+    assert.equal(await text(p, "#pauseBtn"), "Пауза");
+  });
+
   it("the app's own play button gives that tap too", { yt: { blocked: true } }, async (d) => {
     const p = await start(d);
     await p.waitForSelector("#veil.tap");
@@ -123,6 +132,20 @@ describe("trouble", { concurrency: 4 }, () => {
     await p.waitForTimeout(700);
     await sound(p); await music(p);
     assert.equal(await text(p, "#pauseBtn"), "Пауза");
+  });
+
+  it("on a slow phone the clock doesn't run before the next song is really heard", { yt: { lag: 600 } }, async (d) => {
+    const p = await start(d);
+    await p.evaluate(() => {
+      const veil = document.querySelector("#veil"), early = window.__early = [];
+      new MutationObserver(() => {
+        const shown = window.__yt.players[document.querySelector("#yt1").classList.contains("on") ? 1 : 0];
+        if (veil.classList.contains("on") && (shown.state !== 1 || shown.muted)) early.push([shown.state, shown.muted, shown.at]);
+      }).observe(veil, { attributes: true });
+    });
+    for (let i = 0; i < 6; i++) { await music(p); await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); }
+    await music(p); await sound(p);
+    assert.deepEqual(await p.evaluate(() => window.__early), []);
   });
 
   it("the pause button follows quick taps and YouTube's own controls", { yt: { lag: 100 } }, async (d) => {

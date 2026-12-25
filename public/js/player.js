@@ -75,7 +75,7 @@ export class Player {
   _reset() {
     this.started = this.free = this.cut = false;
     this.heard = this.since = this.soughtAt = 0;
-    clearTimeout(this.watch); clearTimeout(this.slow);
+    clearTimeout(this.watch); clearTimeout(this.slow); clearTimeout(this.ear);
   }
   _show(slot) { this.active = slot; for (const s of this.slots) s.el.classList.toggle("on", s === slot); }
 
@@ -97,7 +97,7 @@ export class Player {
       if (next.primed && Math.abs(next.yt.getCurrentTime() - clip.start) > 0.7) this._seek(next, clip.start);
       next.yt.playVideo(); // whatever its state: the pause may still be on its way, and with data saving on nothing starts muted
       next.primed = next.priming = false; next.clip = clip;
-      if (next.state === PLAYING) this._state(next, PLAYING);
+      this._listen(next);
     } else if (this.active.vid === clip.vid && this.active.state >= 0) {
       this.active.clip = clip;
       this._seek(this.active, clip.start);
@@ -106,13 +106,22 @@ export class Player {
     } else this._load(this.active, clip);
     // YouTube reports a refusal itself (onAutoplayBlocked); this is for browsers where it doesn't. Once there has been
     // sound, silence rather means a slow network, and giving up on the second player would only make it slower.
-    this.watch = setTimeout(() => { if (!this.started && ![PLAYING, BUFFERING].includes(this.active.state)) this._refused(); }, this.slots.some((s) => s.heard) ? SLOW_WAIT : START_WAIT);
+    this.watch = setTimeout(() => { if (!this.started && (this.active.yt.isMuted() || ![PLAYING, BUFFERING].includes(this.active.state))) this._refused(); }, this.slots.some((s) => s.heard) ? SLOW_WAIT : START_WAIT);
+  }
+
+  /** The player that got its turn already plays, but the sound isn't on yet: YouTube carries out commands a little later,
+   *  or the browser allowed the video only without sound. The clip starts when it can be heard, and no news comes of that. */
+  _listen(slot) {
+    clearTimeout(this.ear);
+    if (slot !== this.active || this.started || slot.state !== PLAYING) return;
+    if (slot.yt.getPlayerState() === PLAYING && !slot.yt.isMuted()) this._state(slot, PLAYING);
+    else this.ear = setTimeout(() => this._listen(slot), 50);
   }
 
   _sound(slot) { slot.yt.unMute(); slot.yt.setVolume(this.volume); }
   _seek(slot, t) { this.soughtAt = performance.now(); slot.yt.seekTo(t, true); }
   _load(slot, clip) {
-    Object.assign(slot, { vid: clip.vid, clip, primed: false, priming: false });
+    Object.assign(slot, { vid: clip.vid, clip, primed: false, priming: false, state: -1 }); // the old video's state means nothing now
     this._sound(slot);
     slot.yt.loadVideoById({ videoId: clip.vid, startSeconds: clip.start });
   }
@@ -133,7 +142,7 @@ export class Player {
     if (!clip || !this.canPrime) return;
     const s = this.slots.find((x) => x !== this.active);
     if (s.vid === clip.vid && (s.primed || s.priming)) return;
-    Object.assign(s, { vid: clip.vid, clip, primed: false, priming: true });
+    Object.assign(s, { vid: clip.vid, clip, primed: false, priming: true, state: -1 });
     s.yt.mute();
     s.yt.loadVideoById({ videoId: clip.vid, startSeconds: clip.start });
   }
@@ -147,6 +156,7 @@ export class Player {
       if (slot.priming) { slot.priming = false; slot.primed = true; slot.yt.seekTo(slot.clip.start, true); }
       return;
     }
+    if (state === PLAYING && !this.started && slot.yt.isMuted()) return this._listen(slot);
     const now = performance.now();
     if (state === PLAYING) {
       this.since ||= now;

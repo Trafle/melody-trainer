@@ -51,14 +51,15 @@ def row(x, back, chorus, checked):
     if x.get("yt") and videos.playable(x["yt"]) is not False:
         r["o"] = x["yt"]
         if chorus:
-            r["s"] = chorus[0]
-        if x.get("vocalMs"):
+            r["s"] = x.get("ytChorus", chorus[0])
+        alike = "ytChorus" not in x  # else the music starts later in the video, and the other times don't fit it
+        if alike and x.get("vocalMs"):
             r["v"] = x["vocalMs"]
-        if x.get("breaks"):
+        if alike and x.get("breaks"):
             r["b"] = x["breaks"]
             if "hook" in x:
                 r["h"] = x["hook"]
-    quiet = x.get("vocalMs", 0) >= 6000 or any(b - a >= 6000 for a, b in x.get("breaks", []))
+    quiet = r.get("v", 0) >= 6000 or any(b - a >= 6000 for a, b in r.get("b", []))
     return r if "k" in r or ("o" in r and quiet) else None
 
 

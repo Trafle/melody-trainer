@@ -90,13 +90,18 @@ function advance() {
 }
 
 function play(clip) {
-  if (S.item.phase === "guess") veil("load", "Завантажую…"); else veil("off");
+  if (S.item.phase === "guess") veil("load", ""); else veil("off"); // a prepared song sounds at once: no words for that moment
   if (asleep) { onReturn = () => play(clip); return; }
   clearTimeout(lateTimer);
-  lateTimer = setTimeout(offerSkip, IMPATIENT);
+  lateTimer = setTimeout(late, IMPATIENT);
   P.play(clip).catch(() => trouble("Не вдалося з’єднатися з YouTube"));
 }
 
+/** It takes long enough to notice. */
+function late() {
+  if (S?.item.phase === "guess" && !P.started && ui.veil.classList.contains("load")) veil("load", "Завантажую…");
+  offerSkip();
+}
 /** Until something is heard, the left button leaves the song without a score. */
 function offerSkip() { if (S?.item.phase === "guess" && !heard()) button(ui.noBtn, "Пропустити", ""); }
 
