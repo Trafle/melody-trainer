@@ -1,7 +1,7 @@
 // Stands in for YouTube's IFrame API in the tests: the same calls and events, with delays set through window.__yt.
 // As with the real one, commands reach the video and news about it comes back a little later (`lag`, one way).
 (() => {
-  const cfg = window.__yt = { ready: 80, lag: 15, think: 0, load: 250, seek: 60, dead: [], blocked: false, mutedBlocked: false, seekPlays: false, length: 215, log: [], players: [], ...window.__yt };
+  const cfg = window.__yt = { ready: 80, lag: 15, think: 0, load: 250, seek: 60, dead: [], blocked: false, mutedBlocked: false, quiet: false, seekPlays: false, length: 215, log: [], players: [], ...window.__yt };
   const ENDED = 0, PLAYING = 1, PAUSED = 2, BUFFERING = 3;
   const later = (f) => setTimeout(f, cfg.lag);
 
@@ -24,6 +24,7 @@
       this.set(BUFFERING);
       this.after(ms, () => {
         this.loading = false;
+        if (!this.muted && cfg.quiet) this.muted = true; // sound isn't allowed, so it plays without it and offers a button
         if (this.muted ? cfg.mutedBlocked : cfg.blocked) { this.set(-1); this.tell("onAutoplayBlocked"); } else this.set(PLAYING);
       });
     }
@@ -46,8 +47,8 @@
       this.at = t;
       if (goesOn) this.begin(cfg.seek); else this.tell("");
     }
-    mute() { this.muted = true; }
-    unMute() { this.muted = false; }
+    mute() { this.muted = true; this.tell(""); }
+    unMute() { this.muted = false; this.tell(""); }
     setVolume(v) { this.volume = v; }
   }
 
@@ -58,22 +59,24 @@
       this.el.id = host.id;
       this.el.style.cssText = "background:linear-gradient(135deg,#234,#533);position:absolute;inset:0;width:100%;height:100%";
       host.replaceWith(this.el);
-      this.known = { at: 0, moving: false, t: 0 };
+      this.known = { at: 0, moving: false, t: 0, state: -1, muted: false };
       this.video = new Video((event, data) => {
-        const known = { at: this.video.now(), moving: this.video.state === PLAYING, t: performance.now() };
+        const { state, muted } = this.video, known = { at: this.video.now(), moving: state === PLAYING, t: performance.now(), state, muted };
         later(() => { this.known = known; events[event]?.({ data, target: this }); });
       });
       cfg.players.push(this.video);
       setTimeout(() => events.onReady?.({ target: this }), cfg.ready);
     }
     getCurrentTime() { const { at, moving, t } = this.known; return moving ? Math.min(cfg.length, at + (performance.now() - t) / 1000) : at; }
+    getPlayerState() { return this.known.state; }
+    isMuted() { return this.known.muted; }
     getIframe() { return this.el; }
   }
   for (const name of ["loadVideoById", "playVideo", "pauseVideo", "seekTo", "mute", "unMute", "setVolume"])
     Player.prototype[name] = function (...args) { later(() => this.video[name](...args)); };
 
   /** The person taps YouTube's own play button. */
-  Video.prototype.tap = function () { cfg.blocked = false; this.begin(50); };
+  Video.prototype.tap = function () { if (cfg.quiet) { cfg.quiet = false; return this.unMute(); } cfg.blocked = false; this.begin(50); };
 
   window.YT = { Player };
   setTimeout(() => window.onYouTubeIframeAPIReady?.(), 0);

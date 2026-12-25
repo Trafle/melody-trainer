@@ -18,6 +18,8 @@ SONGS = LIST["songs"]
 POOL = {x["id"]: x for x in c.load("pool.json")}
 VIDEO = re.compile(r"[\w-]{11}")
 KEYS = set("iatfycpwovbhskq")
+# Originals longer or shorter than the recording only at the end: the words were seen to start at the same second.
+SAME_START = {3707769712, 1707251617, 1707251677, 2145052007, 2855747002, 2991970771}
 
 
 def name(s):
@@ -50,6 +52,14 @@ class Songs(unittest.TestCase):
                 v, starts = s["k"]
                 self.assertTrue(starts and starts == sorted(set(starts)) or len(starts) == 2, name(s))
                 self.assertTrue(all(0 <= t <= videos.info(v)["dur"] - 15 for t in starts), (name(s), starts))
+            if s.get("o"):
+                self.assertTrue(0 <= s.get("s", 0) <= videos.info(s["o"])["dur"] - 15, name(s))
+                self.assertTrue(all(b / 1000 <= videos.info(s["o"])["dur"] for _, b in s.get("b", [])), name(s))
+
+    def test_originals_are_as_long_as_the_recording(self):
+        # else the seconds of the chorus and of the parts without singing, known from the recording, don't fit the video
+        off = [s for s in SONGS if s.get("o") and abs(videos.info(s["o"])["dur"] - POOL[s["i"]]["dur"]) > 3]
+        self.none([name(s) for s in off if s["i"] not in SAME_START and (POOL[s["i"]].get("ytChorus") != s["s"] or {"v", "b"} & set(s))], "another version")
 
     def test_nobody_appears_twice(self):
         for what, keys in (("id", [s["i"] for s in SONGS]), ("song", [(m.fold(s["a"]), m.title_variants(s["t"])[0]) for s in SONGS]),
