@@ -67,6 +67,11 @@ class Songs(unittest.TestCase):
         self.none([name(s) for s in SONGS if s["i"] in never["songs"] or m.artist_names(s["a"]) & banned
                    or any(m.artist_names(g) & banned for g in s.get("f", "").split(","))], "never to be added")
 
+    def test_the_list_for_old_copies_holds_nothing_removed(self):
+        ids = {s["i"] for s in SONGS}
+        with open(os.path.join(ROOT, "public", "songs.json"), encoding="utf-8") as f:
+            self.none([x["title"] for x in json.load(f) if x["id"] not in ids], "removed from the new list")
+
     def test_titles_are_clean(self):
         self.none([name(s) for s in SONGS if re.search(r"\b(feat|ft)\b\.?|remaster|\blive\b(?! forever)|radio edit|remix|\(.*верс", s["t"], re.I)], "leftovers in the title")
         self.none([name(s) for s in SONGS if re.search("[a-z]", s["t"], re.I) and re.search("[а-яіїєґ]", s["t"], re.I)
