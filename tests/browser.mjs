@@ -98,5 +98,6 @@ export const text = (p, sel) => p.locator(sel).innerText();
 export const title = (p) => text(p, "#ansTitle");
 export const answered = (p) => p.waitForSelector("#answer:not([hidden])");
 /** What is heard now: [[video, second], …]. */
-export const playing = (p) => p.evaluate(() => window.__yt.players.filter((x) => x.state === 1 && !x.muted).map((x) => [x.vid, Math.round(x.getCurrentTime())]));
+export const playing = (p) => p.evaluate(() => window.__yt.players.filter((x) => x.state === 1 && !x.muted).map((x) => [x.vid, Math.round(x.now())]));
+export const silence = (p) => p.waitForFunction(() => !window.__yt.players.some((x) => x.state === 1 && !x.muted), null, { timeout: 1000 });
 export const sound = (p) => p.waitForFunction(() => window.__yt.players.some((x) => x.state === 1 && !x.muted));

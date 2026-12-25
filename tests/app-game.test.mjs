@@ -1,7 +1,7 @@
 // The game in a real browser: answering, going on, sprint, parts of a song, listening, keyboard.
 import { describe } from "node:test";
 import assert from "node:assert/strict";
-import { setup, saved, music, sound, answer, progress, text, title, answered, playing, file } from "./browser.mjs";
+import { setup, saved, music, sound, silence, answer, progress, text, title, answered, playing, file } from "./browser.mjs";
 
 const env = setup(), { it, start } = env;
 
@@ -106,7 +106,7 @@ describe("game", { concurrency: 4 }, () => {
     await music(p);
     const [[vid, at]] = await playing(p);
     await p.click("#otherBtn");
-    await p.waitForFunction(([vid, at]) => window.__yt.players.some((x) => x.state === 1 && !x.muted && (x.vid !== vid || Math.abs(x.getCurrentTime() - at) > 5)), [vid, at]);
+    await p.waitForFunction(([vid, at]) => window.__yt.players.some((x) => x.state === 1 && !x.muted && (x.vid !== vid || Math.abs(x.now() - at) > 5)), [vid, at]);
     await p.click("#yesBtn"); await answered(p);
     const s = await saved(p), { id, replays } = s.log[0];
     assert.ok(s.songs[id].clip && s.songs[id].clip !== "c", JSON.stringify(s.songs));
@@ -117,8 +117,8 @@ describe("game", { concurrency: 4 }, () => {
     const p = await start(d, "Помилки"), row = file.songs.find((r) => r.k && r.o);
     await music(p);
     await p.click("#pauseBtn");
-    assert.deepEqual(await playing(p), []);
-    assert.equal(await text(p, "#veilText"), "Пауза");
+    await silence(p);
+    await p.waitForFunction(() => document.querySelector("#veilText").textContent === "Пауза");
     await p.click("#pauseBtn"); await music(p);
     const swipe = (dx) => p.evaluate((dx) => {
       const el = document.querySelector("#play .deck"), at = (x) => new Touch({ identifier: 1, target: el, clientX: x, clientY: 150 });
@@ -151,14 +151,14 @@ describe("game", { concurrency: 4 }, () => {
     const p = await start(d);
     await music(p);
     await p.click("#moreBtn");
-    assert.deepEqual(await playing(p), []);
+    await silence(p);
     await p.keyboard.press("Escape"); await sound(p);
     const on = (screen) => p.waitForFunction((s) => document.body.dataset.screen === s, screen);
     await p.goBack(); await on("home");
-    assert.deepEqual(await playing(p), []);
+    await silence(p);
     await p.click("#resumeBtn"); await sound(p);
     await p.click('[data-nav="songs"]'); await on("songs");
-    assert.deepEqual(await playing(p), []);
+    await silence(p);
     await p.click('[data-nav="home"]'); await sound(p);
   });
 
@@ -198,7 +198,7 @@ describe("game", { concurrency: 4 }, () => {
     await p.keyboard.press("Enter"); await music(p);
     await p.keyboard.press("ArrowRight"); await answered(p);
     await p.keyboard.press("ArrowRight"); await music(p);
-    await p.keyboard.press("p"); assert.deepEqual(await playing(p), []);
+    await p.keyboard.press("p"); await silence(p);
     await p.keyboard.press("p"); await music(p);
     await p.keyboard.press("ArrowLeft"); await answered(p);
     await p.keyboard.press("z"); // back to "вгадав"

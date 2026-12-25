@@ -1,7 +1,7 @@
 // What can go wrong: dead videos, no YouTube, no internet, no sound without a tap, no song list.
 import { describe } from "node:test";
 import assert from "node:assert/strict";
-import { setup, saved, music, text, answered, file } from "./browser.mjs";
+import { setup, saved, music, sound, silence, text, answered, file } from "./browser.mjs";
 
 const env = setup(), { it, start } = env;
 const trouble = (p) => p.waitForSelector("#veil.trouble");
@@ -78,12 +78,37 @@ describe("trouble", { concurrency: 4 }, () => {
     const begin = await p.evaluate(() => window.__yt.log.find((x) => x.player === 1 && x.state === 1).at);
     await p.waitForTimeout(1000);
     await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); await music(p);
-    assert.ok(Math.abs(await p.evaluate(() => window.__yt.players[1].getCurrentTime()) - begin) < 0.8);
+    assert.ok(Math.abs(await p.evaluate(() => window.__yt.players[1].now()) - begin) < 0.8);
+  });
+
+  it("going on while the second player is just being stopped doesn't leave the next song paused", { yt: { lag: 150 } }, async (d) => {
+    const p = await start(d);
+    await music(p);
+    await p.waitForFunction(() => window.__yt.log.some((x) => x.player === 1 && x.state === 1)); // the page learns of it 150 ms later and stops it, which takes 150 ms again
+    await p.waitForTimeout(200);
+    await p.evaluate(() => { document.querySelector("#yesBtn").click(); document.querySelector("#yesBtn").click(); });
+    await p.waitForTimeout(700);
+    await sound(p); await music(p);
+    assert.equal(await text(p, "#pauseBtn"), "Пауза");
+  });
+
+  it("the pause button follows quick taps and YouTube's own controls", { yt: { lag: 100 } }, async (d) => {
+    const p = await start(d), tap = (n) => p.evaluate((n) => { while (n--) document.querySelector("#pauseBtn").click(); }, n);
+    await music(p);
+    await tap(2); await p.waitForTimeout(700);
+    await sound(p); assert.equal(await text(p, "#pauseBtn"), "Пауза");
+    await tap(3); await p.waitForTimeout(700);
+    await silence(p); assert.equal(await text(p, "#pauseBtn"), "Грати"); assert.equal(await text(p, "#veilText"), "Пауза");
+    await tap(1); await music(p); await p.click("#yesBtn"); await answered(p); await p.waitForTimeout(700);
+    await p.evaluate(() => window.__yt.players[0].pauseVideo()); // the person stops the video itself
+    await p.waitForFunction(() => document.querySelector("#pauseBtn").textContent.trim() === "Грати");
+    await tap(1); await sound(p);
   });
 
   it("a slow network isn't taken for a refusal: both players stay in use", {}, async (d) => {
     const p = await start(d);
     await music(p);
+    await p.waitForFunction(() => window.__yt.players[1]?.vid);
     await p.evaluate(() => { window.__yt.think = 4500; });
     await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); await music(p); // this one was buffered before
     await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); // this one wasn't
