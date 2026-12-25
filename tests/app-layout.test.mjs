@@ -45,7 +45,11 @@ describe("lists and layout", { concurrency: 4 }, () => {
     await p.evaluate(() => { const list = document.querySelector("#history"); for (let i = 0; i < 40; i++) list.append(list.firstElementChild.cloneNode(true)); }); // a long session
     await seen("#answer", "#video", "#noBtn", "#yesBtn", "#otherBtn"); await fits();
     await p.click("#endBtn"); await seen("#againBtn"); await noSideScroll();
-    for (const screen of ["songs", "stats"]) { await p.click(`[data-nav="${screen}"]`); await noSideScroll(); }
+    await p.click('[data-nav="songs"]'); await noSideScroll();
+    assert.ok((await p.locator("#songList .gauge").first().boundingBox()).width >= 60, "the speed bar is there");
+    await p.click('[data-nav="stats"]'); await p.waitForSelector(".tiles3 .tile"); await noSideScroll();
+    const tiles = await p.locator(".tiles3 .tile").evaluateAll((all) => all.map((e) => e.getBoundingClientRect().y));
+    assert.ok(tiles.length === 3 && new Set(tiles).size === 1, "three numbers side by side");
     await p.click('[data-nav="home"]'); await p.click('.mode:has-text("4 варіанти")'); await p.click("#startBtn"); await music(p);
     await seen("#options button:last-child", "#pauseBtn"); await fits();
     await p.locator("#options button").first().click(); await answered(p); await seen("#answer", "#yesBtn"); await fits(); await longest(); await fits();

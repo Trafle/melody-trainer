@@ -89,7 +89,7 @@ function buildRow(s, i) {
   const k = know().get(s.id), why = view.show === "hidden" ? whyHidden(s) : "";
   const img = h("img", { alt: "", loading: "lazy", decoding: "async", width: 48, height: 48 });
   setCover(img, s.cover && coverUrl(s.cover, 120));
-  const speed = h("i.bar." + (k ? speedClass(k.avgSec) : "k0"), null, h("i", { style: `transform:scaleX(${k ? Math.max(0.02, 1 - k.avgSec / SPEED_SCALE) : 0})` }));
+  const speed = h("i.gauge." + (k ? speedClass(k.avgSec) : "k0"), null, h("i", { style: `transform:scaleX(${k ? Math.max(0.02, 1 - k.avgSec / SPEED_SCALE) : 0})` }));
   return h("li", { "aria-setsize": list.length, "aria-posinset": i + 1 }, h("button.song", { type: "button", "data-i": i, onclick: () => showSong(s) },
     img,
     h("span.names", null, h("b", null, s.title), h("small", null, s.artist)),
@@ -114,7 +114,7 @@ export function showSong(s) {
     h("div.song-top", null, img, h("div", null, h("h3", null, s.title), h("p", null, s.artist + (s.feat ? ` і ${s.feat}` : "")), h("small", null, [s.year, s.world ? "світова" : "українська"].filter(Boolean).join(" · ")))),
     ...(why ? [h("p.note", null, { off: "Цю пісню прибрано з гри.", bad: "Позначено, що в записі чути слова або це інша пісня. Іншого запису поки немає.", gone: "Зараз у YouTube немає запису, який можна тут увімкнути." }[why])] : []),
     ...(k ? [h("div.tiles", null, tile("Знання", pct(k.score)), tile("Середній час", pace(k)), tile("Вгадано", `${k.ok} з ${k.n}`), tile("Повторення", k.due <= Date.now() ? "зараз" : whenNext(k.due)))] : [h("p.note", null, "Цієї пісні в грі ще не було.")]),
-    ...(answers.length ? [h("ol.answers", { "aria-label": "Останні відповіді, від давніших" }, answers.map((l) => h("li." + (l.ok ? "ok" : "miss"), { title: `${shortDate(l.t)}: ${l.ok ? "вгадано за " + seconds(l.ms || 0) : "не вгадано"}` },
+    ...(answers.length > 1 ? [h("ol.answers", { "aria-label": "Останні відповіді, від давніших" }, answers.map((l) => h("li." + (l.ok ? "ok" : "miss"), { title: `${shortDate(l.t)}: ${l.ok ? "вгадано за " + seconds(l.ms || 0) : "не вгадано"}` },
       h("i", { style: `height:${l.ok ? Math.max(8, 100 - Math.min(5, (l.ms || 4000) / 1000) * 18) : 8}%` }), h("small", null, l.ok ? seconds(l.ms || 0).replace(" с", "") : "✗"))))] : []),
     h("div.menu", null,
       ...(why === "gone" || why === "bad" ? [] : [act("play", "Слухати", () => go({ mode: "listen", list: [s], label: "Прослуховування" }))]),

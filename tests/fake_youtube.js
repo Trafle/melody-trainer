@@ -40,7 +40,11 @@
       if (this.state === ENDED) this.at = 0;
       this.begin(this.state === PAUSED ? 10 : 50);
     }
-    pauseVideo() { if (this.state === PLAYING || this.state === BUFFERING) { this.turn++; this.loading = false; this.set(PAUSED); } }
+    pauseVideo() {
+      if (this.loading && cfg.deaf) return;
+      if (this.loading) { this.turn++; this.loading = false; this.set(-1); } // before its first frame a pause calls the start off (seen on YouTube)
+      else if (this.state === PLAYING || this.state === BUFFERING) { this.turn++; this.set(PAUSED); }
+    }
     seekTo(t) {
       const goesOn = this.state === PLAYING || (cfg.seekPlays && this.state === PAUSED);
       if (goesOn) this.set(BUFFERING);

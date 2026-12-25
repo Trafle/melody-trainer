@@ -144,7 +144,7 @@
         <button type="button" id="moreBtn"><svg class="i"><use href="#i-dots"/></svg><span>Ще</span></button>
       </div>
     </div>
-    <aside class="trail"><h2>Ця сесія</h2><ol class="rows" id="history"></ol></aside>
+    <aside class="trail"><h2 id="trailH">Ця сесія</h2><ol id="history" data-empty="Зіграні пісні збиратимуться тут."></ol></aside>
   </section>
 
   <!-- Session summary -->
@@ -164,7 +164,7 @@
         <label class="sort"><span class="sr">Порядок</span><select id="songSort">
           <option value="slow">Спершу повільні</option><option value="fast">Спершу швидкі</option><option value="due">Час повторити</option>
           <option value="pop">Найвідоміші</option><option value="artist">Виконавець А–Я</option><option value="year">За роком</option>
-        </select></label></header>
+        </select><svg class="i"><use href="#i-next"/></svg></label></header>
       <label class="search"><svg class="i"><use href="#i-find"/></svg><span class="sr">Пошук</span><input id="songSearch" type="search" placeholder="Пісня або виконавець" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
       <form class="chips" id="songFilter" aria-label="Показати"></form>
     </div>

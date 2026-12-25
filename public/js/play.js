@@ -15,7 +15,7 @@ const DOUBLE_TAP = 350, IMPATIENT = 700; // a second tap this soon belongs to th
 let S = null; // the current game
 let leave = () => {}, showSong = () => {};
 const ui = {};
-for (const id of ["tally", "streak", "clock", "veil", "veilText", "veilBtn", "speed", "timer", "hint", "last", "guess", "answer", "cover", "ansTitle", "ansArtist", "verdict", "after", "favBtn", "options", "duo", "noBtn", "yesBtn", "fill", "pauseBtn", "replayBtn", "otherBtn", "moreBtn", "history", "menuBody"]) ui[id] = $("#" + id);
+for (const id of ["tally", "streak", "clock", "veil", "veilText", "veilBtn", "speed", "timer", "hint", "last", "guess", "answer", "cover", "ansTitle", "ansArtist", "verdict", "after", "favBtn", "options", "duo", "noBtn", "yesBtn", "fill", "pauseBtn", "replayBtn", "otherBtn", "moreBtn", "history", "trailH", "menuBody"]) ui[id] = $("#" + id);
 
 const P = new Player(["yt0", "yt1"], {
   change: paintPause,
@@ -47,6 +47,7 @@ export function start({ mode = data.settings.mode, list = selection(), label = "
   P.setVolume(data.settings.volume);
   document.body.dataset.mode = mode;
   ui.history.replaceChildren();
+  ui.trailH.textContent = mode === "listen" ? "Черга" : "Ця сесія";
   stayAwake(true);
   advance();
   return true;
@@ -68,7 +69,7 @@ const clipOf = (song) => (S.mode === "listen" && originalClip(song)) || clipFor(
 /** The next song to play, or null when the selection is used up. */
 function draw() {
   for (;;) {
-    const pick = S.mode === "listen" ? (S.list[S.at] && { song: S.list[S.at++] }) : S.picker.next();
+    const pick = S.mode === "listen" ? (S.list[S.at] && { song: S.list[S.at], at: S.at++ }) : S.picker.next();
     if (!pick) return null;
     const clip = clipOf(pick.song);
     if (clip) return { ...pick, clip, phase: "guess", ms: 0, replays: 0 };
@@ -85,7 +86,7 @@ function advance() {
   turned();
   item.before = know().get(item.song.id)?.score ?? null;
   paintTally();
-  if (S.mode === "listen") { item.phase = "answer"; paintAnswer(); } else paintGuess();
+  if (S.mode === "listen") { item.phase = "answer"; paintAnswer(); paintQueue(); } else paintGuess();
   play(item.clip);
 }
 
@@ -225,12 +226,9 @@ function right() {
   if (tooSoon()) return;
   if (S.item.phase === "answer") advance(); else if (S.mode !== "quiz" && heard()) settle(true);
 }
-function previous() {
-  if (S.at < (S.next ? 3 : 2)) return;
-  S.at -= S.next ? 3 : 2; // back over the song that was prepared, the current one and the one we want
-  S.next = null;
-  advance();
-}
+function previous() { if (S.item.at) jump(S.item.at - 1); }
+/** While listening: to any song of the queue. */
+function jump(at) { S.at = at; S.next = null; advance(); }
 function skip() { S.picker?.drop(S.item.song); advance(); }
 
 function choose(song, button) {
@@ -332,7 +330,7 @@ function paintAnswer() {
   if (listen) {
     ui.verdict.className = "verdict";
     ui.verdict.textContent = k ? `Знання ${pct(k.score)} · вгадано ${k.ok} з ${k.n}` : "Ще не грали";
-    ui.after.textContent = `${S.at - (S.next ? 1 : 0)} з ${S.list.length}`;
+    ui.after.textContent = `${item.at + 1} з ${S.list.length}`;
   } else {
     ui.verdict.className = "verdict " + (item.ok ? "ok" : "miss");
     ui.verdict.replaceChildren(icon(item.ok ? "check" : "x"), item.ok ? `Вгадано за ${seconds(item.ms)}` : "Не вгадано");
@@ -344,7 +342,7 @@ function paintAnswer() {
   ui.duo.hidden = false;
   ui.options.hidden = S.mode !== "quiz";
   ui.noBtn.hidden = S.mode === "quiz";
-  if (listen) { button(ui.noBtn, "Попередня", ""); ui.noBtn.disabled = S.at < 2 + (S.next ? 1 : 0); }
+  if (listen) { button(ui.noBtn, "Попередня", ""); ui.noBtn.disabled = !item.at; }
   else { button(ui.noBtn, item.ok ? "Не вгадано" : "Таки знаю", item.ok ? "bad" : "good"); ui.noBtn.disabled = false; }
   button(ui.yesBtn, "Далі", "yes"); ui.yesBtn.disabled = false;
   paintOther(item.clip);
@@ -372,14 +370,18 @@ function paintPause() {
   if (P.playing) { if (!ui.veil.classList.contains("on")) veil("on", partName()); loop(); }
   else if (!on && !P.cut) veil("still", "Пауза");
 }
-/** On wide screens the session's answers stay in a column at the side. */
+// On wide screens there is a column at the side: the answers of this session, or while listening the songs that come next.
+const sideRow = (song, cls, mark, right, run) => h("li", null, h("button.row-song", { type: "button", "aria-current": cls === "now" && "true", onclick: run },
+  h("span.mark." + cls, null, mark && icon(mark)), h("span.names", null, h("b", null, song.title), h("small", null, song.artist)), h("span.num", null, right)));
 function addTrail(item) {
-  const row = h("li", null, h("button.row-song", { type: "button", onclick: () => showSong(item.song) },
-    h("span.mark." + (item.ok ? "ok" : "miss"), null, icon(item.ok ? "check" : "x")),
-    h("span.names", null, h("b", null, item.song.title), h("small", null, item.song.artist)),
-    h("span.num", null, item.ok ? seconds(item.ms) : "")));
+  const row = sideRow(item.song, item.ok ? "ok" : "miss", item.ok ? "check" : "x", item.ok ? seconds(item.ms) : "", () => showSong(item.song));
   if (item.row?.isConnected) item.row.replaceWith(row); else ui.history.prepend(row);
   item.row = row;
+}
+function paintQueue() {
+  const now = S.item.at, from = Math.max(0, now - 2), focused = ui.history.contains(document.activeElement);
+  ui.history.replaceChildren(...S.list.slice(from, from + 40).map((s, i) => sideRow(s, from + i === now ? "now" : "then", from + i === now && "play", "", () => jump(from + i))));
+  if (focused) $("[aria-current]", ui.history).focus(); // the row that was pressed is a new element now
 }
 
 // ---------- the current song ----------

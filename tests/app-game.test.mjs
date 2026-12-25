@@ -157,6 +157,22 @@ describe("game", { concurrency: 4 }, () => {
     assert.equal(await p.evaluate(() => location.hash), "#/stats");
   });
 
+  it("while listening on a computer the next songs are listed at the side, and a click plays one", { width: 1440, height: 900, saved: progress(...[0, 1, 2, 3].map((i) => answer(i, false, 1 + i))) }, async (d) => {
+    const p = await d.open(env.site.url + "#/stats");
+    await p.click(".listen");
+    await sound(p);
+    const rows = p.locator("#history button"), names = await rows.locator("b").allInnerTexts();
+    assert.equal(names.length, 4);
+    assert.equal(await text(p, "#history [aria-current] b"), await title(p));
+    await rows.nth(2).click();
+    await p.waitForFunction(() => document.querySelector("#after").textContent === "3 з 4");
+    await sound(p);
+    assert.deepEqual([await title(p), await text(p, "#history [aria-current] b")], [names[2], names[2]]);
+    await p.click("#noBtn");
+    await p.waitForFunction(() => document.querySelector("#after").textContent === "2 з 4");
+    assert.equal(await title(p), names[1]);
+  });
+
   it("the game waits while another screen or window is in front", {}, async (d) => {
     const p = await start(d);
     await music(p);

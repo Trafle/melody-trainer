@@ -119,6 +119,10 @@ test("readiness: songs not played yet count as much as first hearings of similar
   assert.ok(few > 0 && few < 0.25 && few < half && half < all, [few, half, all].join());
   assert.ok(all > 0.35 && all < 0.5, "says nothing about foreign songs, which were never played: " + all);
   assert.equal(first(100, () => false) < 0.05, true);
+
+  const same = songs.map((s) => ({ ...s, pop: 3 })), know = c.knowledge(same.slice(0, 30).map((s) => ans(s.id, true, 1200, 0)), NOW);
+  const parts = [0, 1, 2, 3].map((n) => c.readiness(same.slice(n * 100, n * 100 + 100), know, same));
+  assert.ok(Math.abs(parts.reduce((a, b) => a + b) / 4 - c.readiness(same, know)) < 1e-9, "the parts of a list add up to the whole");
 });
 
 test("duplicates of one song share their history", () => {
