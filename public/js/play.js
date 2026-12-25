@@ -40,6 +40,7 @@ export function start({ mode = data.settings.mode, list = selection(), label = "
   if (mode === "mistakes") { const k = know(); list = list.filter((s) => k.get(s.id)?.weak); focus = "mix"; }
   if (!list.length) return false;
   if (S) P.stop();
+  asleep = false; onReturn = null;
   S = { id: Date.now(), mode, label, again: { mode, list, label, focus }, list, at: 0, item: null, next: null, done: [], left: SPRINT_MS, fails: 0, held: false };
   if (mode !== "listen") S.picker = new Picker(list, know(), { focus, repeat: mode !== "sprint" });
   P.setVolume(data.settings.volume);
@@ -88,6 +89,7 @@ function advance() {
 
 function play(clip) {
   if (S.item.phase === "guess") veil("load", "Завантажую…"); else veil("off");
+  if (asleep) { onReturn = () => play(clip); return; }
   P.play(clip).catch(() => trouble("Не вдалося з’єднатися з YouTube"));
 }
 
@@ -105,6 +107,7 @@ export function retry() {
 
 function onStarted() {
   if (!S) return P.stop();
+  if (asleep) return P.pause(); // it was still loading when the player left; back() starts it again
   S.fails = 0;
   if (S.item.phase === "answer") { P.release(); if (S.mode === "listen" && !S.held) hold(false); }
   else {
@@ -224,7 +227,7 @@ function hold(on, ms) {
   if (!S || S.item.phase !== "answer") return;
   S.held = on;
   const own = S.mode === "sprint" ? STAY_SPRINT : S.mode === "quiz" ? STAY_QUIZ : STAY;
-  if (on || (S.mode !== "sprint" && data.settings.auto === false) || anyOpen() || document.hidden) return;
+  if (on || (S.mode !== "sprint" && data.settings.auto === false) || anyOpen() || asleep) return;
   if (S.mode === "listen") { if (S.list.length < 2 || !P.started) return; ms = LISTEN_MS; }
   ms ||= S.item.ok ? own.ok : own.miss;
   void ui.fill.offsetWidth; // restarts the animation
@@ -431,15 +434,26 @@ async function stayAwake(on) {
     if (on) lock = await navigator.wakeLock?.request("screen"); else { await lock?.release(); lock = null; }
   } catch { /* the screen may dim, nothing else */ }
 }
-let sleeping = false;
-/** Another screen or app is in front: stop the music and the clock until the player is back. */
-export function away() { if (!S) return; sleeping = P.playing || (!P.started && !ui.veil.classList.contains("trouble")); stopTimers(); P.pause(); }
+let asleep = false, onReturn = null; // another screen or app is in front; what to do when the player is back
+/** The music and the clock wait until the player is back. */
+export function away() {
+  if (!S || asleep) return;
+  const { clip } = P;
+  if (P.playing) onReturn = carryOn;
+  else if (!P.started && !ui.veil.classList.contains("trouble")) onReturn = () => play(clip);
+  asleep = true;
+  stopTimers();
+  P.pause();
+}
 export function back() {
   if (!S) return;
+  const go = onReturn;
+  asleep = false; onReturn = null;
   stayAwake(true);
-  if (sleeping) { sleeping = false; if (P.started) P.resume(); else play(S.item.clip); }
+  go?.();
   if (S.item.phase === "answer" && !S.held) hold(false);
 }
+function carryOn() { if (asleep) onReturn = carryOn; else P.resume(); }
 
 const KEYS = {
   ArrowRight: right, Enter: right, ArrowLeft: left, Space: replay, KeyJ: right, KeyF: left,
@@ -474,7 +488,7 @@ export function init({ onLeave, onSong }) {
   // While a window is open, a song being guessed waits, and an answer stays on screen.
   for (const d of $$("dialog")) {
     d.addEventListener("opened", () => { if (!S) return; if (S.item.phase === "answer") hold(true); else if (P.playing) { P.pause(); S.paused = S.item; } });
-    d.addEventListener("close", () => { if (S?.paused === S?.item && S?.item.phase === "guess" && !anyOpen()) P.resume(); if (S) S.paused = null; });
+    d.addEventListener("close", () => { if (S?.paused === S?.item && S?.item.phase === "guess" && !anyOpen()) carryOn(); if (S) S.paused = null; });
   }
   // Swipe across the picture or the answer: right = know / next, left = don't know.
   let from = null;
