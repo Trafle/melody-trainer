@@ -30,7 +30,8 @@ describe("lists and layout", { concurrency: 4 }, () => {
   const played = progress(...file.songs.slice(0, 60).map((_, i) => answer(i, i % 3 > 0, 1 + i / 9)));
   for (const [name, width, height] of SIZES) it(`everything needed is on screen: ${name}`, { width, height, saved: played }, async (d) => {
     const p = await d.open(env.site.url);
-    const seen = async (...sels) => { for (const sel of sels) { const b = await p.locator(sel).boundingBox(); assert.ok(b && b.y >= 0 && b.x >= 0 && b.y + b.height <= height + 1 && b.x + b.width <= width + 1, `${sel} on "${await p.evaluate(() => document.body.dataset.screen)}": ${JSON.stringify(b)}`); } };
+    const seen = async (...sels) => { for (const sel of sels) { const b = await p.locator(sel).boundingBox(); assert.ok(b && b.y >= 0 && b.x >= 0 && b.y + b.height <= height + 1 && b.x + b.width <= width + 1, `${sel} on "${await p.evaluate(() => document.body.dataset.screen)}": ${JSON.stringify(b)}`);
+      assert.ok(await p.locator(sel).evaluate((e) => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), sel + " is covered by something"); } };
     const noSideScroll = async () => assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0);
     const fits = async () => assert.ok(await p.evaluate(() => { const e = document.querySelector("#play"), i = document.querySelector(".info"); return e.scrollHeight <= e.clientHeight + 1 && i.scrollHeight <= i.clientHeight + 1; }), "the game needs no scrolling");
     const longest = () => p.evaluate(([t, a]) => { const h = document.querySelector("#ansTitle"); h.textContent = t; h.classList.add("long"); document.querySelector("#ansArtist").textContent = a; }, LONGEST);
@@ -41,6 +42,8 @@ describe("lists and layout", { concurrency: 4 }, () => {
     const video = await p.locator("#video").boundingBox();
     assert.ok(video.width >= 200 && video.height >= 200, "YouTube's smallest allowed player is 200 × 200");
     await p.click("#noBtn"); await answered(p); await seen("#answer", "#yesBtn", "#otherBtn"); await fits(); await longest(); await fits();
+    await p.evaluate(() => { const list = document.querySelector("#history"); for (let i = 0; i < 40; i++) list.append(list.firstElementChild.cloneNode(true)); }); // a long session
+    await seen("#answer", "#video", "#noBtn", "#yesBtn", "#otherBtn"); await fits();
     await p.click("#endBtn"); await seen("#againBtn"); await noSideScroll();
     for (const screen of ["songs", "stats"]) { await p.click(`[data-nav="${screen}"]`); await noSideScroll(); }
     await p.click('[data-nav="home"]'); await p.click('.mode:has-text("4 варіанти")'); await p.click("#startBtn"); await music(p);

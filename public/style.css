@@ -407,7 +407,8 @@ dialog > footer.two { grid-template-columns: 1fr 1fr; }
   .pad { padding: 0; gap: 8px; } .options { grid-template-columns: repeat(2, minmax(0, 1fr)); } .options button { min-height: 58px; }
   [data-mode=quiz] #play { --w: clamp(420px, min((100dvh - 456px) * 16 / 9, 960px), 100%); } [data-mode=quiz] .info { height: 120px; }
   .tools button { flex-direction: row; gap: 8px; min-height: 46px; font-size: 14px; }
-  .trail { grid-area: 1 / 2 / 4 / 3; min-height: 0; display: flex; flex-direction: column; padding: 18px 12px 8px 18px; border-radius: var(--r); background: var(--panel); } .trail h2 { margin-bottom: 6px; } .trail ol { overflow: auto; flex: 1; } .row-song { border-radius: 10px; }
+  /* Its size counts for nothing, or a long session would stretch the rows beside it. */
+  .trail { grid-area: 1 / 2 / 4 / 3; contain: size; display: flex; flex-direction: column; padding: 18px 12px 8px 18px; border-radius: var(--r); background: var(--panel); } .trail h2 { margin-bottom: 6px; } .trail ol { overflow: auto; flex: 1; } .row-song { border-radius: 10px; }
   .trail .row-song { padding: 0 8px 0 0; }
 
   #songs { max-width: 1240px; } .songs-head { padding-top: 18px; display: grid; grid-template-columns: auto minmax(220px, 420px); justify-content: space-between; align-items: center; column-gap: 24px; } .songs-head .head { gap: 20px; } #songFilter { grid-column: 1 / -1; }
