@@ -420,7 +420,7 @@ dialog > footer.two { grid-template-columns: 1fr 1fr; }
   .vlist { --row: 60px; } .song img { width: 44px; height: 44px; } .song .year, .song .known, .song .next { display: block; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; } .song .known { color: var(--text); font-weight: 700; }
   .pace { grid-template-columns: 1fr 70px; align-items: center; gap: 10px; }
 
-  #stats { max-width: 1240px; padding-top: 14px; } .cards { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; } .card { padding: 20px; } .tiles3 { gap: 16px; } .tiles3 .tile { padding: 20px; } .tiles3 .tile b { font-size: 28px; } .spark { margin-top: auto; padding-top: 12px; } .card > .btn { width: auto; }
+  #stats { max-width: 1240px; padding-top: 14px; } .cards { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; } .card { padding: 20px; } .tiles3 { gap: 16px; } .tiles3 .tile { padding: 20px; } .tiles3 .tile b { font-size: 28px; } .tiles3 .tile:not(:has(.spark)) { justify-content: center; } .tiles3 .tile > small:first-child { min-height: 0; margin-bottom: 6px; } .spark { margin-top: auto; padding-top: 12px; } .card > .btn { width: auto; }
   .cards > .card { grid-column: span 4; } .cards > .wide { grid-column: span 6; } .cards > .ready-card { grid-column: span 5; } .cards > .tiles3 { grid-column: span 7; } .cards > .blank, .cards > .records { grid-column: 1 / -1; }
   .chart, .chart .activity { display: flex; flex-direction: column; } .chart .activity, .chart .plot { flex: 1; } .chart .plot { height: auto; min-height: 128px; }
   .records .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; } .records .facts > div { flex-direction: column; gap: 4px; padding: 0; border: 0; } .records .facts dd { font-size: 20px; }
