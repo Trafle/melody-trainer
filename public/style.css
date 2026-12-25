@@ -260,7 +260,7 @@ main { min-width: 0; }
 .cards { display: grid; gap: 12px; padding-bottom: 20px; }
 .card { padding: 16px; border-radius: var(--r); background: var(--panel); min-width: 0; }
 .card > .btn { margin-top: 14px; width: 100%; }
-.card > p:not(.hero) { color: var(--muted); font-size: 14px; }
+.card > p:not(.hero) { color: var(--muted); font-size: 14px; } .card > p + p { margin-top: 6px; }
 .meter, .track { display: block; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .meter { margin-top: 12px; }
 .meter i, .track i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }

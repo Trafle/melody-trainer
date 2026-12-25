@@ -2,7 +2,7 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { setup, device, saved, music, sound, answer, progress, text, answered, file } from "./browser.mjs";
+import { setup, device, saved, music, answer, progress, text, answered, file } from "./browser.mjs";
 
 const env = setup({ withApi: true }), { it, start } = env;
 const id = (i) => file.songs[i].i;
@@ -12,7 +12,7 @@ describe("progress on one device", { concurrency: 4 }, () => {
   it("progress of the first version goes on untouched", { saved: old }, async (d) => {
     const p = await d.open(env.site.url);
     assert.equal(await p.locator('input[value="quiz"]').isChecked(), true);
-    await p.click("#startBtn"); await sound(p);
+    await p.click("#startBtn"); await music(p);
     await p.locator("#options button").first().click(); await answered(p);
     const s = await saved(p);
     assert.equal(s.log.length, 3);
@@ -63,7 +63,7 @@ describe("progress on one device", { concurrency: 4 }, () => {
     const p = await d.open(env.site.url);
     await p.click(".head [data-open=settings]");
     await p.locator("#importInput").setInputFiles({ name: "copy.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ ...progress(answer(0, true, 2), answer(2, false, 5)), songs: { [id(2)]: { fav: true, ft: 5 } }, settings: { goal: 100, at: Date.now() + 1e6 } })) });
-    await p.waitForFunction(() => /Додав 1 відповідь/.test(document.querySelector("#toast").textContent));
+    await p.waitForFunction(() => /Додано 1 відповідь/.test(document.querySelector("#toast").textContent));
     const s = await saved(p);
     assert.deepEqual([s.log.map((l) => l.id), s.songs[id(2)].fav, s.settings.goal], [[id(2), id(0)], true, 30]);
   });

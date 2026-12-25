@@ -88,7 +88,7 @@ test("knowledge: faster is better, misses hurt, the scale is the same for every 
 
 test("knowledge: cramming in one evening isn't knowledge, recalling after pauses is", () => {
   const minute = 1 / 1440;
-  const crammed = c.knowledge([4, 3, 2, 1, 0].map((i) => ans(1, true, 1200, i * minute)), NOW).get(1);
+  const crammed = c.knowledge([5, 4, 3, 2, 1, 0].map((i) => ans(1, i < 5, 1200, i * minute)), NOW).get(1); // missed, then named five times in a row
   const spaced = c.knowledge([30, 26, 14, 0].map((d) => ans(1, true, 1200, d)), NOW).get(1);
   assert.ok(crammed.S < 5, "stability after cramming " + crammed.S);
   assert.ok(spaced.S > 20, "stability after spacing " + spaced.S);
@@ -97,10 +97,28 @@ test("knowledge: cramming in one evening isn't knowledge, recalling after pauses
 });
 
 test("knowledge fades with time and an answer after a miss is due the next day", () => {
-  const now = c.knowledge([ans(1, true, 1200, 0)], NOW).get(1), later = c.knowledge([ans(1, true, 1200, 60)], NOW).get(1);
+  const now = c.knowledge([ans(1, true, 1200, 0)], NOW).get(1), later = c.knowledge([ans(1, true, 1200, 200)], NOW).get(1);
   assert.ok(later.score < now.score * 0.5);
   const re = c.knowledge([ans(1, false, 0, 0.01), ans(1, true, 1500, 0)], NOW).get(1);
   assert.ok(re.due - NOW > 0.4 * DAY && re.due - NOW < 1.5 * DAY);
+});
+
+test("a song named at once at the first hearing waits two weeks, one that took long returns in a day or two", () => {
+  const due = (ms, more) => (c.knowledge([ans(1, true, ms, 0, more)], NOW).get(1).due - NOW) / DAY;
+  assert.ok(due(1000) > 13 && due(1000) < 15);
+  assert.ok(due(3000) > 5 && due(3000) < 10);
+  assert.ok(due(12000) > 1 && due(12000) < 3);
+  assert.ok(due(1000, { mode: "quiz" }) < 7); // picking one of four proves less
+});
+
+test("readiness: songs not played yet count as much as first hearings of similar ones went, carefully at first", () => {
+  const songs = Array.from({ length: 400 }, (_, i) => song(i + 1, { world: i % 2 === 0 }));
+  const first = (n, ok) => c.readiness(songs, c.knowledge(songs.filter((s) => !s.world).slice(0, n).map((s) => ans(s.id, ok(s), 1200, 0)), NOW));
+  assert.equal(c.readiness(songs, new Map()), 0);
+  const all = first(100, () => true), few = first(5, () => true), half = first(100, (s) => s.pop % 4 < 2);
+  assert.ok(few > 0 && few < 0.25 && few < half && half < all, [few, half, all].join());
+  assert.ok(all > 0.35 && all < 0.5, "says nothing about foreign songs, which were never played: " + all);
+  assert.equal(first(100, () => false) < 0.05, true);
 });
 
 test("duplicates of one song share their history", () => {

@@ -121,13 +121,13 @@ export const recall = (days, S) => 1 / (1 + Math.max(0, days) / (9 * S));
 
 export function nextStability(S, days, l) {
   const q = quality(l);
-  if (!S) return l.ok ? 0.5 + 3 * q : 0.2;
+  if (!S) return l.ok ? 0.5 + 13 * q ** 4 : 0.2; // named at once at the first hearing: it was known long before the game, so it can wait two weeks
   if (!l.ok) return Math.max(0.2, Math.min(3, S * 0.25));
   const spacing = Math.min(1.5, (1 - recall(days, S)) * 10); // 1 when the song was due, near 0 right after an answer
   return Math.min(MAX_S, Math.max(0.5 + 0.5 * q, S * (1 + (0.6 + 2.4 * q) * spacing)));
 }
 
-/** Map: song id -> {score, n, ok, S, R, last, due, avgSec, bestMs, lastOk, weak}. `alias` maps ids of merged duplicates. */
+/** Map: song id -> {score, first, n, ok, S, R, last, due, avgSec, bestMs, lastOk, weak}. `alias` maps ids of merged duplicates. */
 export function knowledge(log, now = Date.now(), alias = {}) {
   const per = new Map();
   for (const l of log) {
@@ -151,7 +151,7 @@ export function knowledge(log, now = Date.now(), alias = {}) {
     const recent = arr.slice(-10);
     const avgSec = recent.reduce((a, l) => a + (l.ok && l.ms > 0 ? Math.min(SPEED_SCALE, l.ms / 1000) : SPEED_SCALE), 0) / recent.length;
     const lastOk = arr[arr.length - 1].ok;
-    out.set(id, { score, n: arr.length, ok, S, R, last: prev, due: prev + S * DAY, avgSec, bestMs, lastOk, weak: !lastOk || score < 0.4 });
+    out.set(id, { score, first: quality(arr[0]), n: arr.length, ok, S, R, last: prev, due: prev + S * DAY, avgSec, bestMs, lastOk, weak: !lastOk || score < BANDS[2][0] });
   }
   return out;
 }
@@ -160,10 +160,22 @@ export const BANDS = [[0.8, "Напам’ять", "k4"], [0.6, "Добре", "k
 export const bandOf = (score) => BANDS.find(([t]) => score >= t);
 export const speedClass = (sec) => (sec <= 1.5 ? "k4" : sec <= 2.5 ? "k3" : sec <= 3.5 ? "k2" : "k1");
 
-/** Share of the pool you'd name right now; well-known songs count more, since the show plays those. */
+/**
+ * Share of the songs the person would name right now; well-known ones count more, since the show plays those.
+ * Many hits are known long before they come up here, so a song that hasn't been played yet isn't taken for unknown: it counts
+ * as much as the first hearings of similar songs (same side, close in popularity) were worth. Little evidence counts as little.
+ */
+const CAUTION = 5; // the estimate starts as if five similar songs had been missed
 export function readiness(songs, know) {
+  const kind = (s) => (s.world ? 10 : 0) + s.pop, heard = Array(20).fill(0), worth = Array(20).fill(0);
+  for (const s of songs) { const k = know.get(s.id); if (k) { heard[kind(s)]++; worth[kind(s)] += k.first; } }
+  const guess = heard.map((_, i) => {
+    let sum = 0, all = CAUTION;
+    for (let from = i < 10 ? 0 : 10, j = from; j < from + 10; j++) { const near = 1 / (1 + Math.abs(i - j)); sum += near * worth[j]; all += near * heard[j]; }
+    return sum / all;
+  });
   let sum = 0, all = 0;
-  for (const s of songs) { const w = 1 + s.pop / 3, k = know.get(s.id); all += w; if (k) sum += w * k.score; }
+  for (const s of songs) { const w = 1 + s.pop / 3, k = know.get(s.id); all += w; sum += w * (k ? k.score : guess[kind(s)]); }
   return all ? sum / all : 0;
 }
 

@@ -113,7 +113,7 @@ function paintSide() {
   $("#homeSide").replaceChildren(
     h("section.card", null, h("h2", null, "Останні 14 днів"), stats.activity(14)),
     ...(weak.length ? [h("section.card", null, h("h2", null, "Варто повторити"), h("ul.lines", null, weak.map((s) => stats.songLine(s, h("span.num", null, Math.round(know().get(s.id).score * 100) + " %")))))]
-      : [h("section.card", null, h("h2", null, "Як грати"), h("ol.how", null, h("li", null, "Грає приспів без слів."), h("li", null, "Назви пісню вголос і натисни «Знаю!», що швидше, то краще."), h("li", null, "Пісні, які не вгадав, повернуться самі.")))]));
+      : [h("section.card", null, h("h2", null, "Як грати"), h("ol.how", null, h("li", null, "Грає приспів без слів."), h("li", null, "Назви пісню вголос і натисни «Знаю!», що швидше, то краще."), h("li", null, "Невгадані пісні повернуться самі.")))]));
 }
 /** The filters live next to the start button on wide screens and in a sheet on phones. */
 function placeFilters() { $(wide.matches ? "#filtersInline" : "#filtersSheet").append($("#filterPanel")); if (wide.matches && $("#filters").open) $("#filters").close(); if (screen === "home") paintHome(); }
@@ -125,12 +125,12 @@ function paintSummary() {
   const best = mode === "sprint" ? stats.bestSprint() : 0;
   $("#sumSub").textContent = mode === "sprint" ? (r.ok >= best ? "Твій найкращий спринт!" : `за 60 секунд музики · рекорд ${best}`)
     : [label, `${Math.round((r.ok / r.n) * 100)} % вгадано`, r.ms && `зазвичай за ${seconds(r.ms)}`].filter(Boolean).join(" · ");
-  const lines = (items) => h("ul.lines", null, items.map((x) => stats.songLine(x.song, h("span.num" + (x.ok ? "" : ".miss"), null, x.ok ? seconds(x.ms) : "не вгадав"))));
+  const lines = (items) => h("ul.lines", null, items.map((x) => stats.songLine(x.song, h("span.num" + (x.ok ? "" : ".miss"), null, x.ok ? seconds(x.ms) : "не вгадано"))));
   const once = [...new Map(summary.done.map((x) => [x.song.id, x])).values()], bad = once.filter((x) => !x.ok), good = once.filter((x) => x.ok);
   $("#sumBody").replaceChildren(
     ...(r.up ? [h("p.note", null, `${r.up} ${plural(r.up, "пісню ти тепер знаєш", "пісні ти тепер знаєш", "пісень ти тепер знаєш")} краще, ніж до гри.`)] : []),
     ...(bad.length ? [h("section", null, h("header.line", null, h("h2", null, "Повторити"), stats.listenButton(missed, "Помилки")), lines(bad))] : []),
-    ...(good.length ? [h("section", null, h("h2", null, "Вгадав"), lines(good))] : []));
+    ...(good.length ? [h("section", null, h("h2", null, "Вгадано"), lines(good))] : []));
   $("#drillBtn").hidden = !missed.length;
   $("#drillBtn").replaceChildren(icon("loop"), h("span", null, `Помилки: ${missed.length}`));
   $("#drillBtn").onclick = () => startGame({ mode: "free", list: missed, label: "Повторення", focus: "mix" });
@@ -155,7 +155,7 @@ function initSettings() {
     if (!file) return;
     if (!copy) return toast("Це не схоже на копію прогресу");
     const n = absorb({ ...copy, owner: data.owner, settings: {} }, "local");
-    toast(n ? `Додав ${n} ${plural(n, "відповідь", "відповіді", "відповідей")}` : "Усе з цієї копії вже є");
+    toast(n ? `Додано ${n} ${plural(n, "відповідь", "відповіді", "відповідей")}` : "Усе з цієї копії вже є");
   };
   $("#resetBtn").onclick = async () => {
     if (!(await ask({ title: "Почати статистику з нуля?", text: `Усі відповіді (${data.log.length}) зникнуть на всіх твоїх пристроях. Обрані й прибрані пісні залишаться. Спершу можна зберегти копію прогресу.`, yes: "Стерти відповіді" }))) return;
