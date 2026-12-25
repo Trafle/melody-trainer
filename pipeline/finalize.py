@@ -45,7 +45,7 @@ def row(x, back, chorus, checked):
     r.update(y=x["year"], c=x["cover"])
     if x["region"] == "world":
         r["w"] = 1
-    find = " ".join(filter(None, [x.get("find"), ALSO.get(x["artist"])]))
+    find = " ".join(filter(None, [x.get("aka"), ALSO.get(x["artist"])]))
     if find:
         r["q"] = find
     if back.get("vid"):

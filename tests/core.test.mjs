@@ -1,6 +1,7 @@
 // node --test tests/core.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import * as c from "../public/js/core.js";
 
 const NOW = Date.UTC(2026, 11, 24, 18), DAY = c.DAY;
@@ -204,6 +205,19 @@ test("daily totals and streak", () => {
   const d = c.daily(log, 7, NOW);
   assert.deepEqual(d.map((x) => x.n), [0, 0, 0, 1, 1, 2, 0]);
   assert.deepEqual(c.totals(log), { n: 4, ok: 3, ms: 1000 });
+});
+
+test("search understands both alphabets, other spellings and a forgotten keyboard layout", () => {
+  const songs = c.unpack(JSON.parse(fs.readFileSync(new URL("../public/songs.min.json", import.meta.url), "utf8")));
+  const artists = (q) => new Set(c.search(songs, q).map((s) => s.artist));
+  for (const [q, artist] of [["джамала", "Jamala"], ["okean elzy", "Океан Ельзи"], ["океан ельзи", "Океан Ельзи"], ["велбой", "Wellboy"], ["дзідзьо", "DZIDZIO"], ["beyonce", "Beyoncé"], ["maneskin", "Måneskin"],
+    ["pink", "P!nk"], ["мотор'ролла", "Мотор’ролла"], ["нірвана", "Nirvana"], ["ВВ", "Воплі Відоплясова"], ["циферблат", "Ziferblat"], ["jrtfy tkmpb", "Океан Ельзи"], ["crhz,sy", "Скрябін"]])
+    assert.ok(artists(q).has(artist), q);
+  assert.deepEqual(c.search(songs, "без бою океан").map((s) => s.title), ["Без бою"]);
+  assert.deepEqual(c.search(songs, "stefania").map((s) => s.title), ["Стефанія"]);
+  assert.equal(c.search(songs, "  "), songs);
+  assert.equal(c.search(songs, "якогось такого гурту немає").length, 0);
+  assert.equal(c.search(songs, "...").length, 0);
 });
 
 test("words", () => {
