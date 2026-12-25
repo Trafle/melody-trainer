@@ -1,5 +1,8 @@
 """Write the song list the app downloads: public/songs.min.json.
 
+A backing track gets into the app only after somebody looked at it: its number in data/checked.json says by how
+many seconds its words come later than on the record. New finds are listed at the end, to be looked at.
+
 One row per song that can be played, most popular first; unpack() in public/js/core.js reads it:
   i id, a artist, t title, f guest, y year, c cover, p popularity 0-9, w 1 = foreign, q other names to find it by,
   k [backing track, [seconds where a chorus starts]],
@@ -21,20 +24,13 @@ ALSO = {"Воплі Відоплясова": "ВВ", "Океан Ельзи": "�
         "Tember Blanche": "Тембр Бланш", "Vivienne Mort": "Вів’єн Морт", "NK": "Настя Каменських", "LUNA": "Луна", "Kola": "Кола"}
 
 
-def lead(back, dur, seen):
-    """Seconds by which the words of a backing video come later than on the record.
-
-    `seen` is what was measured by looking at the video (data/checked.json). Karaoke channels open with a title
-    card; how long depends on the channel, and usually about half of the extra length of a video is at its start.
-    """
-    if isinstance(seen, (int, float)):
-        return seen
+def guess(back, dur):
+    """A first guess of the number for data/checked.json. Karaoke videos open with a title card: how long depends
+    on the channel, and usually about half of the extra length of a video is at its start."""
     extra = back["dur"] - dur
     if back["kind"] == "official":
         return 0.0
-    if back["c"] == "Zoom Karaoke Official":
-        return 4.6 + 0.25 * max(0, extra - 6)
-    return 0.6 + 0.5 * max(0, extra - 1)
+    return 4.6 + 0.25 * max(0, extra - 6) if back["c"] == "Zoom Karaoke Official" else 0.6 + 0.5 * max(0, extra - 1)
 
 
 def row(x, back, chorus, checked):
@@ -48,8 +44,8 @@ def row(x, back, chorus, checked):
     find = " ".join(filter(None, [x.get("aka"), ALSO.get(x["artist"])]))
     if find:
         r["q"] = find
-    if back.get("vid"):
-        at = lead(back, x["dur"], checked.get(back["vid"]))
+    at = checked.get(back.get("vid"))
+    if isinstance(at, (int, float)):
         starts = [round(max(0, t + at - BEFORE), 1) for t in chorus]
         r["k"] = [back["vid"], [t for i, t in enumerate(starts) if not i or t < back["dur"] - TAIL] or [0]]
     if x.get("yt") and videos.playable(x["yt"]) is not False:
@@ -88,6 +84,10 @@ def main():
     print(f"songs.min.json: {len(rows)} songs (ua {ua}, world {len(rows) - ua}), {sum('k' in r for _, r in rows)} with a backing track")
     if silent:
         print("nothing to play yet:", "; ".join(silent))
+    for x in songs:
+        b = back.get(str(x["id"])) or {}
+        if b.get("vid") and b["vid"] not in checked:
+            print(f'look at https://youtu.be/{b["vid"]} for {x["artist"]} - {x["title"]} ({x["id"]}): about {guess(b, x["dur"]):.1f} s later?')
 
 
 if __name__ == "__main__":

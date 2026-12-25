@@ -1,0 +1,48 @@
+name: Refresh song data
+# By hand only, two or three minutes: which videos have disappeared, are there recordings and backing tracks for
+# songs that have none. New backing tracks wait until somebody has looked at them (README, "Songs").
+on:
+  workflow_dispatch:
+    inputs:
+      originals:
+        description: YouTube searches for missing recordings (100 of the 10,000 daily quota units each)
+        default: "0"
+      backing:
+        description: YouTube searches for missing backing tracks; 0 also leaves the karaoke index alone
+        default: "0"
+permissions:
+  contents: write
+concurrency: refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      ORIGINAL_SEARCHES: ${{ inputs.originals }}
+      INST_SEARCHES: ${{ inputs.backing }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for changes
+        run: |
+          python3 pipeline/videos.py
+          python3 pipeline/originals.py
+          if [ "$INST_SEARCHES" = 0 ]; then python3 pipeline/backing.py --offline; else python3 pipeline/backing.py; fi
+          python3 pipeline/lyrics.py
+          python3 pipeline/chorus.py
+          python3 pipeline/finalize.py
+          node tools/stamp.mjs
+      - name: Check the list
+        run: |
+          python3 tests/test_matching.py
+          python3 tests/test_songs.py
+          node --test tests/core.test.mjs
+      - name: Commit
+        run: |
+          git config user.name pool-bot
+          git config user.email pool-bot@users.noreply.github.com
+          git add data public
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -qm "Refresh song data"
+          git pull -q --rebase
+          git push -q

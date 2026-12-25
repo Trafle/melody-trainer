@@ -1,6 +1,6 @@
 // Stands in for YouTube's IFrame API in the tests: the same calls and events, with delays set through window.__yt.
 (() => {
-  const cfg = window.__yt = { ready: 80, load: 250, seek: 60, dead: [], blocked: false, length: 215, log: [], players: [], ...window.__yt };
+  const cfg = window.__yt = { ready: 80, think: 0, load: 250, seek: 60, dead: [], blocked: false, length: 215, log: [], players: [], ...window.__yt };
   const PLAYING = 1, PAUSED = 2, BUFFERING = 3;
   class Player {
     constructor(host, options) {
@@ -32,7 +32,7 @@
       this.turn++;
       this._set(-1);
       Object.assign(this, { vid: videoId, at: startSeconds });
-      if (cfg.dead.includes(videoId) || cfg.dead === "all") { const turn = this.turn; setTimeout(() => { if (turn === this.turn) this.on.onError?.({ data: 150, target: this }); }, 60); } else this._begin(cfg.load);
+      if (cfg.dead.includes(videoId) || cfg.dead === "all") { const turn = this.turn; setTimeout(() => { if (turn === this.turn) this.on.onError?.({ data: 150, target: this }); }, 60); } else if (cfg.think) { const turn = this.turn; setTimeout(() => { if (turn === this.turn) this._begin(cfg.load); }, cfg.think); } else this._begin(cfg.load);
     }
     playVideo() { if (this.state !== PLAYING && this.vid) this._begin(this.state === PAUSED ? 10 : 50); }
     pauseVideo() { if (this.state === PLAYING || this.state === BUFFERING) { this.turn++; this._set(PAUSED); } }

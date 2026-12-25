@@ -1,4 +1,5 @@
 """Paths, JSON files and HTTP helpers shared by the pipeline scripts."""
+import html
 import json
 import os
 import re
@@ -93,6 +94,12 @@ def yt_get(resource, **params):
                 raise RuntimeError(f"YouTube API {resource}: network error") from None
         time.sleep(2 * (attempt + 1))
     return {}
+
+
+def yt_search(words, n=25):
+    """Videos the app may embed: [(id, title, channel)]. 100 quota units of the 10,000 a day."""
+    d = yt_get("search", part="snippet", q=words, type="video", videoEmbeddable="true", videoSyndicated="true", regionCode="UA", maxResults=n)
+    return [(it["id"]["videoId"], html.unescape(it["snippet"]["title"]), html.unescape(it["snippet"]["channelTitle"])) for it in d.get("items", [])]
 
 
 def iso_seconds(d):

@@ -59,6 +59,18 @@ describe("trouble", { concurrency: 4 }, () => {
     await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); await music(p);
   });
 
+  it("a slow network isn't taken for a refusal: both players stay in use", {}, async (d) => {
+    const p = await start(d);
+    await music(p);
+    await p.evaluate(() => { window.__yt.think = 4500; });
+    await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); await music(p); // this one was buffered before
+    await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); // this one wasn't
+    await p.evaluate(() => { window.__yt.think = 0; });
+    await music(p);
+    await p.waitForFunction(() => window.__yt.players.every((x) => x.vid)); // the next one is being buffered again
+    assert.equal(await p.evaluate(() => document.querySelector("#veil").classList.contains("tap")), false);
+  });
+
   it("the song list can't be loaded", {}, async (d) => {
     await d.ctx.route("**/songs.min.json", (r) => r.abort());
     const p = await d.open(env.site.url);

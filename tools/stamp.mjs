@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public"), sw = path.join(root, "sw.js");
 // sw.js can't contain its own hash; songs.json is only there for copies of the first version; the big icons are for installing.
-const SKIP = new Set(["sw.js", "songs.json", "icon-180.png", "icon-512.png", "icon-maskable.png"]);
+const SKIP = new Set(["sw.js", "songs.json", "fonts/OFL.txt", "icon-180.png", "icon-512.png", "icon-maskable.png"]);
 const files = fs.readdirSync(root, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => path.relative(root, path.join(f.parentPath, f.name)).replaceAll("\\", "/")).filter((f) => !SKIP.has(f)).sort();
 const hash = createHash("sha256");
 for (const f of files) hash.update(f + "\n").update(fs.readFileSync(path.join(root, f)));

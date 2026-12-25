@@ -1,0 +1,14 @@
+# Response headers of the site. Amplify's own caching is right for this app: browsers ask every time, the CDN keeps
+# files until the next deployment. The page's full content security policy is in index.html; frame-ancestors only
+# works as a header. YouTube refuses to play for pages that send no Referer.
+customHeaders:
+  - pattern: '**/*'
+    headers:
+      - key: 'Content-Security-Policy'
+        value: "frame-ancestors 'none'"
+      - key: 'X-Content-Type-Options'
+        value: 'nosniff'
+      - key: 'Referrer-Policy'
+        value: 'strict-origin-when-cross-origin'
+      - key: 'Strict-Transport-Security'
+        value: 'max-age=31536000'

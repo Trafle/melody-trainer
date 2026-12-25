@@ -4,7 +4,7 @@
 const API = "https://www.youtube.com/iframe_api";
 const PLAYING = 1, BUFFERING = 3, ENDED = 0;
 const GONE = new Set([2, 100, 101, 150]); // the video is removed or can't be embedded: trying again won't help
-const LOAD_WAIT = 15000, START_WAIT = 2500, SLOW_WAIT = 8000;
+const LOAD_WAIT = 15000, START_WAIT = 4000, SLOW_WAIT = 8000;
 
 const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 /** iOS allows sound only in a player that was tapped itself, so there a second player would need a second tap. */
@@ -102,7 +102,9 @@ export class Player {
       this.active.yt.playVideo();
       if (this.active.state === PLAYING) this._state(this.active, PLAYING);
     } else this._load(this.active, clip);
-    this.watch = setTimeout(() => { if (!this.started && ![PLAYING, BUFFERING].includes(this.active.state)) this._refused(); }, START_WAIT);
+    // YouTube reports a refusal itself (onAutoplayBlocked); this is for browsers where it doesn't. Once there has been
+    // sound, silence rather means a slow network, and giving up on the second player would only make it slower.
+    this.watch = setTimeout(() => { if (!this.started && ![PLAYING, BUFFERING].includes(this.active.state)) this._refused(); }, this.slots.some((s) => s.heard) ? SLOW_WAIT : START_WAIT);
   }
 
   _sound(slot) { slot.yt.unMute(); slot.yt.setVolume(this.volume); }

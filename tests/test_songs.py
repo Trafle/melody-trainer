@@ -62,6 +62,10 @@ class Songs(unittest.TestCase):
         self.none([name(s) for s in SONGS if re.search("[ыэъё]", " ".join([s["a"], s["t"], s.get("f", ""), s.get("q", "")]), re.I)], "Russian letters")
         self.none([name(s) for s in SONGS if m.RUSSIAN_VERSION.search(s["t"])], "Russian version")
         self.none([name(s) for s in SONGS for v in [(s.get("k") or [None])[0]] if v and m.RUSSIAN_VERSION.search(videos.info(v)["t"])], "Russian backing track")
+        never = c.load("never.json")  # performers who are Russian or sing in Russian, and single songs of others
+        banned = set().union(*(m.artist_names(a) for a in never["artists"]))
+        self.none([name(s) for s in SONGS if s["i"] in never["songs"] or m.artist_names(s["a"]) & banned
+                   or any(m.artist_names(g) & banned for g in s.get("f", "").split(","))], "never to be added")
 
     def test_titles_are_clean(self):
         self.none([name(s) for s in SONGS if re.search(r"\b(feat|ft)\b\.?|remaster|\blive\b(?! forever)|radio edit|remix|\(.*верс", s["t"], re.I)], "leftovers in the title")

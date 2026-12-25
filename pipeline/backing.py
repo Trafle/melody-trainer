@@ -146,14 +146,7 @@ def refresh_index():
 
 def search(song):
     word = "караоке мінус" if song["region"] == "ua" else "karaoke instrumental"
-    d = c.yt_get("search", part="snippet", q=f'{song["artist"]} {song["title"]} {word}', type="video",
-                 videoEmbeddable="true", videoSyndicated="true", regionCode="UA", maxResults=25)
-    hits = {}
-    for it in d.get("items", []):
-        t, ch = it["snippet"]["title"], it["snippet"]["channelTitle"]
-        if m.judge(t, ch, song)[0]:
-            hits[it["id"]["videoId"]] = [t, ch]
-    return hits
+    return {v: [t, ch] for v, t, ch in c.yt_search(f'{song["artist"]} {song["title"]} {word}') if m.judge(t, ch, song)[0]}
 
 
 def main():

@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server -d public 8000",
+    "songs": "python3 pipeline/backing.py --offline && python3 pipeline/chorus.py && python3 pipeline/finalize.py && node tools/stamp.mjs",
+    "stamp": "node tools/stamp.mjs",
+    "test": "node tools/stamp.mjs --check && node --test tests/*.test.mjs && python3 -m unittest discover -s tests"
+  }
+}

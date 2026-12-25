@@ -11,6 +11,7 @@ import backing
 import chorus
 import finalize
 import matching as m
+import originals
 import videos
 
 
@@ -128,6 +129,50 @@ class Originals(unittest.TestCase):
     def test_a_guest_may_be_the_uploader(self):
         s = song("Артем Пивоваров", "Маніфест", 2021, feat="KALUSH")
         self.assertTrue(m.judge_original("Маніфест (Official Video)", "KALUSH", s)[0])
+
+
+class Recordings(unittest.TestCase):
+    """originals.py against a small YouTube: what is in the artist's channel, and what a search finds."""
+
+    def setUp(self):
+        self.old = (videos._store, originals.c.yt_get, videos.c.yt_get, originals.SEARCHES)
+        videos._store = {"old": {"t": "Скрябін - Люди як кораблі", "c": "Скрябін - Topic", "ch": "UCtopic", "dur": 200, "day": 9999},
+                         "kar": {"t": "Скрябін - Мовчати (караоке)", "c": "Скрябін Караоке", "ch": "UCkaraoke", "dur": 200, "day": 9999}}
+        self.asked, self.left = [], 99
+        self.tube = {"rec": ("Мовчати", "Скрябін - Topic", 201), "clip": ("Скрябін - Мовчати (Official Video)", "Скрябін", 260),
+                     "live": ("Мовчати (Live)", "Скрябін - Topic", 200), "web": ("Гурт &quot;Скрябін&quot; - Мовчати", "Хтось", 200)}
+        originals.c.yt_get = self.youtube
+
+    def tearDown(self):
+        videos._store, originals.c.yt_get, videos.c.yt_get, originals.SEARCHES = self.old
+
+    def youtube(self, resource, **q):
+        if len(self.asked) >= self.left:
+            raise originals.c.QuotaExceeded("403")
+        self.asked.append((resource, q.get("playlistId") or q.get("q") or q.get("id")))
+        if resource == "playlistItems":
+            return {"items": [{"snippet": {"title": t, "videoOwnerChannelTitle": ch, "resourceId": {"videoId": v}}} for v, (t, ch, _) in self.tube.items() if v != "web"]}
+        if resource == "search":
+            return {"items": [{"id": {"videoId": "web"}, "snippet": {"title": self.tube["web"][0], "channelTitle": self.tube["web"][1]}}]}
+        return {"items": [{"id": v, "snippet": {"title": self.tube[v][0], "channelTitle": self.tube[v][1], "channelId": "UCx"},
+                           "contentDetails": {"duration": f"PT{self.tube[v][2]}S"}, "status": {"embeddable": True}} for v in q["id"].split(",")]}
+
+    def test_from_the_artists_uploads(self):
+        self.assertEqual(originals.find([song("Скрябін", "Мовчати")]), {1: "rec"})
+        self.assertEqual([r for r, _ in self.asked], ["playlistItems", "videos"])
+        self.assertEqual(self.asked[0][1], "UUtopic")
+
+    def test_a_search_only_when_asked(self):
+        del self.tube["rec"]
+        self.assertEqual(originals.find([song("Скрябін", "Мовчати")]), {})
+        originals.SEARCHES = 1
+        self.assertEqual(originals.find([song("Скрябін", "Мовчати")]), {1: "web"})
+
+    def test_the_quota_runs_out(self):
+        self.left = 2
+        other = {**song("Невідомий", "Щось"), "id": 2}
+        originals.SEARCHES = 5
+        self.assertEqual(originals.find([song("Скрябін", "Мовчати"), other]), {1: "rec"})
 
 
 class Choruses(unittest.TestCase):
