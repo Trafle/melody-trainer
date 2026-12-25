@@ -299,6 +299,7 @@ function paintAnswer() {
   ui.guess.hidden = true; ui.answer.hidden = false;
   setCover(ui.cover, song.cover && coverUrl(song.cover, 250));
   ui.ansTitle.textContent = song.title;
+  ui.ansTitle.classList.toggle("long", song.title.length > 22);
   ui.ansArtist.textContent = [song.artist + (song.feat ? ` і ${song.feat}` : ""), song.year].filter(Boolean).join(" · ");
   ui.favBtn.setAttribute("aria-pressed", String(!!marks(song.id).fav));
   const k = knowOne(song.id), pct = (x) => Math.round(x * 100) + " %";
@@ -309,9 +310,9 @@ function paintAnswer() {
   } else {
     ui.verdict.className = "verdict " + (item.ok ? "ok" : "miss");
     ui.verdict.replaceChildren(icon(item.ok ? "check" : "x"), item.ok ? `Вгадав за ${seconds(item.ms)}` : "Не вгадав");
-    const know2 = item.before == null ? `Нова пісня · знання ${pct(k.score)}` : `Знання ${Math.round(item.before * 100)} → ${pct(k.score)}`;
-    const back = S.picker.repeat && S.picker.again.some((a) => a.song === song) ? "ще раз за кілька пісень" : `повторення ${whenNext(k.due)}`;
-    ui.after.textContent = `${know2} · ${back}`;
+    const level = item.before == null ? `Нова · знання ${pct(k.score)}` : `Знання ${Math.round(item.before * 100)} → ${pct(k.score)}`;
+    const back = S.picker.repeat && S.picker.again.some((a) => a.song === song) ? "ще раз за кілька пісень" : `знову ${whenNext(k.due)}`;
+    ui.after.textContent = `${level} · ${back}`;
   }
   ui.duo.hidden = false;
   ui.options.hidden = S.mode !== "quiz";
