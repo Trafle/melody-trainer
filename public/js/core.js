@@ -164,11 +164,12 @@ export const speedClass = (sec) => (sec <= 1.5 ? "k4" : sec <= 2.5 ? "k3" : sec 
  * Share of the songs the person would name right now; well-known ones count more, since the show plays those.
  * Many hits are known long before they come up here, so a song that hasn't been played yet isn't taken for unknown: it counts
  * as much as the first hearings of similar songs (same side, close in popularity) were worth. Little evidence counts as little.
+ * `among` are the songs that evidence comes from: for a part of a list it is the whole list, so that the parts add up to it.
  */
 const CAUTION = 5; // the estimate starts as if five similar songs had been missed
-export function readiness(songs, know) {
+export function readiness(songs, know, among = songs) {
   const kind = (s) => (s.world ? 10 : 0) + s.pop, heard = Array(20).fill(0), worth = Array(20).fill(0);
-  for (const s of songs) { const k = know.get(s.id); if (k) { heard[kind(s)]++; worth[kind(s)] += k.first; } }
+  for (const s of among) { const k = know.get(s.id); if (k) { heard[kind(s)]++; worth[kind(s)] += k.first; } }
   const guess = heard.map((_, i) => {
     let sum = 0, all = CAUTION;
     for (let from = i < 10 ? 0 : 10, j = from; j < from + 10; j++) { const near = 1 / (1 + Math.abs(i - j)); sum += near * worth[j]; all += near * heard[j]; }

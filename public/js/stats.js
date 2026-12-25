@@ -91,13 +91,17 @@ function knowledgeBar(list) {
   ];
 }
 
-function decadeRows(list) {
-  const k = know();
-  return h("ul.bars", null, decades().map((d) => {
-    const own = list.filter((s) => decadeOf(s.year) === d), r = readiness(own, k);
-    return h("li", null, h("span", null, decadeLabel(d)), h("span.track", null, h("i", { style: `width:${Math.round(r * 100)}%` })), h("b", null, pct(r)),
-      h("button.ib", { type: "button", "aria-label": `Тренувати ${decadeLabel(d)}`, onclick: () => play({ mode: "free", list: own, label: decadeLabel(d), focus: "mix" }) }, icon("play")));
-  }));
+/** A name, a share as a bar and as a number, and a button that plays just these songs. */
+const barRow = (name, value, list) => h("li", null, h("span", null, name), h("span.track", null, h("i", { style: `width:${value * 100}%` })), h("b", null, pct(value)),
+  h("button.ib", { type: "button", "aria-label": `Тренувати: ${name}`, onclick: () => play({ mode: "free", list, label: name, focus: "mix" }) }, icon("play")));
+
+/** How well each part of the list is known. */
+function partRows(list) {
+  const k = know(), part = (name, test) => { const own = list.filter(test); return own.length > 0 && barRow(name, readiness(own, k, list), own); };
+  return [
+    h("ul.bars", null, decades().map((d) => part(decadeLabel(d), (s) => decadeOf(s.year) === d))),
+    h("ul.bars", null, part("Українські", (s) => !s.world), part("Світові", (s) => s.world)),
+  ];
 }
 
 /** Artists whose songs are missed most often. */
@@ -127,8 +131,9 @@ export function paint() {
   }
   const weeks = weekly(list), now = weeks[WEEKS - 1], was = weeks[WEEKS - 2] || { t: { n: 0, ok: 0, ms: 0 }, ready: 0, heard: 0, good: 0 };
   const line = (f, text) => spark(weeks.map((w) => (w ? f(w) : null)), text);
-  const left = list.length - now.heard, pace = now.heard - was.heard, wait = Math.ceil(left / pace);
-  const weak = weakest(list), artists = weakArtists(list), best = bestSprint();
+  const days = Math.min(7, Math.max(1, (Date.now() - log[0].t) / DAY)); // a newcomer hasn't had a whole week yet
+  const left = list.length - now.heard, pace = (now.heard - was.heard) * 7 / days, wait = Math.ceil(left / pace);
+  const weak = weakest(list), artists = weakArtists(list), best = bestSprint(), half = artists.length ? "" : ".wide";
   const due = list.filter((s) => { const x = know().get(s.id); return x && x.due <= Date.now(); });
   const fastest = Math.min(...log.filter((l) => l.ok && l.ms > 300).map((l) => l.ms));
   box.replaceChildren(
@@ -142,12 +147,11 @@ export function paint() {
       tile("Вгадано за тиждень", now.t.n ? pct(share(now.t)) : "—", was.t.n && now.t.n ? delta(Math.round(share(now.t) * 100), Math.round(share(was.t) * 100), (x) => x + " п.") : h("small.delta", null, `${now.t.n} ${plural(now.t.n, "відповідь", "відповіді", "відповідей")}`), line((w) => (w.t.n ? share(w.t) : null), pct)),
       tile("Зазвичай за", now.t.ms ? seconds(now.t.ms) : "—", was.t.ms && now.t.ms ? delta(Math.round(now.t.ms / 100) * 100, Math.round(was.t.ms / 100) * 100, seconds, -1) : h("small.delta", null, "час до відповіді"), line((w) => w.t.ms || null, seconds)),
       tile("Знаєш добре", `${now.good}`, delta(now.good, was.good, (x) => `${x} ${plural(x, "пісня", "пісні", "пісень")}`), line((w) => w.good, String))),
-    card(".wide", "Останні 14 днів", activity(14)),
+    card(".wide.chart", "Останні 14 днів", activity(14)),
     card(".wide", "Рівень знання", ...knowledgeBar(list)),
-    card("", "Десятиліття", decadeRows(list)),
-    weak.length ? card("", "Варто повторити", h("ul.lines", null, weak.slice(0, 6).map((s) => songLine(s, h("span.num", null, pct(know().get(s.id).score))))), h("div.both", null, trainButton(`Тренувати: ${weak.length}`, () => play({ mode: "mistakes", list: weak })), listenButton(weak, "Слабкі пісні"))) : card("", "Варто повторити", h("p", null, "Слабких пісень зараз немає.")),
-    ...(artists.length ? [card("", "Важкі виконавці", h("ul.bars", null, artists.map(([name, a]) => h("li", null, h("span", null, name), h("span.track", null, h("i", { style: `width:${(a.ok / a.n) * 100}%` })), h("b", null, pct(a.ok / a.n)),
-      h("button.ib", { type: "button", "aria-label": `Тренувати ${name}`, onclick: () => play({ mode: "free", list: a.songs, label: name, focus: "mix" }) }, icon("play"))))))] : []),
+    card(half, "Що знаєш краще", ...partRows(list)),
+    weak.length ? card(half, "Варто повторити", h("ul.lines", null, weak.slice(0, 6).map((s) => songLine(s, h("span.num", null, pct(know().get(s.id).score))))), h("div.both", null, trainButton(`Тренувати: ${weak.length}`, () => play({ mode: "mistakes", list: weak })), listenButton(weak, "Слабкі пісні"))) : card(half, "Варто повторити", h("p", null, "Слабких пісень зараз немає.")),
+    ...(artists.length ? [card(".artists", "Важкі виконавці", h("ul.bars", null, artists.map(([name, a]) => barRow(name, a.ok / a.n, a.songs))))] : []),
     card(".records", "Рекорди", h("dl.facts", null, [
       ["Днів поспіль", streak(log)],
       ["Найшвидша відповідь", Number.isFinite(fastest) ? seconds(fastest) : "—"],
