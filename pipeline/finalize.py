@@ -21,7 +21,7 @@ OUT = os.path.join(c.PUBLIC, "songs.min.json")
 BEFORE = 1.5   # start this many seconds before the first word of the chorus, on the last beat of the bar before it
 TAIL = 20      # seconds of music that must be left after a start
 ALSO = {"Воплі Відоплясова": "ВВ", "Океан Ельзи": "ОЕ", "Скрябін": "Кузьма", "ТНМК": "Танок на майдані Конго", "Ziferblat": "Циферблат",
-        "Tember Blanche": "Тембр Бланш", "Vivienne Mort": "Вів’єн Морт", "NK": "Настя Каменських", "LUNA": "Луна", "Kola": "Кола"}
+        "Tember Blanche": "Тембр Бланш", "Vivienne Mort": "Вів’єн Морт", "NK": "Настя Каменських", "LUNA": "Луна", "KOLA": "Кола"}
 
 
 def guess(back, dur):
