@@ -79,7 +79,7 @@ function paintHome() {
   $("#todayN").textContent = t.n;
   $("#ringBar").style.strokeDashoffset = 100 - Math.min(100, (t.n / goal) * 100);
   $("#ring").classList.toggle("done", t.n >= goal);
-  $("#todayTitle").textContent = !log.length ? "Перша гра" : t.n >= goal ? "Мету виконано!" : t.n ? `Ще ${goal - t.n} до мети` : "Сьогодні ще не грали";
+  $("#todayTitle").textContent = !log.length ? "Перша гра" : t.n >= goal ? "Мету виконано!" : t.n ? `Ще ${goal - t.n} до мети` : "Сьогодні без гри";
   $("#todaySub").replaceChildren(!log.length ? "Назви пісню за приспівом без слів" : days > 1 ? h("span.flame", null, icon("flame"), `${days} ${plural(days, "день", "дні", "днів")} поспіль`) : `Мета на день: ${goal}`);
   paintWeek(goal);
   if (!loaded) return;

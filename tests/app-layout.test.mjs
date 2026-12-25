@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { setup, music, sound, answer, progress, text, answered, file } from "./browser.mjs";
 
 const env = setup(), { it } = env;
-const SIZES = [["iPhone SE", 375, 667], ["iPhone 14", 390, 844], ["small Android", 360, 640], ["tiny Android", 360, 560], ["phone on its side", 844, 390], ["tablet", 820, 1180], ["laptop", 1366, 768], ["low window", 1280, 620], ["desktop", 1920, 1080]];
+const SIZES = [["iPhone SE", 375, 667], ["iPhone 14", 390, 844], ["small Android", 360, 640], ["tiny Android", 360, 560], ["Android under an address bar", 412, 740], ["narrow Android", 360, 740], ["phone on its side", 844, 390], ["tablet", 820, 1180], ["laptop", 1366, 768], ["low window", 1280, 620], ["desktop", 1920, 1080]];
 
 describe("lists and layout", { concurrency: 4 }, () => {
   it("the song list draws only what is on screen, finds songs and hides them", { width: 1366, height: 768 }, async (d) => {
