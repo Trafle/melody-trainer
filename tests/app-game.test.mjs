@@ -162,6 +162,37 @@ describe("game", { concurrency: 4 }, () => {
     await p.click('[data-nav="home"]'); await sound(p);
   });
 
+  it("a game that is left before its first sound stays silent and starts when the player is back", { yt: { think: 700 } }, async (d) => {
+    const p = await start(d);
+    await p.waitForFunction(() => window.__yt?.players.some((x) => x.vid)); // it is loading
+    await p.click('[data-nav="songs"]');
+    await p.waitForTimeout(1200);
+    assert.deepEqual(await playing(p), []);
+    await p.click('[data-nav="home"]'); await music(p);
+    await p.click("#yesBtn"); await answered(p);
+    assert.equal((await saved(p)).log.length, 1);
+  });
+
+  it("a menu goes away together with the game, and nothing sounds behind another screen", {}, async (d) => {
+    const p = await start(d), silent = async () => { await p.waitForTimeout(500); assert.deepEqual(await playing(p), []); };
+    await music(p);
+    await p.click("#moreBtn");
+    await p.goBack();
+    await p.waitForFunction(() => document.body.dataset.screen === "home" && !document.querySelector("dialog[open]"));
+    await silent();
+    await p.click("#resumeBtn"); await music(p); // it goes on where it was
+    // The same when the internet comes back while the player looks at the list.
+    await p.evaluate(() => { window.__yt.dead = "all"; });
+    await d.ctx.setOffline(true);
+    for (let i = 0; i < 2; i++) { await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); if (!i) await music(p); }
+    await p.waitForSelector("#veil.trouble");
+    await p.click('[data-nav="songs"]');
+    await p.evaluate(() => { window.__yt.dead = []; });
+    await d.ctx.setOffline(false);
+    await silent();
+    await p.click('[data-nav="home"]'); await music(p);
+  });
+
   it("the whole game works from the keyboard", { width: 1366, height: 768 }, async (d) => {
     const p = await d.open(env.site.url);
     await p.keyboard.press("Enter"); await music(p);

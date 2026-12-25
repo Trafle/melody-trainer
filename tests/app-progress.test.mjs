@@ -21,6 +21,12 @@ describe("progress on one device", { concurrency: 4 }, () => {
     assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem("gm-trainer-backup")).log.length), 2); // the state before today's first answer
   });
 
+  it("the mistakes drill isn't still on at the next visit", { saved: { ...progress(answer(0, false, 1)), settings: { mode: "mistakes" } } }, async (d) => {
+    const p = await d.open(env.site.url);
+    assert.equal(await p.locator('input[value="free"]').isChecked(), true);
+    assert.match(await text(p, "#poolInfo"), /\d{3} піс/);
+  });
+
   it("unreadable data is put aside, never overwritten", {}, async (d) => {
     const broken = '{"songs":{},"log":[{"id":1';
     await d.ctx.addInitScript((t) => { if (location.protocol === "http:" && !localStorage.getItem("gm-trainer-broken")) localStorage.setItem("gm-trainer-v1", t); }, broken);

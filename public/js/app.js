@@ -13,6 +13,7 @@ const DEFAULTS = { mode: "free", region: "all", decades: [], part: "chorus", cap
 const CAPS = [3, 5, 10, 15, -1];
 for (const [k, v] of Object.entries(DEFAULTS)) data.settings[k] ??= v;
 if (!CAPS.includes(data.settings.cap)) data.settings.cap = -1; // "Повне" from the first version
+if (data.settings.mode === "mistakes") data.settings.mode = "free"; // a drill is for now: left on, the same few songs would play every day
 
 const setup = $("#setup"), wide = matchMedia("(min-width: 900px) and (min-height: 501px)"), roomy = matchMedia("(min-width: 600px) and (min-height: 900px)");
 let summary = null, loaded = false;
@@ -25,6 +26,7 @@ const go = (name) => { const hash = name === "home" ? "#/" : "#/" + name; if ((l
 function route() {
   let name = location.hash.replace(/^#\/?/, "") || "home";
   if (!SCREENS[name] || (name === "play" && !play.active()) || (name === "summary" && !summary)) { history.replaceState(null, "", "#/"); name = "home"; }
+  if (name !== screen) for (const d of $$("dialog[open]")) d.close(); // it belongs to the screen that is left
   if (screen === "play" && name !== "play") play.away();
   scrollAt[screen] = window.scrollY;
   const from = screen;
