@@ -381,6 +381,7 @@ function addTrail(item) {
 function paintQueue() {
   const now = S.item.at, from = Math.max(0, now - 2), focused = ui.history.contains(document.activeElement);
   ui.history.replaceChildren(...S.list.slice(from, from + 40).map((s, i) => sideRow(s, from + i === now ? "now" : "then", from + i === now && "play", "", () => jump(from + i))));
+  ui.history.scrollTop = 0; // the song that plays is among the first rows
   if (focused) $("[aria-current]", ui.history).focus(); // the row that was pressed is a new element now
 }
 
