@@ -70,6 +70,28 @@ describe("trouble", { concurrency: 4 }, () => {
     await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); await music(p);
   });
 
+  it("the app's own play button gives that tap too", { yt: { blocked: true } }, async (d) => {
+    const p = await start(d);
+    await p.waitForSelector("#veil.tap");
+    assert.equal(await text(p, "#pauseBtn"), "Грати");
+    await p.evaluate(() => { window.__yt.blocked = false; });
+    await p.click("#pauseBtn");
+    await music(p);
+    assert.equal(await text(p, "#pauseBtn"), "Пауза");
+  });
+
+  it("a part that was left before it sounded isn't remembered as a bad one", { yt: { think: 1500 } }, async (d) => {
+    const p = await start(d), press = (key) => p.keyboard.press(key), other = () => p.evaluate(() => !document.querySelector("#otherBtn").disabled);
+    while (!await other()) await press("KeyS"); // a song that has another part
+    await press("KeyO");
+    await p.evaluate(() => { window.__yt.think = 0; });
+    await music(p);
+    await p.click("#yesBtn"); await answered(p);
+    const { log, songs } = await saved(p);
+    assert.equal(log[0].replays, undefined);
+    assert.deepEqual(songs, {});
+  });
+
   it("with data saving on, when nothing starts muted, the next song still comes at once", { yt: { mutedBlocked: true } }, async (d) => {
     const p = await start(d);
     for (let i = 0; i < 3; i++) {

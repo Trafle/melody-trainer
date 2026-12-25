@@ -55,7 +55,7 @@ def candidates(song):
     """Known videos whose title fits the song."""
     _load()
     seen, out = set(), []
-    for tv in m.title_variants(song["title"]):
+    for tv in m.title_variants(song["title"]) + m.title_variants(song.get("aka", "")):
         lists = [_words.get(w, []) for w in tv]
         for v in min(lists, key=len) if lists else []:
             if v not in seen:

@@ -378,12 +378,14 @@ function addTrail(item) {
 }
 
 // ---------- the current song ----------
+/** Nothing has sounded yet: the browser is waiting for a tap, and this may be it, or the loading failed. */
+function wake() { if (ui.veil.classList.contains("tap")) P.resume(); else retry(); }
 function togglePause() {
-  if (!P.started) return retry();
+  if (!P.started) return wake();
   if (P.going) { P.pause(); hold(true); } else P.resume();
 }
 function replay() {
-  if (!P.started) return;
+  if (!P.started) return wake();
   if (S.item.phase === "guess") S.item.replays++; else hold(true);
   if (P.clip === S.item.clip) P.replay(); else play(S.item.clip);
 }
@@ -394,10 +396,10 @@ function other() {
     if (o) { hold(true); play(o); paintOther(o); }
     return;
   }
-  const all = clipsFor(item.song), i = all.findIndex((c) => c.key === item.clip.key);
+  const all = clipsFor(item.song), i = all.findIndex((c) => c.key === item.clip.key), silent = !heard();
   if (all.length < 2) return;
   switchTo(all[(i + 1) % all.length]);
-  item.switched = true; item.replays++;
+  if (!silent) { item.switched = true; item.replays++; } // left for loading too long, it says nothing about the song
 }
 function switchTo(clip) {
   const { item } = S;
