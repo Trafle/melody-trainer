@@ -71,6 +71,16 @@ describe("trouble", { concurrency: 4 }, () => {
     }
   });
 
+  it("a player that goes on by itself after the jump back still starts the next song from its beginning", { yt: { seekPlays: true } }, async (d) => {
+    const p = await start(d);
+    await music(p);
+    await p.waitForFunction(() => window.__yt.log.filter((x) => x.player === 1 && x.state === 2).length === 2); // paused, went on, paused again
+    const begin = await p.evaluate(() => window.__yt.log.find((x) => x.player === 1 && x.state === 1).at);
+    await p.waitForTimeout(1000);
+    await p.click("#yesBtn"); await answered(p); await p.click("#yesBtn"); await music(p);
+    assert.ok(Math.abs(await p.evaluate(() => window.__yt.players[1].getCurrentTime()) - begin) < 0.8);
+  });
+
   it("a slow network isn't taken for a refusal: both players stay in use", {}, async (d) => {
     const p = await start(d);
     await music(p);

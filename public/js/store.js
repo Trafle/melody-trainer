@@ -14,8 +14,11 @@ const emit = (kind) => listeners.forEach((f) => f(kind));
 function read(key) {
   try { return normalize(JSON.parse(localStorage.getItem(key))); } catch { return null; }
 }
+/** Saves a text; when there is no room for it, the daily copy makes way. */
 function write(key, value) {
-  try { localStorage.setItem(key, value); return true; } catch { return false; }
+  try { localStorage.setItem(key, value); return true; } catch { /* full, or storage is blocked */ }
+  if (key === BACKUP) return false;
+  try { localStorage.removeItem(BACKUP); localStorage.setItem(key, value); return true; } catch { return false; }
 }
 
 function load() {
@@ -29,10 +32,7 @@ function load() {
 
 export let saveFailed = false;
 export function save(kind = "local") {
-  const text = JSON.stringify(data);
-  let ok = write(KEY, text);
-  if (!ok) { try { localStorage.removeItem(BACKUP); } catch { /* nothing to free */ } ok = write(KEY, text); }
-  saveFailed = !ok;
+  saveFailed = !write(KEY, JSON.stringify(data));
   emit(kind);
 }
 

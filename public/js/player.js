@@ -93,7 +93,7 @@ export class Player {
       this.active.yt.pauseVideo();
       this._show(next);
       this._sound(next);
-      if (next.primed && Math.abs(next.clip.start - clip.start) > 0.3) this._seek(next, clip.start);
+      if (next.primed && Math.abs(next.yt.getCurrentTime() - clip.start) > 0.7) this._seek(next, clip.start);
       if (next.state !== PLAYING) next.yt.playVideo(); // also when it isn't ready yet: with data saving on, nothing starts muted
       next.primed = next.priming = false; next.clip = clip;
       if (next.state === PLAYING) this._state(next, PLAYING);
@@ -141,7 +141,9 @@ export class Player {
   _state(slot, state) {
     slot.state = state;
     if (slot !== this.active) {
-      if (state === PLAYING && slot.priming) { slot.priming = false; slot.primed = true; slot.yt.pauseVideo(); slot.yt.seekTo(slot.clip.start, true); }
+      if (state !== PLAYING) return;
+      slot.yt.pauseVideo(); // whatever plays out of turn: a jump right after a pause may set the video going again
+      if (slot.priming) { slot.priming = false; slot.primed = true; slot.yt.seekTo(slot.clip.start, true); }
       return;
     }
     const now = performance.now();
