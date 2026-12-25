@@ -341,12 +341,12 @@ function paintTally() {
   ui.clock.textContent = S.mode === "sprint" ? Math.ceil(Math.max(0, S.left) / 1000) + " с" : "";
 }
 function paintPause() {
-  const on = P.playing || (P.started && P.loading);
+  const on = P.going;
   $("span", ui.pauseBtn).textContent = on ? "Пауза" : "Грати";
   setIcon(ui.pauseBtn, on ? "pause" : "play");
   if (!S || S.item.phase !== "guess" || !P.started) return;
   if (P.playing) { if (!ui.veil.classList.contains("on")) veil("on", partName()); loop(); }
-  else if (!P.loading && !P.cut) veil("still", "Пауза");
+  else if (!on && !P.cut) veil("still", "Пауза");
 }
 /** On wide screens the session's answers stay in a column at the side. */
 function addTrail(item) {
@@ -361,7 +361,7 @@ function addTrail(item) {
 // ---------- the current song ----------
 function togglePause() {
   if (!P.started) return retry();
-  if (P.playing || P.loading) { P.pause(); hold(true); } else P.resume();
+  if (P.going) { P.pause(); hold(true); } else P.resume();
 }
 function replay() {
   if (!P.started) return;
@@ -439,7 +439,7 @@ let asleep = false, onReturn = null; // another screen or app is in front; what 
 export function away() {
   if (!S || asleep) return;
   const { clip } = P;
-  if (P.playing) onReturn = carryOn;
+  if (P.going) onReturn = carryOn;
   else if (!P.started && !ui.veil.classList.contains("trouble")) onReturn = () => play(clip);
   asleep = true;
   stopTimers();
@@ -487,7 +487,7 @@ export function init({ onLeave, onSong }) {
   window.addEventListener("online", retry);
   // While a window is open, a song being guessed waits, and an answer stays on screen.
   for (const d of $$("dialog")) {
-    d.addEventListener("opened", () => { if (!S) return; if (S.item.phase === "answer") hold(true); else if (P.playing) { P.pause(); S.paused = S.item; } });
+    d.addEventListener("opened", () => { if (!S) return; if (S.item.phase === "answer") hold(true); else if (P.going) { P.pause(); S.paused = S.item; } });
     d.addEventListener("close", () => { if (S?.paused === S?.item && S?.item.phase === "guess" && !anyOpen()) carryOn(); if (S) S.paused = null; });
   }
   // Swipe across the picture or the answer: right = know / next, left = don't know.

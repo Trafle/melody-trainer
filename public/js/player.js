@@ -2,9 +2,9 @@
 // so the next song starts at once. Where a second player can't start with sound by itself, one does everything.
 
 const API = "https://www.youtube.com/iframe_api";
-const PLAYING = 1, BUFFERING = 3, ENDED = 0;
+const ENDED = 0, PLAYING = 1, BUFFERING = 3;
 const GONE = new Set([2, 100, 101, 150]); // the video is removed or can't be embedded: trying again won't help
-const LOAD_WAIT = 15000, START_WAIT = 4000, SLOW_WAIT = 8000;
+const LOAD_WAIT = 15000, START_WAIT = 4000, SLOW_WAIT = 8000, NEWS_WAIT = 500;
 
 const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 /** iOS allows sound only in a player that was tapped itself, so there a second player would need a second tap. */
@@ -41,7 +41,7 @@ function loadApi() {
  */
 export class Player {
   constructor(ids, on) {
-    Object.assign(this, { ids, on, slots: [], active: null, clip: null, volume: 100, turn: 0, single: PLAYERS === 1 });
+    Object.assign(this, { ids, on, slots: [], active: null, clip: null, wanted: false, askedAt: 0, volume: 100, turn: 0, single: PLAYERS === 1 });
     this._reset();
   }
 
@@ -84,6 +84,7 @@ export class Player {
   async play(clip) {
     this._reset();
     this.clip = clip;
+    this._ask(true);
     const turn = ++this.turn;
     this.slow = setTimeout(() => this.on.slow(), SLOW_WAIT);
     await this.init();
@@ -94,7 +95,7 @@ export class Player {
       this._show(next);
       this._sound(next);
       if (next.primed && Math.abs(next.yt.getCurrentTime() - clip.start) > 0.7) this._seek(next, clip.start);
-      if (next.state !== PLAYING) next.yt.playVideo(); // also when it isn't ready yet: with data saving on, nothing starts muted
+      next.yt.playVideo(); // whatever its state: the pause may still be on its way, and with data saving on nothing starts muted
       next.primed = next.priming = false; next.clip = clip;
       if (next.state === PLAYING) this._state(next, PLAYING);
     } else if (this.active.vid === clip.vid && this.active.state >= 0) {
@@ -163,7 +164,7 @@ export class Player {
     else this.on.spoiled(clip, gone);
   }
 
-  _finish() { this.cut = true; this.on.finished(); }
+  _finish() { this.cut = true; this._ask(false); this.on.finished(); }
 
   /** Stops the clip at its cut point. Call it on every animation frame while the song is being guessed. */
   checkCut() {
@@ -176,15 +177,21 @@ export class Player {
 
   // ---------- controls ----------
   get playing() { return this.active?.state === PLAYING; }
-  get loading() { return !this.started || this.active?.state === BUFFERING; }
+  /** The song is on, for the pause button: right after a command that's what was asked for, since YouTube's news
+   *  comes a moment later; after that, what the player really does (its own controls can stop it too). */
+  get going() { return this.started && (performance.now() - this.askedAt < NEWS_WAIT ? this.wanted : this.playing || this.active.state === BUFFERING); }
+  _ask(on) {
+    this.wanted = on; this.askedAt = performance.now();
+    clearTimeout(this.news); this.news = setTimeout(() => this.on.change(), NEWS_WAIT + 20);
+  }
   /** Milliseconds of music heard since play(); pauses and loading don't count. */
   get heardMs() { return Math.round(this.heard + (this.since ? performance.now() - this.since : 0)); }
 
   /** From now on the song simply plays on, past the cut. */
-  release() { this.free = true; if (this.cut) { this.cut = false; this.active?.yt.playVideo(); } }
-  replay() { if (this.active && this.clip) { this.cut = false; this._seek(this.active, this.clip.start); this.active.yt.playVideo(); } }
-  pause() { this.active?.yt.pauseVideo(); }
-  resume() { if (this.cut) this.replay(); else this.active?.yt.playVideo(); }
+  release() { this.free = true; if (this.cut) { if (this.active.state === ENDED) this.replay(); else { this.cut = false; this.resume(); } } }
+  replay() { if (this.active && this.clip) { this.cut = false; this._seek(this.active, this.clip.start); this.resume(); } }
+  pause() { this._ask(false); this.active?.yt.pauseVideo(); }
+  resume() { if (this.cut) return this.replay(); this._ask(true); this.active?.yt.playVideo(); }
   stop() {
     this.turn++;
     this._reset();

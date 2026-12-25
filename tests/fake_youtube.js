@@ -1,51 +1,80 @@
 // Stands in for YouTube's IFrame API in the tests: the same calls and events, with delays set through window.__yt.
+// As with the real one, commands reach the video and news about it comes back a little later (`lag`, one way).
 (() => {
-  const cfg = window.__yt = { ready: 80, think: 0, load: 250, seek: 60, dead: [], blocked: false, mutedBlocked: false, seekPlays: false, length: 215, log: [], players: [], ...window.__yt };
-  const PLAYING = 1, PAUSED = 2, BUFFERING = 3;
-  class Player {
-    constructor(host, options) {
-      const el = document.createElement("div");
-      el.id = host.id;
-      el.style.cssText = "background:linear-gradient(135deg,#234,#533);position:absolute;inset:0;width:100%;height:100%";
-      host.replaceWith(el);
-      Object.assign(this, { el, on: options.events || {}, state: -1, at: 0, since: 0, vid: null, muted: false, volume: 100, turn: 0, no: cfg.players.length });
-      cfg.players.push(this);
-      setTimeout(() => this.on.onReady?.({ target: this }), cfg.ready);
-    }
-    _set(state) {
+  const cfg = window.__yt = { ready: 80, lag: 15, think: 0, load: 250, seek: 60, dead: [], blocked: false, mutedBlocked: false, seekPlays: false, length: 215, log: [], players: [], ...window.__yt };
+  const ENDED = 0, PLAYING = 1, PAUSED = 2, BUFFERING = 3;
+  const later = (f) => setTimeout(f, cfg.lag);
+
+  /** What happens inside YouTube's frame. */
+  class Video {
+    constructor(tell) { Object.assign(this, { tell, state: -1, at: 0, since: 0, vid: null, muted: false, volume: 100, turn: 0, no: cfg.players.length }); }
+    now() { return this.state === PLAYING ? Math.min(cfg.length, this.at + (performance.now() - this.since) / 1000) : this.at; }
+    set(state) {
       if (state === this.state) return;
-      if (this.state === PLAYING) this.at = this.getCurrentTime();
-      this.state = state;
-      if (state === PLAYING) this.since = performance.now();
+      this.at = this.now();
+      this.state = state; this.since = performance.now();
+      clearTimeout(this.end);
+      if (state === PLAYING) this.end = setTimeout(() => this.set(ENDED), (cfg.length - this.at) * 1000);
       cfg.log.push({ player: this.no, state, vid: this.vid, at: this.at, muted: this.muted, t: performance.now() });
-      this.on.onStateChange?.({ data: state, target: this });
+      this.tell("onStateChange", state);
     }
-    _begin(ms) {
-      const turn = ++this.turn;
-      this._set(BUFFERING);
-      setTimeout(() => {
-        if (turn !== this.turn) return;
+    /** Runs f after a while unless something else was asked for in the meantime. */
+    after(ms, f) { const turn = ++this.turn; setTimeout(() => { if (turn === this.turn) f(); }, ms); }
+    begin(ms) {
+      this.set(BUFFERING);
+      this.after(ms, () => {
         this.loading = false;
-        if (this.muted ? cfg.mutedBlocked : cfg.blocked) { this._set(-1); this.on.onAutoplayBlocked?.({ target: this }); } else this._set(PLAYING);
-      }, ms);
+        if (this.muted ? cfg.mutedBlocked : cfg.blocked) { this.set(-1); this.tell("onAutoplayBlocked"); } else this.set(PLAYING);
+      });
     }
     loadVideoById({ videoId, startSeconds = 0 }) {
-      this.turn++;
-      this._set(-1);
+      this.set(-1);
       Object.assign(this, { vid: videoId, at: startSeconds, loading: true });
-      if (cfg.dead.includes(videoId) || cfg.dead === "all") { const turn = this.turn; setTimeout(() => { if (turn === this.turn) this.on.onError?.({ data: 150, target: this }); }, 60); } else if (cfg.think) { const turn = this.turn; setTimeout(() => { if (turn === this.turn) this._begin(cfg.load); }, cfg.think); } else this._begin(cfg.load);
+      if (cfg.dead === "all" || cfg.dead.includes(videoId)) this.after(60, () => this.tell("onError", 150));
+      else if (cfg.think) this.after(cfg.think, () => this.begin(cfg.load));
+      else this.begin(cfg.load);
     }
-    playVideo() { if (this.state !== PLAYING && this.vid && !this.loading) this._begin(this.state === PAUSED ? 10 : 50); }
-    pauseVideo() { if (this.state === PLAYING || this.state === BUFFERING) { this.turn++; this.loading = false; this._set(PAUSED); } }
-    seekTo(t) { const was = this.state; this.at = t; this.since = performance.now(); if (was === PLAYING || (cfg.seekPlays && was === PAUSED)) { this.state = BUFFERING; this.on.onStateChange?.({ data: BUFFERING, target: this }); this._begin(cfg.seek); } }
-    getCurrentTime() { return this.state === PLAYING ? Math.min(cfg.length, this.at + (performance.now() - this.since) / 1000) : this.at; }
+    playVideo() {
+      if (this.state === PLAYING || !this.vid || this.loading) return;
+      if (this.state === ENDED) this.at = 0;
+      this.begin(this.state === PAUSED ? 10 : 50);
+    }
+    pauseVideo() { if (this.state === PLAYING || this.state === BUFFERING) { this.turn++; this.loading = false; this.set(PAUSED); } }
+    seekTo(t) {
+      const goesOn = this.state === PLAYING || (cfg.seekPlays && this.state === PAUSED);
+      if (goesOn) this.set(BUFFERING);
+      this.at = t;
+      if (goesOn) this.begin(cfg.seek); else this.tell("");
+    }
     mute() { this.muted = true; }
     unMute() { this.muted = false; }
     setVolume(v) { this.volume = v; }
-    getIframe() { return this.el; }
-    /** The person taps YouTube's own play button. */
-    tap() { cfg.blocked = false; this._begin(50); }
   }
+
+  /** What the page holds: it sends commands and knows what it was told last. */
+  class Player {
+    constructor(host, { events = {} }) {
+      this.el = document.createElement("div");
+      this.el.id = host.id;
+      this.el.style.cssText = "background:linear-gradient(135deg,#234,#533);position:absolute;inset:0;width:100%;height:100%";
+      host.replaceWith(this.el);
+      this.known = { at: 0, moving: false, t: 0 };
+      this.video = new Video((event, data) => {
+        const known = { at: this.video.now(), moving: this.video.state === PLAYING, t: performance.now() };
+        later(() => { this.known = known; events[event]?.({ data, target: this }); });
+      });
+      cfg.players.push(this.video);
+      setTimeout(() => events.onReady?.({ target: this }), cfg.ready);
+    }
+    getCurrentTime() { const { at, moving, t } = this.known; return moving ? Math.min(cfg.length, at + (performance.now() - t) / 1000) : at; }
+    getIframe() { return this.el; }
+  }
+  for (const name of ["loadVideoById", "playVideo", "pauseVideo", "seekTo", "mute", "unMute", "setVolume"])
+    Player.prototype[name] = function (...args) { later(() => this.video[name](...args)); };
+
+  /** The person taps YouTube's own play button. */
+  Video.prototype.tap = function () { cfg.blocked = false; this.begin(50); };
+
   window.YT = { Player };
   setTimeout(() => window.onYouTubeIframeAPIReady?.(), 0);
 })();
